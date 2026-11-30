@@ -1,5 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
+import ThemeToggle from '@kieksme/kieksme-astro/components/ThemeToggle';
 
 import { UI } from 'astrowind:config';
 import { localeFromPath } from '~/utils/locale';
@@ -12,6 +13,7 @@ export interface Props {
 }
 
 const english = localeFromPath(Astro.url.pathname) === 'en';
+const defaultMode = UI.theme === 'dark' ? 'dark' : UI.theme === 'light' ? 'light' : 'system';
 const {
   label = english ? 'Switch between dark and light mode' : 'Zwischen Dunkel- und Hellmodus wechseln',
   class:
@@ -23,8 +25,18 @@ const {
 
 {
   !(UI.theme && UI.theme.endsWith(':only')) && (
-    <button type="button" class={className} aria-label={label} data-aw-toggle-color-scheme>
-      <Icon name={iconName} class={iconClass} />
-    </button>
+    <ThemeToggle
+      variant="button"
+      themeAttribute={false}
+      unstyled
+      persist
+      storageKey="theme"
+      defaultMode={defaultMode}
+      class={className}
+      lightLabel={label}
+      darkLabel={label}
+    >
+      <Icon slot="icon" name={iconName} class={iconClass} />
+    </ThemeToggle>
   )
 }
