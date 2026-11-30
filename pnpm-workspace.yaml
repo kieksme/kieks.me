@@ -9,3 +9,6 @@ shamefullyHoist: true
 allowBuilds:
   esbuild: true
   sharp: true
+
+overrides:
+  '@kieksme/kieksme-tokens': 'file:vendor/kieksme-kieksme-tokens-0.3.0.tgz'
