@@ -1,27 +1,21 @@
 ---
-import TrainingSections from '~/components/TrainingSections.astro';
-import Layout from '~/layouts/PageLayout.astro';
-import Button from '~/components/ui/atoms/Button.astro';
-import Sticker from '~/components/ui/atoms/Sticker.astro';
-import Heading from '~/components/ui/atoms/Heading.astro';
-import Lead from '~/components/ui/atoms/Lead.astro';
-import TextLink from '~/components/ui/atoms/TextLink.astro';
-import Halftone from '~/components/ui/atoms/Halftone.astro';
-import ZigzagDivider from '~/components/ui/atoms/ZigzagDivider.astro';
-import Note from '~/components/ui/atoms/Note.astro';
-import ServiceCard from '~/components/ui/molecules/ServiceCard.astro';
-import RepoRow from '~/components/ui/molecules/RepoRow.astro';
-import FaqItem from '~/components/ui/molecules/FaqItem.astro';
-import AvatarCard from '~/components/ui/molecules/AvatarCard.astro';
-import AiAssistantCard from '~/components/ui/molecules/AiAssistantCard.astro';
-import MarqueeBand from '~/components/ui/organisms/MarqueeBand.astro';
-import HeroArtFinger from '~/components/ui/organisms/HeroArtFinger.astro';
-import CtaSection from '~/components/ui/organisms/CtaSection.astro';
-import { BOOKING_URL, GITHUB_ORG_URL } from '~/config/site';
+/**
+ * Cinematic home page.
+ * Motion lives in `~/cinematic/main.ts`; without JavaScript or with reduced motion this is a plain document.
+ */
+import 'lenis/dist/lenis.css';
+import '~/assets/styles/cinematic.css';
+import { Image } from 'astro:assets';
+import Layout from '~/layouts/Layout.astro';
+import { BOOKING_URL, CONTACT_EMAIL, GITHUB_ORG_URL } from '~/config/site';
+import { footerData } from '~/navigation';
 import { getSiteContent } from '~/utils/site-content';
 import { fallbackAiTeam } from '~/content-model/fallback';
 import avatarAndre from '~/assets/pop/654-1674_team__imgAndre1.png';
 import avatarThomas from '~/assets/pop/654-1674_team__imgThomas.png';
+import logoSrc from '~/assets/brand/logos/kieks.me-horizontal-aqua-dark.svg?url';
+import fingerSrc from '~/assets/pop/661-962_hero-art-dark__imgFingerMultiStacked.svg?url';
+
 const metadata = {
   title: 'kieks.me – AI Consultants für Skills, MCP und Agent-Hubs | Leipzig',
   description:
@@ -29,300 +23,393 @@ const metadata = {
   ignoreTitleTemplate: true,
 };
 
-const { services, homeProjects: projects, faqsLeft, faqsRight, team, hero } = await getSiteContent();
+const site = await getSiteContent();
+const { services, homeProjects: projects, faqsLeft, faqsRight, team, hero } = site;
+
+const headline = hero?.headlineLines?.length
+  ? hero.headlineLines
+  : ['Ihre Daten.', 'Ihre Agenten.', 'unsere Erfahrung.'];
+const statements = [
+  ['einfach', 'kompliziert'],
+  ['bewährt', 'modisch'],
+  ['offen', 'abhängig'],
+];
+const accents = { aqua: '#00ffdc', fuchsia: '#ff008f', purple: '#9747ff', navy: '#f0f2f9' } as const;
 const portraits = { andre: avatarAndre, thomas: avatarThomas } as const;
 const teamMembers = team.filter((member) => Object.hasOwn(portraits, member.slug));
-// The open-decision hint stays until at least one member has a real role or biography (not the ⟦…⟧ placeholder).
-const teamTextsMissing = !teamMembers.some(
-  (member) => member.bio || member.bioHtml || (member.role && !member.role.includes('⟦'))
-);
-if (teamMembers.length !== team.length) console.warn('Team members without a bundled portrait are not rendered yet.');
+const faqs = [...faqsLeft, ...faqsRight];
+const menuLinks = [
+  { text: 'Leistungen', href: '#leistungen' },
+  ...site.header.flatMap((link) => ('href' in link && link.href ? [{ text: link.text, href: link.href }] : [])),
+];
+const legalLinks = site.legalLinks ?? footerData.secondaryLinks;
+const footNote = site.footNote ?? footerData.footNote;
 ---
 
 <Layout metadata={metadata}>
-  <!-- 3.2 Hero -->
-  <section class="relative overflow-hidden not-prose" style="background: var(--hero-bg);">
-    <Halftone
-      class="hidden md:block right-0 top-0"
-      width={620}
-      height={560}
-      pitch={20}
-      origin="top-right"
-      d0={14.78}
-      k={0.018}
-      color="var(--hero-dots)"
-      opacity={0.22}
-    />
-    <div class="relative mx-auto max-w-[1440px] px-5 md:px-20 pt-16 md:pt-[88px] pb-16 md:pb-20">
-      <div class="grid lg:grid-cols-[760fr_520fr] gap-10 lg:gap-0 items-start">
-        <div class="flex flex-col gap-7 max-w-[760px]">
-          <Sticker color="aqua" shadow="fuchsia" rotate={3}>{hero?.eyebrow || 'kieks.me GbR · Leipzig'}</Sticker>
-          <Heading level={1} size="xl" color="var(--hero-heading)" shadowColor="var(--pop-fuchsia)">
-            {
-              hero ? (
-                hero.headlineLines.map((line, index) => (
-                  <>
-                    {index > 0 && <br />}
-                    {line}
-                  </>
-                ))
-              ) : (
-                <span class="lowercase">
-                  Ihre Daten.
-                  <br />
-                  Ihre Agenten.
-                  <br />
-                  unsere Erfahrung.
+  <script is:inline>
+    // Arm the opening before first paint. If the module never boots, drop back to the static page.
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('cine-js');
+      setTimeout(function () {
+        if (!document.documentElement.classList.contains('cine-ready')) {
+          const title = document.querySelector('[data-hero-title]');
+          if (title && getComputedStyle(title).visibility === 'hidden') {
+            document.documentElement.classList.remove('cine-js');
+          }
+        }
+      }, 7000);
+    }
+  </script>
+
+  <div class="cine" data-cine>
+    <div class="cine-backdrop" data-cine-backdrop aria-hidden="true"></div>
+    <canvas class="cine-canvas" data-cine-canvas aria-hidden="true"></canvas>
+    <div class="cine-vignette" aria-hidden="true"></div>
+    <div class="cine-grain" aria-hidden="true"></div>
+    <div class="cine-cursor" data-cine-cursor aria-hidden="true"></div>
+    <div class="cine-progress" data-cine-progress aria-hidden="true"></div>
+
+    <div class="cine-curtain" data-curtain aria-hidden="true">
+      <div class="cine-curtain__half cine-curtain__half--top" data-curtain-top></div>
+      <div class="cine-curtain__half cine-curtain__half--bottom" data-curtain-bottom></div>
+      <div class="cine-curtain__line" data-curtain-line></div>
+    </div>
+
+    <header class="cine-header" data-cine-header>
+      <a href="/" aria-label="kieks.me – Startseite">
+        <img src={logoSrc} alt="kieks.me" width="150" height="38" class="h-9 w-auto" />
+      </a>
+      <div class="flex items-center gap-5">
+        <a class="cine-btn cine-btn--small hidden sm:inline-flex" href={BOOKING_URL}>Erstgespräch buchen</a>
+        <button
+          type="button"
+          class="cine-menu-button"
+          data-cine-menu-button
+          aria-expanded="false"
+          aria-controls="cine-menu"
+        >
+          <span data-cine-menu-label>menü</span>
+          <span class="cine-menu-button__bars" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="cine-menu" id="cine-menu" data-cine-menu aria-label="Hauptnavigation" hidden>
+      <ul class="cine-menu__list">
+        {
+          menuLinks.map((link, index) => (
+            <li class="cine-menu__item">
+              <a class="cine-menu__link" href={link.href} data-cine-menu-item>
+                <span class="cine-menu__num" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
                 </span>
-              )
+                {link.text}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <main>
+      <!-- 01 Hero -->
+      <section class="cine-scene cine-hero" data-stage="hero" data-stage-label="auftakt">
+        <div class="grid gap-7" data-hero-content>
+          <p class="cine-eyebrow" data-hero-fade>{hero?.eyebrow || 'kieks.me GbR · Leipzig'}</p>
+          <h1 class="cine-display cine-hero-title" data-hero-title>
+            {
+              headline.map((line, index) => (
+                <span data-hero-line class:list={{ 'is-accent': index === headline.length - 1 }}>
+                  {line}
+                </span>
+              ))
             }
-          </Heading>
-          <Lead size="l" tone="onColor" class="!text-[color:var(--hero-text)]">
+          </h1>
+          <p class="cine-lead max-w-[38rem]" data-hero-fade>
             {
               hero?.lead ||
                 'Wir sind AI Consultants aus Leipzig. Wir entwickeln Skills, MCP-Server und Agents für Ihr Unternehmen und bauen den Agent-Hub, über den Ihre Teams sie sicher nutzen.'
             }
-          </Lead>
-          <div class="flex flex-col sm:flex-row gap-5">
-            <Button
-              variant="primary"
-              shadow="fuchsia"
-              href={hero?.primaryCta?.href ?? BOOKING_URL}
-              text={hero?.primaryCta?.text ?? 'Erstgespräch buchen'}
-            />
-            <Button
-              variant="secondary"
-              shadow="fuchsia"
-              href={hero?.secondaryCta?.href ?? '#leistungen'}
-              text={hero?.secondaryCta?.text ?? 'Leistungen ansehen'}
-            />
-          </div>
-          <Note label="⟦BESTÄTIGEN⟧" class="max-w-[520px]">
-            Claim „Ihre Software. Ihr Code. Unsere Erfahrung.“ als Unternehmens-Claim freigeben (D2).
-          </Note>
-        </div>
-        <HeroArtFinger class="lg:mt-10" showOpenSource={false} />
-      </div>
-    </div>
-  </section>
-
-  <ZigzagDivider top="var(--hero-bg)" bottom="var(--band-bg)" />
-  <MarqueeBand />
-  <ZigzagDivider top="var(--band-bg)" bottom="var(--page-bg)" />
-
-  <!-- 3.5 Leistungen -->
-  <section id="leistungen" class="not-prose py-16 md:py-24" style="background: var(--page-bg);">
-    <div class="mx-auto max-w-[1440px] px-5 md:px-20">
-      <Sticker color="aqua" shadow="fuchsia" rotate={3}>Leistungen</Sticker>
-      <Heading level={2} size="l" class="mt-6">was wir für sie tun</Heading>
-      <Lead class="mt-6 max-w-[760px]">
-        Vier Schwerpunkte, ein Anspruch: Lösungen, die zu Ihrem Unternehmen passen und die Ihr Team versteht.
-      </Lead>
-      <div class="mt-6 grid sm:grid-cols-2 xl:grid-cols-4 gap-7">
-        {services.map((s) => <ServiceCard {...s} />)}
-      </div>
-      <Note label="⟦ENTSCHEIDUNG D6⟧" class="mt-6 max-w-[640px]">
-        Social Media und SEO waren bisher eigene Leistungen. Hier bewusst nicht als Kachel. Weglassen oder als Teil von
-        „Web- & Softwareentwicklung“ nennen?
-      </Note>
-    </div>
-  </section>
-
-  <!-- 3.6 Open Source -->
-  <section
-    class="not-prose py-16 md:py-24"
-    style="background: var(--surface); border-top: 4px solid var(--ink); border-bottom: 4px solid var(--ink);"
-  >
-    <div class="mx-auto max-w-[1440px] px-5 md:px-20 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-      <div class="flex flex-col gap-6">
-        <Sticker color="aqua" shadow="aqua" rotate={-2}>Aus unserer Werkstatt</Sticker>
-        <Heading level={2} size="l">open source, öffentlich nachprüfbar</Heading>
-        <Lead>
-          Wir veröffentlichen eigene MCP-Server, zum Beispiel für Contabo, Swetrix, Listmonk und Balena, sowie
-          Agent-Skills und Werkzeuge auf GitHub. So sehen Sie vor dem ersten Gespräch, wie wir arbeiten.
-        </Lead>
-        <div class="flex flex-col sm:flex-row gap-6 items-start sm:items-center">
-          <Button variant="aqua" shadow="fuchsia" href="/projekte/mcp-server" text="Unsere MCP-Server ansehen" />
-          <TextLink href={GITHUB_ORG_URL} target="_blank">Alle Projekte auf GitHub</TextLink>
-        </div>
-      </div>
-      <div class="flex flex-col gap-[18px]">
-        {projects.map((p) => <RepoRow {...p} />)}
-      </div>
-    </div>
-  </section>
-
-  <ZigzagDivider top="var(--surface)" bottom="var(--pop-purple-deep)" />
-
-  <!-- 3.7 CSP -->
-  <section class="relative overflow-hidden not-prose py-16 md:py-24" style="background: var(--pop-purple-deep);">
-    <Halftone
-      class="hidden md:block right-0 top-0"
-      width={700}
-      height={560}
-      pitch={22}
-      origin="top-right"
-      d0={15.8}
-      k={0.0178}
-      color="#ff008f"
-      opacity={0.55}
-    />
-    <div class="relative mx-auto max-w-[1440px] px-5 md:px-20 grid lg:grid-cols-[1.2fr_0.8fr] gap-10 items-center">
-      <div class="flex flex-col gap-6 max-w-[720px]">
-        <Sticker color="aqua" shadow="fuchsia" rotate={3}>Unser Produkt</Sticker>
-        <Heading level={2} size="l" color="#fff" shadowColor="var(--pop-navy)">
-          csp: ein eigenes<br />serviceportal für<br />it-dienstleister
-        </Heading>
-        <Lead tone="onColor" class="!text-white">
-          Das Customer Service Portal bündelt Status, Bereitschaft, Ansprechpartner und Supportwissen vor Ihrem
-          vorhandenen Ticketsystem. Open Source unter MIT, mit direktem Weg zum Menschen.
-        </Lead>
-        <Button variant="primary" href="/csp" text="CSP kennenlernen" />
-        <Note label="⟦PLATZHALTER / D4⟧" class="max-w-xl">
-          Ziel-URL: kieks.me/csp oder csp.kieks.me — siehe Entscheidung D4.
-        </Note>
-      </div>
-      <div class="relative justify-self-center w-full max-w-[400px] aspect-square">
-        <div class="pointer-events-none absolute inset-0 z-0" style="transform: translate(3%, 3%);" aria-hidden="true">
-          <svg
-            class="motion-safe:pop-spin-slow h-full w-full overflow-visible"
-            viewBox="0 0 400 400"
-            style="transform-origin: center;"
-          >
-            <path
-              d="M200 0L237.27 60.9067L300 26.7949L301.823 98.1766L373.205 100L339.093 162.73L400 200L339.093 237.27L373.205 300L301.823 301.823L300 373.205L237.27 339.093L200 400L162.73 339.093L100 373.205L98.1766 301.823L26.7949 300L60.9067 237.27L0 200L60.9067 162.73L26.7949 100L98.1766 98.1766L100 26.7949L162.73 60.9067L200 0Z"
-              fill="#FF008F"
-              stroke="#1E2A45"
-              stroke-width="5"></path>
-          </svg>
-        </div>
-        <svg
-          class="motion-safe:pop-spin-slow pointer-events-none absolute inset-0 z-10 h-full w-full overflow-visible"
-          viewBox="0 0 400 400"
-          aria-hidden="true"
-        >
-          <path
-            d="M200 0L237.27 60.9067L300 26.7949L301.823 98.1766L373.205 100L339.093 162.73L400 200L339.093 237.27L373.205 300L301.823 301.823L300 373.205L237.27 339.093L200 400L162.73 339.093L100 373.205L98.1766 301.823L26.7949 300L60.9067 237.27L0 200L60.9067 162.73L26.7949 100L98.1766 98.1766L100 26.7949L162.73 60.9067L200 0Z"
-            fill="#00FFDC"
-            stroke="#1E2A45"
-            stroke-width="5"></path>
-        </svg>
-        <div
-          class="absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 text-center font-heading font-black lowercase leading-none"
-          style="transform: translate(-50%, -50%) rotate(6deg); color: var(--pop-navy);"
-        >
-          <p
-            class="text-[clamp(2.6rem,6.2vw,4.15rem)] tracking-[-0.06em] leading-[0.78]"
-            style="text-shadow: 5px 5px 0 var(--pop-fuchsia);"
-          >
-            open<br />source
           </p>
-          <p class="mt-2 text-[clamp(1.15rem,2.4vw,1.65rem)] tracking-[-0.03em]">MIT-Lizenz</p>
+          <div class="flex flex-col items-start gap-5 sm:flex-row" data-hero-fade>
+            <a class="cine-btn" href={hero?.primaryCta?.href ?? BOOKING_URL} data-magnetic>
+              {hero?.primaryCta?.text ?? 'Erstgespräch buchen'}
+            </a>
+            <a class="cine-btn cine-btn--ghost" href={hero?.secondaryCta?.href ?? '#leistungen'}>
+              {hero?.secondaryCta?.text ?? 'Leistungen ansehen'}
+            </a>
+          </div>
+          <img class="cine-fallback-art" src={fingerSrc} alt="" width="427" height="335" />
         </div>
-      </div>
-    </div>
-  </section>
+        <p class="cine-scroll-hint" data-hero-fade aria-hidden="true">scrollen</p>
+      </section>
 
-  <ZigzagDivider top="var(--pop-purple-deep)" bottom="var(--page-bg)" />
+      <!-- 02 Haltung -->
+      <section class="cine-scene cine-haltung" data-stage="haltung" data-stage-label="haltung" data-haltung>
+        <div class="cine-haltung__meta">
+          <h2 class="cine-eyebrow">unsere haltung</h2>
+          <p class="cine-count" aria-hidden="true">
+            <b data-haltung-count>01</b> / {String(statements.length).padStart(2, '0')}
+          </p>
+        </div>
+        <div class="cine-haltung__stack">
+          {
+            statements.map(([keep, drop]) => (
+              <p class="cine-statement cine-display" data-statement>
+                <span class="sr-only">
+                  {keep} statt {drop}.
+                </span>
+                <span aria-hidden="true">
+                  <span class="cine-statement__keep" data-keep>
+                    {keep}
+                  </span>
+                  <span class="cine-statement__rest">
+                    <span class="cine-statement__instead" data-instead>
+                      statt
+                    </span>
+                    <span class="cine-statement__drop" data-drop>
+                      {drop}
+                      <span class="cine-statement__strike" data-strike />
+                    </span>
+                  </span>
+                </span>
+              </p>
+            ))
+          }
+        </div>
+      </section>
 
-  <!-- 3.8 Team -->
-  <section class="not-prose py-16 md:py-24" style="background: var(--page-bg);">
-    <div class="mx-auto max-w-[1440px] px-5 md:px-20 flex flex-col gap-16">
-      <div class="grid lg:grid-cols-[1fr_auto] gap-12 items-center">
-        <div class="flex flex-col gap-6 max-w-md">
-          <Sticker color="fuchsia" shadow="aqua" rotate={3}>Team</Sticker>
-          <Heading level={2} size="l">wer<br />dahintersteht</Heading>
-          <Lead>
+      <!-- 03 Leistungen -->
+      <section
+        id="leistungen"
+        class="cine-scene cine-reel"
+        data-stage="leistungen"
+        data-stage-label="leistungen"
+        data-reel
+      >
+        <div class="cine-reel__head">
+          <p class="cine-eyebrow">Leistungen</p>
+          <h2 class="cine-display cine-h2" data-split>was wir für sie tun</h2>
+          <p class="cine-lead cine-muted max-w-[44rem]" data-reveal>
+            Vier Schwerpunkte, ein Anspruch: Lösungen, die zu Ihrem Unternehmen passen und die Ihr Team versteht.
+          </p>
+        </div>
+        <div class="cine-reel__track" data-reel-track>
+          {
+            services.map((service) => (
+              <article class="cine-panel" data-reel-panel style={`--panel-accent: ${accents[service.headColor]};`}>
+                <span class="cine-panel__num" data-reel-num aria-hidden="true">
+                  {service.num}
+                </span>
+                <h3 class="cine-display cine-panel__title">{service.title}</h3>
+                <p class="cine-lead cine-muted relative max-w-[30rem]">{service.description}</p>
+                <a class="cine-link cine-panel__link self-start" href={service.href}>
+                  {service.linkText}
+                  <span class="cine-link__arrow" aria-hidden="true">
+                    →
+                  </span>
+                </a>
+              </article>
+            ))
+          }
+        </div>
+        <div class="cine-reel__bar" aria-hidden="true"><span data-reel-bar></span></div>
+      </section>
+
+      <!-- 04 Open Source -->
+      <section class="cine-scene cine-split" data-stage="opensource" data-stage-label="open source">
+        <div class="cine-col">
+          <p class="cine-eyebrow">Aus unserer Werkstatt</p>
+          <h2 class="cine-display cine-h2" data-split>open source, öffentlich nachprüfbar</h2>
+          <p class="cine-lead cine-muted" data-reveal>
+            Wir veröffentlichen eigene MCP-Server, zum Beispiel für Contabo, Swetrix, Listmonk und Balena, sowie
+            Agent-Skills und Werkzeuge auf GitHub. So sehen Sie vor dem ersten Gespräch, wie wir arbeiten.
+          </p>
+          <div class="cine-rows" data-rows>
+            {
+              projects.map((project) => (
+                <a
+                  class="cine-row"
+                  href={project.href}
+                  target="_blank"
+                  rel="noopener"
+                  data-row
+                  style={`--row-accent: ${accents[project.color]};`}
+                >
+                  <span class="flex items-center gap-4">
+                    <span class="cine-row__dot" aria-hidden="true" />
+                    {project.name}
+                  </span>
+                  <span class="cine-link__arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
+              ))
+            }
+          </div>
+          <div class="flex flex-col items-start gap-6 sm:flex-row sm:items-center" data-reveal>
+            <a class="cine-btn" href="/projekte/mcp-server">Unsere MCP-Server ansehen</a>
+            <a class="cine-link" href={GITHUB_ORG_URL} target="_blank" rel="noopener">Alle Projekte auf GitHub</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 CSP -->
+      <section class="cine-scene cine-split" data-stage="csp" data-stage-label="csp">
+        <div class="cine-col">
+          <p class="cine-eyebrow">Unser Produkt</p>
+          <h2 class="cine-display cine-h2" data-split>csp: ein eigenes serviceportal für it-dienstleister</h2>
+          <p class="cine-lead" data-reveal>
+            Das Customer Service Portal bündelt Status, Bereitschaft, Ansprechpartner und Supportwissen vor Ihrem
+            vorhandenen Ticketsystem. Open Source unter MIT, mit direktem Weg zum Menschen.
+          </p>
+          <div data-reveal>
+            <a class="cine-btn" href="/csp" data-magnetic>CSP kennenlernen</a>
+          </div>
+        </div>
+        <p class="cine-display cine-badge" data-reveal>
+          open<br />source
+          <small>MIT-Lizenz</small>
+        </p>
+      </section>
+
+      <!-- 06 Team -->
+      <section class="cine-scene grid gap-16" data-stage="team" data-stage-label="team">
+        <div class="cine-col">
+          <p class="cine-eyebrow">Team</p>
+          <h2 class="cine-display cine-h2" data-split>wer dahintersteht</h2>
+          <p class="cine-lead cine-muted" data-reveal>
             kieks.me ist die GbR von André Lademann und Thomas Schöne in Leipzig – AI Consultants für Skills,
             MCP-Server, Agents und Agent-Hubs. Sie sprechen bei uns direkt mit den Menschen, die Ihr Projekt umsetzen.
-          </Lead>
-          {
-            teamTextsMissing && (
-              <Note label="⟦PLATZHALTER D10⟧">
-                Rollen und Kurztexte fehlen in der Copy-Datei — hier bewusst nicht erfunden.
-              </Note>
-            )
-          }
+          </p>
         </div>
-        <div class="flex flex-col sm:flex-row gap-10">
+        <div class="cine-team">
           {
-            teamMembers.map((member) => (
-              <AvatarCard
-                name={member.name}
-                label={member.label}
-                image={portraits[member.slug as keyof typeof portraits]}
-                imageAlt={member.imageAlt}
-                role={member.role}
-                bio={member.bio}
-                bioHtml={member.bioHtml}
-                tags={member.tags}
-              />
+            teamMembers.map((member, index) => (
+              <article class="grid content-start gap-5">
+                <div
+                  class="cine-portrait"
+                  data-portrait
+                  style={`--portrait-accent: ${index % 2 ? accents.aqua : accents.fuchsia};`}
+                >
+                  <Image
+                    src={portraits[member.slug as keyof typeof portraits]}
+                    alt={member.imageAlt}
+                    widths={[480, 800, 1200]}
+                    sizes="(min-width: 900px) 42vw, 90vw"
+                    loading="lazy"
+                  />
+                  <span class="cine-display cine-portrait__name" aria-hidden="true">
+                    {member.label}
+                  </span>
+                </div>
+                <div class="grid gap-3" data-reveal>
+                  <h3 class="font-heading text-2xl font-black md:text-3xl">{member.name}</h3>
+                  {member.role && <p class="cine-eyebrow">{member.role}</p>}
+                  {member.bioHtml ? (
+                    <div class="cine-lead cine-muted" set:html={member.bioHtml} />
+                  ) : (
+                    member.bio && <p class="cine-lead cine-muted">{member.bio}</p>
+                  )}
+                  {member.tags && member.tags.length > 0 && (
+                    <ul class="cine-tags">
+                      {member.tags.map((tag) => (
+                        <li class="cine-tag">{tag}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </article>
             ))
           }
         </div>
-      </div>
 
-      <div class="flex flex-col gap-6">
-        <p
-          class="max-w-4xl border-[3px] border-[var(--ink)] bg-[var(--pop-aqua)] px-4 py-3 font-heading text-base font-extrabold leading-snug md:text-lg"
-          style="color: var(--pop-navy); box-shadow: 4px 4px 0 0 var(--pop-fuchsia);"
-          role="note"
-        >
-          Diese Assistenten sind KI-Systeme, keine Menschen. Sie unterstützen uns bei der Arbeit. Verantwortung und
-          Entscheidungen liegen bei André Lademann und Thomas Schöne.
+        <div class="grid gap-6">
+          <p class="cine-eyebrow">Unser KI-Team</p>
+          <h2 class="cine-display cine-h2" data-split>unser ki-team</h2>
+          <p class="cine-notice" role="note" data-reveal>
+            Diese Assistenten sind KI-Systeme, keine Menschen. Sie unterstützen uns bei der Arbeit. Verantwortung und
+            Entscheidungen liegen bei André Lademann und Thomas Schöne.
+          </p>
+          <ul class="cine-ai" data-reveal>
+            {
+              fallbackAiTeam.map((assistant) => (
+                <li class="cine-ai__item" style={`--ai-accent: ${accents[assistant.accent]};`}>
+                  <h3 class="font-heading text-lg font-black leading-tight">{assistant.title}</h3>
+                  <p class="cine-muted">{assistant.description}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- 07 FAQ -->
+      <section class="cine-scene grid gap-10 lg:grid-cols-[0.8fr_1.2fr]" data-stage="faq" data-stage-label="faq">
+        <div class="grid content-start gap-5 lg:sticky lg:top-28 lg:self-start">
+          <p class="cine-eyebrow">FAQ</p>
+          <h2 class="cine-display cine-h2" data-split>häufige fragen</h2>
+          <p class="cine-lead cine-muted" data-reveal>Kurz und ehrlich beantwortet.</p>
+        </div>
+        <div class="cine-faq" data-rows>
+          {
+            faqs.map((faq) => (
+              <details data-row>
+                <summary>
+                  {faq.title}
+                  <span class="cine-faq__icon" aria-hidden="true" />
+                </summary>
+                <div class="cine-faq__body">
+                  {faq.bodyHtml ? <div class="cms-rich" set:html={faq.bodyHtml} /> : <p>{faq.body}</p>}
+                </div>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- 08 CTA -->
+      <section class="cine-scene cine-cta" data-stage="cta" data-stage-label="kontakt">
+        <div class="cine-cta__inner">
+          <p class="cine-eyebrow">Erstgespräch</p>
+          <h2 class="cine-display cine-cta__title" data-split>lernen wir uns <em>kennen</em></h2>
+          <p class="cine-lead" data-reveal>
+            Qualität, Tempo und Verlässlichkeit sind wichtig. Am wichtigsten ist aber, dass wir uns gegenseitig
+            respektieren und vertrauen können. Finden wir in 30 Minuten heraus, ob wir zusammenpassen.
+          </p>
+          <div class="flex flex-col items-start gap-6 sm:flex-row sm:items-center" data-reveal>
+            <a class="cine-btn" href={BOOKING_URL} data-magnetic>Erstgespräch buchen</a>
+            <a class="cine-link" href={`mailto:${CONTACT_EMAIL}`}>Lieber per E-Mail: {CONTACT_EMAIL}</a>
+          </div>
+        </div>
+        <p class="cine-display cine-marquee" data-cine-marquee aria-hidden="true">
+          lernen wir uns kennen · lernen wir uns kennen · lernen wir uns kennen ·
         </p>
-        <Sticker color="aqua" shadow="fuchsia" rotate={-2}>Unser KI-Team</Sticker>
-        <Heading level={2} size="l">unser ki-team</Heading>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
-          {fallbackAiTeam.map((assistant) => <AiAssistantCard {...assistant} />)}
-        </div>
-      </div>
+      </section>
+    </main>
+
+    <footer class="cine-footer">
+      <p>{footNote}</p>
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        {
+          legalLinks.map((link) => (
+            <li>
+              <a href={link.href}>{link.text}</a>
+            </li>
+          ))
+        }
+        <li><a href={GITHUB_ORG_URL} target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="/">Klassische Startseite</a></li>
+      </ul>
+    </footer>
+
+    <div class="cine-hud" data-cine-hud aria-hidden="true">
+      <b data-cine-hud-index>01</b><i></i><span data-cine-hud-label>auftakt</span>
     </div>
-  </section>
-
-  <!-- 3.9 FAQ -->
-  <section class="not-prose py-16 md:py-24" style="background: var(--surface); border-top: 4px solid var(--ink);">
-    <div class="mx-auto max-w-[1440px] px-5 md:px-20 flex flex-col gap-6">
-      <Sticker color="aqua" shadow="fuchsia" rotate={3}>FAQ</Sticker>
-      <Heading level={2} size="l">häufige fragen</Heading>
-      <Lead>Kurz und ehrlich beantwortet.</Lead>
-      <div class="grid md:grid-cols-2 gap-x-16" id="faq-list">
-        <div>
-          {
-            faqsLeft.map((f) => (
-              <FaqItem title={f.title} color={f.color} open={true}>
-                {f.bodyHtml ? <div class="cms-rich" set:html={f.bodyHtml} /> : f.body}
-              </FaqItem>
-            ))
-          }
-        </div>
-        <div>
-          {
-            faqsRight.map((f) => (
-              <FaqItem title={f.title} color={f.color} open={true}>
-                {f.bodyHtml ? <div class="cms-rich" set:html={f.bodyHtml} /> : f.body}
-              </FaqItem>
-            ))
-          }
-        </div>
-      </div>
-    </div>
-    <script>
-      // SPEC §6: mobile FAQ as accordion (closed); desktop stays open
-      if (window.matchMedia('(max-width: 767px)').matches) {
-        document.querySelectorAll('#faq-list details.pop-faq-item').forEach((el) => {
-          el.removeAttribute('open');
-        });
-      }
-    </script>
-  </section>
-
-  <ZigzagDivider top="var(--surface)" bottom="var(--pop-fuchsia)" />
-
-  <CtaSection
-    title="lernen wir uns kennen"
-    text="Qualität, Tempo und Verlässlichkeit sind wichtig. Am wichtigsten ist aber, dass wir uns gegenseitig respektieren und vertrauen können. Finden wir in 30 Minuten heraus, ob wir zusammenpassen."
-    showEmailLink={true}
-  />
-  <TrainingSections />
+  </div>
 </Layout>
+
+<script>
+  import '~/cinematic/main';
+</script>
