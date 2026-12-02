@@ -29,6 +29,7 @@ const records = {
   media:[{id:7,websitePublished:true,filename:'synthetic.png',url:'/api/media/file/synthetic.png',mimeType:'image/png',alt:'Synthetic public image',width:1,height:1}]
 };
 records.pages.push({id:32,_status:'published',pageKind:'standard',title:'Synthetic Content Page',slug:'training-content',sections:[{kind:'text',body:'Before training teaser'},{kind:'training-teaser',training:31},{kind:'text',body:'After training teaser'}]});
+if (process.env.TEST_MISSING_TEAM_TEXTS === 'true') records.team = [{id:13,_status:'published',slug:'andre',name:'Synthetic Teammate',position:'⟦PLATZHALTER⟧'}];
 globalThis.fetch = async (input,init) => {
  const url=new URL(String(input));
  if(url.origin!=='https://cms-fixture.invalid'||init?.headers?.Authorization!=='users API-Key ${secret}'||init?.redirect!=='error')throw Error('Fixture request escaped its boundary');
@@ -48,22 +49,22 @@ globalThis.fetch = async (input,init) => {
 };
 `
   );
+  const cmsEnv = {
+    ...process.env,
+    PAYLOAD_URL: 'https://cms-fixture.invalid',
+    PAYLOAD_BUILD_API_KEY: secret,
+    PAYLOAD_SITE_CONTENT: 'true',
+    PAYLOAD_TRAININGS: 'true',
+    PAYLOAD_I18N: 'true',
+    // Make preview-only notes visible so their presence/absence can be asserted.
+    PUBLIC_SHOW_NOTES: 'true',
+    NODE_OPTIONS: `${process.env.NODE_OPTIONS || ''} --import=${pathToFileURL(hook).href}`,
+    ASTRO_TELEMETRY_DISABLED: '1',
+  };
+  const buildOptions = { cwd: process.cwd(), encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 };
   const result = spawnSync(process.execPath, ['node_modules/astro/astro.js', 'build'], {
-    cwd: process.cwd(),
-    encoding: 'utf8',
-    maxBuffer: 8 * 1024 * 1024,
-    env: {
-      ...process.env,
-      PAYLOAD_URL: 'https://cms-fixture.invalid',
-      PAYLOAD_BUILD_API_KEY: secret,
-      PAYLOAD_SITE_CONTENT: 'true',
-      PAYLOAD_TRAININGS: 'true',
-      PAYLOAD_I18N: 'true',
-      // Make preview-only notes visible so their presence/absence can be asserted.
-      PUBLIC_SHOW_NOTES: 'true',
-      NODE_OPTIONS: `${process.env.NODE_OPTIONS || ''} --import=${pathToFileURL(hook).href}`,
-      ASTRO_TELEMETRY_DISABLED: '1',
-    },
+    ...buildOptions,
+    env: cmsEnv,
   });
   if (result.status !== 0) {
     console.error(result.stdout);
@@ -199,6 +200,16 @@ globalThis.fetch = async (input,init) => {
   }
   await audit('dist');
   if (process.env.I18N_TEST_ARTIFACT_DIR) await cp('dist', process.env.I18N_TEST_ARTIFACT_DIR, { recursive: true });
+  const missingTeam = spawnSync(process.execPath, ['node_modules/astro/astro.js', 'build'], {
+    ...buildOptions,
+    env: { ...cmsEnv, TEST_MISSING_TEAM_TEXTS: 'true' },
+  });
+  if (missingTeam.status !== 0) {
+    console.error(missingTeam.stdout);
+    console.error(missingTeam.stderr);
+    throw new Error('Missing team texts static build failed');
+  }
+  assert.match(await readFile('dist/index.html', 'utf8'), /Rollen und Kurztexte fehlen/);
   const fallbackEnv = { ...process.env, ASTRO_TELEMETRY_DISABLED: '1', PUBLIC_SHOW_NOTES: 'true' };
   delete fallbackEnv.PAYLOAD_URL;
   delete fallbackEnv.PAYLOAD_BUILD_API_KEY;

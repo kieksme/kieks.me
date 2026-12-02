@@ -162,8 +162,8 @@ try {
   assert.ok(!homeHtml.includes(secret), 'secret must never be rendered');
   assert.match(
     homeHtml,
-    /<img alt="kieks\.me" src="data:image\/svg\+xml,[^"]*circle%20cx='249\.5'%20cy='275\.5'%20r='221\.5'/,
-    'original circle logo preserved'
+    /<img alt="kieks\.me" src="\/preview\/site\/_astro\/kieks\.me-horizontal-aqua-dark\.[^"]+\.svg"/,
+    'homepage logo is served through the protected preview'
   );
   assert.ok(homeHtml.includes('Interne Vorschau'));
   // Manipulated paths are rejected even with a valid signature over the raw path.
