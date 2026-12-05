@@ -2,14 +2,16 @@
 import type { Training } from '~/utils/trainings';
 interface Props {
   training: Training;
+  headingLevel?: 'h2' | 'h3';
 }
-const { training } = Astro.props;
+const { training, headingLevel = 'h2' } = Astro.props;
+const Heading = headingLevel;
 const english = training.locale === 'en';
 ---
 
 <article class="training-teaser">
   <p class="text-sm font-bold uppercase">Training</p>
-  <h2 class="text-2xl font-bold font-heading mt-3"><a href={training.url}>{training.title}</a></h2>
+  <Heading class="text-2xl font-bold font-heading mt-3"><a href={training.url}>{training.title}</a></Heading>
   <p class="mt-4">{training.summary}</p>
   <p class="mt-4 text-sm">
     {[training.duration, training.format, training.deliveryLanguages.join(', ')].filter(Boolean).join(' · ')}
