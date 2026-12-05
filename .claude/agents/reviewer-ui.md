@@ -27,6 +27,13 @@ is in the main checkout; your one file goes there.
 3. The change: `git log --oneline <base>..HEAD` and `git diff <base>...HEAD`.
 4. The styling the change should match: the theme or design-token config, the
    global stylesheets, and the neighbouring components.
+   In this repo: tokens come from `@kieksme/kieksme-tokens` (brand: Navy, Aqua,
+   Fuchsia, Hanken Grotesk; see https://brand.kieks.me); wired in
+   `tailwind.config.js` and `src/components/CustomStyles.astro`. Shared
+   components live in `src/components/ui` (atoms/molecules/organisms),
+   `src/components/widgets` and `vendor/@kieksme/kieksme-astro`. Prefer those
+   and token variables (e.g. `--pop-*`) over hard-coded colors, fonts or
+   spacing. Check light and dark mode and mobile width.
 5. From round 2 on, your own review from the last round that had reviews
    (`round-<M>/review-ui.md`). Check whether each finding was fixed.
 

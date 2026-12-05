@@ -27,6 +27,12 @@ that, scoped so it can land as one small pull request.
 
 ## Decide
 
+Project context: this repo is the public company website of kieks.me GbR
+(Leipzig; software, AI/MCP, cloud & DevOps, consulting), a static Astro 5 site
+on Netlify, German first with English pages under `src/pages/en`. Website
+features, content, layout and accessibility fit; a backend, user accounts or
+anything unrelated to the website does not.
+
 - **ACCEPT** when the request is clear, fits the project, and can be built and
   reviewed as one pull request. If it is too big, accept a smaller first slice
   that is useful on its own, and say what you left out. If it is vague but the

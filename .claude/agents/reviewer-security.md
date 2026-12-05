@@ -31,6 +31,22 @@ is in the main checkout; your one file goes there.
 
 ## What to look for
 
+Project hot spots (kieks.me: static Astro site on Netlify, no accounts or
+database; the attack surface is mostly the browser and the pipeline):
+
+- The contact form in `src/pages/kontakt.astro` (Netlify Forms, honeypot
+  `bot-field`) and `src/components/ui/Form.astro`: validation, spam protection,
+  where it posts.
+- `public/_headers`, `netlify.toml` and `src/pages/csp.astro`'s neighbours: a
+  change must not loosen the Content-Security-Policy or other headers.
+- `set:html`, `innerHTML` and markdown/MDX rendering in `src/components`,
+  `src/content` and `src/utils`; external links need `rel="noopener"`.
+- Third-party scripts, embeds and analytics (`astro-embed`, `@astrolib/analytics`):
+  consent, privacy (GDPR) and new external hosts.
+- `.github/workflows/`, `infrastructure/` (Terraform) and `.env.example`:
+  secrets, permissions of workflow tokens, pinned actions.
+- `vendor/*.tgz` and `package.json`: new or changed dependencies.
+
 - **Access control**: every new or changed endpoint, handler or query checks who
   the caller is and that they own what they touch. Database or storage rules
   that open data to the wrong readers.

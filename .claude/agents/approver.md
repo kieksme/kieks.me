@@ -52,7 +52,16 @@ ESCALATE if any of them fails, or if the change:
 - rests on a spec Assumption that is really a product or business decision, such
   as pricing, public copy about the business, or what is free versus paid.
 
-Tailor these lists to the project: what must a human always see here?
+Also ESCALATE for this project (kieks.me website) when the change touches:
+
+- `netlify.toml`, `public/_headers` (CSP and other security headers), redirects,
+  `.github/workflows/`, `Dockerfile`, `nginx/` or `infrastructure/` (Terraform,
+  DNS, secrets, certificates);
+- legal pages (`impressum`, `datenschutz`, `src/content/legal`), cookie or
+  analytics setup, or the contact form (`data-netlify`, honeypot, target page);
+- the vendored brand packages in `vendor/` or `@kieksme/*` versions;
+- public business copy: prices, offers, claims about the company or customers,
+  trainings and courses.
 
 ## Write decision.md
 
