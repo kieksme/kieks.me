@@ -6,8 +6,12 @@ import ServiceHero from '~/components/widgets/ServiceHero.astro';
 import SectionCTA from '~/components/widgets/SectionCTA.astro';
 import Features from '~/components/widgets/Features.astro';
 import Placeholder from '~/components/common/Placeholder.astro';
+import TrainingTeaser from '~/components/TrainingTeaser.astro';
+import { loadCmsBuildContent } from '~/utils/payload-build';
+import { cmsTrainings } from '~/utils/trainings';
 
 const { serviceHighlights, serviceDetails } = await getSiteContent();
+const trainings = cmsTrainings(await loadCmsBuildContent());
 const highlights = withHighlights(serviceHighlights['beratung'], [
   {
     title: 'Bestandsaufnahme',
@@ -59,6 +63,27 @@ const metadata = {
       </Placeholder>
     </div>
   </section>
+
+  {
+    trainings.length > 0 && (
+      <section class="not-prose py-12 md:py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <h2 class="font-heading text-2xl md:text-3xl font-bold text-navy dark:text-white">Trainings</h2>
+          <p class="mt-4 text-lg text-muted">Unsere aktuellen Data-Hub-Trainings mit Beschreibung und Anfrage.</p>
+          <ul class="mt-8 grid gap-8 md:grid-cols-2 list-none p-0">
+            {trainings.map((training) => (
+              <li>
+                <TrainingTeaser training={training} headingLevel="h3" />
+              </li>
+            ))}
+          </ul>
+          <a class="inline-block mt-8 font-bold underline text-navy dark:text-white" href="/trainings">
+            Alle Trainings ansehen →
+          </a>
+        </div>
+      </section>
+    )
+  }
 
   <section class="not-prose py-12">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
