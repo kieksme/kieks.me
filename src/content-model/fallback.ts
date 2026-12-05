@@ -104,6 +104,17 @@ export const fallbackMcpServers: SiteMcpServerView[] = [
     npm: '@kieksme/contabo-mcp',
     license: 'GPL-3.0',
     url: 'https://github.com/kieksme/mcp-contabo',
+    capabilities: [
+      'VPS und VDS verwalten',
+      'Images, Snapshots und Firewalls steuern',
+      'Private Netze und DNS konfigurieren',
+      'S3-kompatiblen Object Storage, Secrets, Domains und Tags verwalten',
+    ],
+    install: {
+      packages: ['@kieksme/contabo-mcp'],
+      envHint:
+        'Zugangsdaten als Umgebungsvariablen setzen: CONTABO_CLIENT_ID, CONTABO_CLIENT_SECRET, CONTABO_API_USER, CONTABO_API_PASSWORD.',
+    },
   },
   {
     name: 'Swetrix MCP',
@@ -112,6 +123,17 @@ export const fallbackMcpServers: SiteMcpServerView[] = [
     npm: '@kieksme/swetrix-statistics-mcp, @kieksme/swetrix-events-mcp, @kieksme/swetrix-admin-mcp',
     license: 'GPL-3.0',
     url: 'https://github.com/kieksme/mcp-swetrix',
+    capabilities: [
+      'Analysedaten abfragen',
+      'Ereignisse erfassen',
+      'Projekte verwalten',
+      'Drei Pakete: Statistik, Events und Admin',
+    ],
+    install: {
+      packages: ['@kieksme/swetrix-statistics-mcp', '@kieksme/swetrix-events-mcp', '@kieksme/swetrix-admin-mcp'],
+      envHint:
+        'Zugangsdaten als Umgebungsvariablen setzen: SWETRIX_API_KEY (Statistik und Admin), optional SWETRIX_API_BASE_URL.',
+    },
   },
   {
     name: 'Hashnode MCP',
@@ -120,6 +142,16 @@ export const fallbackMcpServers: SiteMcpServerView[] = [
     npm: '@kieksme/hashnode-mcp',
     license: 'Keine Lizenz hinterlegt',
     url: 'https://github.com/kieksme/mcp-hashnode',
+    capabilities: [
+      'Entwürfe anlegen',
+      'Beiträge veröffentlichen',
+      'Den eigenen Blog verwalten',
+      'Zugriff über die Hashnode-GraphQL-API',
+    ],
+    install: {
+      packages: ['@kieksme/hashnode-mcp'],
+      envHint: 'Zugangsdaten als Umgebungsvariable setzen: HASHNODE_TOKEN.',
+    },
   },
   {
     name: 'Listmonk MCP',
@@ -128,6 +160,16 @@ export const fallbackMcpServers: SiteMcpServerView[] = [
     npm: '@kieksme/listmonk-mcp',
     license: 'MIT',
     url: 'https://github.com/kieksme/mcp-listmonk',
+    capabilities: [
+      'Deckt die vollständige Listmonk-REST-API ab',
+      '72 Werkzeuge in 14 Kategorien (laut README)',
+      'Lokal über stdio nutzbar',
+      'Als Remote-Server über Streamable HTTP nutzbar',
+    ],
+    install: {
+      packages: ['@kieksme/listmonk-mcp'],
+      envHint: 'Zugangsdaten als Umgebungsvariablen setzen: LISTMONK_URL, LISTMONK_API_USER, LISTMONK_API_TOKEN.',
+    },
   },
   {
     name: 'Balena MCP',
@@ -136,6 +178,16 @@ export const fallbackMcpServers: SiteMcpServerView[] = [
     npm: '@kieksme/balena-mcp',
     license: 'GPL-3.0',
     url: 'https://github.com/kieksme/mcp-balena',
+    capabilities: [
+      'Flotten und Geräte verwalten',
+      'Releases, Variablen und Tags steuern',
+      'Teams und Organisationen verwalten',
+      'Lokal über stdio oder remote über Streamable HTTP mit Token-Schutz',
+    ],
+    install: {
+      packages: ['@kieksme/balena-mcp'],
+      envHint: 'Zugangsdaten als Umgebungsvariable setzen: BALENA_API_TOKEN.',
+    },
   },
   {
     name: 'Enhancv MCP',
@@ -144,6 +196,16 @@ export const fallbackMcpServers: SiteMcpServerView[] = [
     npm: '@kieksme/enhancv-mcp',
     license: 'GPL-3.0',
     url: 'https://github.com/kieksme/mcp-enhancv',
+    capabilities: [
+      'Lebensläufe auflisten und lesen',
+      'Lebensläufe anlegen und hochladen',
+      'Lebensläufe als PDF exportieren',
+      'Lebensläufe duplizieren und löschen',
+    ],
+    install: {
+      packages: ['@kieksme/enhancv-mcp'],
+      envHint: 'Zugangsdaten als Umgebungsvariable setzen: ENHANCV_API_KEY.',
+    },
   },
   {
     name: 'MCP HTTP Kit',
@@ -152,6 +214,12 @@ export const fallbackMcpServers: SiteMcpServerView[] = [
     npm: '@kieksme/mcp-http-kit',
     license: 'MIT',
     url: 'https://github.com/kieksme/mcp-http-kit',
+    capabilities: [
+      'Streamable-HTTP-Transport',
+      'Authentifizierung per Bearer-Token',
+      'OAuth-2.1-Resource-Server',
+      'Deploy-Werkzeuge',
+    ],
   },
 ];
 
