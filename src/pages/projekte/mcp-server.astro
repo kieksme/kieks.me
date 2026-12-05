@@ -12,6 +12,26 @@ const metadata = {
 };
 
 const { mcpServers: servers, otherProjects } = await getSiteContent();
+
+// Same entries for Claude and Cursor (`mcpServers`); VS Code uses the key `servers` in `.vscode/mcp.json`.
+const installSnippet = (packages: string[], key: 'mcpServers' | 'servers') => {
+  const entries = Object.fromEntries(
+    packages.map((pkg) => [pkg.split('/').pop()?.replace(/-mcp$/, ''), { command: 'npx', args: ['-y', pkg] }])
+  );
+  return JSON.stringify({ [key]: entries }, null, 2);
+};
+const installText = (packages: string[]) =>
+  [
+    ...packages.map((pkg) => `npx -y ${pkg}`),
+    '',
+    '// Claude (Desktop/Code) und Cursor (.cursor/mcp.json)',
+    installSnippet(packages, 'mcpServers'),
+    '',
+    '// VS Code (.vscode/mcp.json), dort heißt der Schlüssel "servers"',
+    installSnippet(packages, 'servers'),
+  ].join('\n');
+const preClass =
+  'mt-2 overflow-x-auto rounded-lg p-3 text-xs leading-relaxed bg-navy-50 text-navy dark:bg-navy/60 dark:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2';
 ---
 
 <Layout metadata={metadata}>
@@ -30,7 +50,7 @@ const { mcpServers: servers, otherProjects } = await getSiteContent();
       <div class="grid gap-6 md:grid-cols-2">
         {
           servers.map((server) => (
-            <article class="pop-card p-6">
+            <article class="pop-card p-6 min-w-0">
               <h2 class="font-heading text-xl font-extrabold lowercase" style="color: var(--pop-text-primary);">
                 {server.name}
               </h2>
@@ -44,6 +64,41 @@ const { mcpServers: servers, otherProjects } = await getSiteContent();
                 <p class="mt-3" style="color: var(--pop-text-secondary);">
                   {server.description}
                 </p>
+              )}
+              {server.capabilities && server.capabilities.length > 0 && (
+                <>
+                  <h3 class="mt-4 font-heading font-bold" style="color: var(--pop-text-primary);">
+                    Was kann er?
+                  </h3>
+                  <ul class="mt-2 list-disc pl-5 text-sm space-y-1" style="color: var(--pop-text-secondary);">
+                    {server.capabilities.map((capability) => (
+                      <li>{capability}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {server.install && (
+                <>
+                  <h3 class="mt-4 font-heading font-bold" style="color: var(--pop-text-primary);">
+                    So installieren Sie ihn
+                  </h3>
+                  <div
+                    class={preClass}
+                    style="outline-color: var(--pop-text-primary);"
+                    role="region"
+                    tabindex="0"
+                    aria-label={`Installation ${server.name}`}
+                    data-install-block
+                  >
+                    {/* prettier-ignore */}
+                    <pre class="m-0"><code>{installText(server.install.packages)}</code></pre>
+                  </div>
+                  {server.install.envHint && (
+                    <p class="mt-2 text-sm" style="color: var(--pop-text-secondary);">
+                      {server.install.envHint}
+                    </p>
+                  )}
+                </>
               )}
               <dl class="mt-4 text-sm space-y-1">
                 <div>
@@ -63,14 +118,26 @@ const { mcpServers: servers, otherProjects } = await getSiteContent();
                   </dd>
                 </div>
               </dl>
-              <a
-                href={server.url}
-                class="inline-block mt-4 font-heading font-bold underline-offset-4 hover:underline"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Auf GitHub ansehen →
-              </a>
+              <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                <a
+                  href={server.url}
+                  class="inline-block rounded-full px-4 py-2 font-heading font-bold bg-navy text-white dark:bg-white dark:text-navy hover:opacity-90"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Repository auf GitHub
+                </a>
+                {(server.install?.packages ?? server.npm.split(', ')).map((pkg) => (
+                  <a
+                    href={`https://www.npmjs.com/package/${pkg}`}
+                    class="text-sm underline-offset-4 hover:underline"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {pkg} auf npm →
+                  </a>
+                ))}
+              </div>
             </article>
           ))
         }

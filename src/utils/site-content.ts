@@ -213,6 +213,11 @@ export function resolveSiteContent(
         url: safeHref(doc.repositoryUrl, false),
         descriptionHtml: renderRich(doc.descriptionRichText) || undefined,
       }));
+      // The Datahub schema has no capabilities or install fields: take them from the fallback entry with the same URL.
+      result.mcpServers = result.mcpServers.map((server) => {
+        const known = fallbackMcpServers.find((entry) => entry.url === server.url);
+        return known ? { ...server, capabilities: known.capabilities, install: known.install } : server;
+      });
       result.homeProjects = servers.slice(0, 4).map((doc, index) => ({
         name: `mcp-server · ${str(doc.name, 120, true)
           .replace(/\s*MCP$/i, '')
