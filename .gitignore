@@ -31,3 +31,6 @@ public/_cms-media/
 
 preview/site-dist/
 __pycache__/
+
+/factory/jobs/
+/.worktrees/
