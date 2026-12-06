@@ -4,7 +4,7 @@ This is a separate server application. The public website's root package and Ast
 
 ## Container build
 
-Build from the repository root, using `preview/Dockerfile` (the adjacent `Dockerfile.dockerignore` applies to that root context). Node 24.22.1 is digest-pinned. pnpm 9.15.4 installs both root and isolated preview dependencies with their frozen lockfiles, then runs `pnpm --dir preview build`. No live service connection or secret is required during build. Local symlinked dependencies, environment files and caches are excluded.
+Build from the repository root, using `preview/Dockerfile` (the adjacent `Dockerfile.dockerignore` applies to that root context). Node 24.22.1 is digest-pinned. pnpm 9.15.4 installs both root and isolated preview dependencies with their frozen lockfiles, then runs `pnpm --dir preview build`. The root install needs the `vendor/*.tgz` tarballs copied before the install. No live service connection or secret is required during build. Local symlinked dependencies, environment files and caches are excluded.
 
 The runtime is an unprivileged Node process:
 
