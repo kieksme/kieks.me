@@ -45,7 +45,10 @@ const english = currentPath === '/en' || currentPath.startsWith('/en/');
     </a>
 
     <nav class="hidden xl:flex items-center gap-8" aria-label={english ? 'Main navigation' : 'Hauptnavigation'}>
-      <ul class="flex items-center gap-8 font-heading font-bold text-[17px]" style="color: var(--text-primary);">
+      <ul
+        class="flex items-center gap-8 xl:gap-6 font-heading font-bold text-[17px]"
+        style="color: var(--text-primary);"
+      >
         {
           links.map(({ text, href, links: sub }) => (
             <li class={sub?.length ? 'relative group' : ''}>
@@ -84,7 +87,7 @@ const english = currentPath === '/en' || currentPath.startsWith('/en/');
       </ul>
     </nav>
 
-    <div class="flex flex-wrap w-full sm:w-auto items-center justify-end gap-2 sm:gap-3">
+    <div class="flex flex-wrap xl:flex-nowrap w-full sm:w-auto items-center justify-end gap-2 sm:gap-3">
       <SiteSearch />
       <LanguageSwitcher />
       {
@@ -104,7 +107,7 @@ const english = currentPath === '/en' || currentPath.startsWith('/en/');
               size="sm"
               href={a.href ? String(a.href) : undefined}
               text={typeof a.text === 'string' ? a.text : undefined}
-              class="h-11 !py-0 inline-flex items-center justify-center"
+              class="h-11 !py-0 whitespace-nowrap inline-flex items-center justify-center"
             />
           ))
         }
