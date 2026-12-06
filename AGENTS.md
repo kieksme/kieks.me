@@ -20,3 +20,7 @@ open http://localhost:8000/dashboard.html.
 Each job works in its own git worktree, a full checkout of the repo at
 `.worktrees/<job-id>` (gitignored). A tool run from the repo root that doesn't
 read `.gitignore` sees those copies too; exclude `.worktrees/` in its config.
+
+## Site search
+
+Pagefind builds the search index in `pnpm run build` (after `astro build`, into `dist/pagefind`). `<main>` in `PageLayout.astro` carries `data-pagefind-body`; header and footer are not indexed. Search is unavailable in `astro dev` (no `/pagefind`); try it with `pnpm run build && pnpm exec astro preview`.
