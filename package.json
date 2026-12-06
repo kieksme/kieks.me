@@ -13,7 +13,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build && node scripts/check-markers.mjs",
+    "build": "astro build && pagefind --site dist && node scripts/check-markers.mjs",
     "build:raw": "astro build",
     "check:markers": "node scripts/check-markers.mjs",
     "preview": "astro preview",
@@ -69,6 +69,7 @@
     "globals": "^15.14.0",
     "js-yaml": "^4.1.0",
     "mdast-util-to-string": "^4.0.0",
+    "pagefind": "^1.6.0",
     "prettier": "^3.4.2",
     "prettier-plugin-astro": "^0.14.1",
     "reading-time": "^1.5.0",
