@@ -232,7 +232,7 @@ const steps = copy.steps.map((s, i) => ({ ...stepMeta[i], ...s }));
           <Lead size="l" class="!text-[color:var(--hero-text)]">
             {copy.heroLead}
           </Lead>
-          <Button variant="primary" shadow="fuchsia" href={bookingHref(locale)} text={copy.heroCta} />
+          <Button variant="primary" shadow="fuchsia" href={bookingHref(locale)} text={copy.heroCta} data-swetrix-cta />
         </div>
         <div class="relative justify-self-center w-full max-w-[460px] aspect-[460/440]">
           <img
@@ -319,7 +319,12 @@ const steps = copy.steps.map((s, i) => ({ ...stepMeta[i], ...s }));
       <Lead tone="onColor" class="!text-white max-w-[760px]">
         {copy.proofLead}
       </Lead>
-      <Button variant="primary" href={localePath(locale, '/projekte/mcp-server')} text={copy.proofCta} />
+      <Button
+        variant="primary"
+        href={localePath(locale, '/projekte/mcp-server')}
+        text={copy.proofCta}
+        data-swetrix-cta
+      />
       <Note label={copy.noteLabel} class="max-w-[620px]">
         {copy.noteText}
       </Note>
@@ -344,5 +349,5 @@ const steps = copy.steps.map((s, i) => ({ ...stepMeta[i], ...s }));
   <ServiceDetail html={serviceDetails['ki-mcp']} />
   <WorkshopTeaser locale={locale} topic="KI & MCP" />
 
-  <CtaSection title={copy.ctaTitle} text={copy.ctaText} />
+  <CtaSection title={copy.ctaTitle} text={copy.ctaText} swetrixCta />
 </Layout>

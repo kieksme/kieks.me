@@ -42,6 +42,7 @@
     "limax": "4.1.0",
     "lodash.merge": "^4.6.2",
     "mdast-util-from-markdown": "2.1.0",
+    "swetrix": "^4.8.0",
     "unpic": "^3.22.0",
     "@kieksme/kieksme-astro": "file:vendor/kieksme-kieksme-astro-0.3.0.tgz",
     "@kieksme/kieksme-tokens": "file:vendor/kieksme-kieksme-tokens-0.3.0.tgz"

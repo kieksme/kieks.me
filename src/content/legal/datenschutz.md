@@ -47,11 +47,11 @@ Kontaktanfragen speichern wir nur so lange, wie es zur Bearbeitung erforderlich 
 
 ## 4. Reichweitenmessung mit Swetrix
 
-Wir nutzen Swetrix (Swetrix Ltd. bzw. die jeweils angegebene Betreiberin des Dienstes) zur anonymisierten bzw. pseudonymisierten Reichweitenmessung. Swetrix wird in unserer Einbindung cookielos betrieben: Es werden keine Cookies gesetzt, kein Local Storage für Tracking genutzt und kein Fingerprinting eingesetzt.
+Wir nutzen die Software Swetrix zur anonymisierten bzw. pseudonymisierten Reichweitenmessung. Swetrix wird in unserer Einbindung cookielos betrieben: Es werden keine Cookies gesetzt, kein Local Storage für Tracking genutzt und kein Fingerprinting eingesetzt.
 
 Verarbeitet werden technische Nutzungsdaten (z. B. aufgerufene Seiten, Referrer, grobe Geräte-/Browserinformationen), soweit sie für die Statistik erforderlich sind. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Analyse der Website-Nutzung zur Verbesserung unseres Angebots).
 
-<!-- TODO: Hosting-Ort / Verarbeitungsort von Swetrix eintragen. -->
+Wir betreiben Swetrix selbst unter `analytics.kieks.me`. Betreiber ist die kieks.me GbR; die erhobenen Daten verbleiben auf unserer eigenen Infrastruktur und werden nicht an die Swetrix Ltd. oder sonstige Dritte weitergegeben.
 
 ## 5. Cookies und Speicherung nach § 25 TDDDG
 

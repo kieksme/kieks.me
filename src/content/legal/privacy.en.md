@@ -49,11 +49,11 @@ We store contact enquiries only for as long as necessary to handle them and then
 
 ## 4. Audience measurement with Swetrix
 
-We use Swetrix (Swetrix Ltd. or the operator of the service named from time to time) for anonymized or pseudonymized audience measurement. In our integration, Swetrix is operated without cookies: no cookies are set, no local storage is used for tracking and no fingerprinting is applied.
+We use the Swetrix software for anonymized or pseudonymized audience measurement. In our integration, Swetrix is operated without cookies: no cookies are set, no local storage is used for tracking and no fingerprinting is applied.
 
 Technical usage data (e.g. pages viewed, referrer, rough device/browser information) is processed insofar as it is required for the statistics. The legal basis is Art. 6(1)(f) GDPR (legitimate interest in analysing website usage to improve our offering).
 
-<!-- TODO: Enter hosting location / processing location of Swetrix. -->
+We run Swetrix ourselves at `analytics.kieks.me`. The operator is kieks.me GbR; the collected data stays on our own infrastructure and is not passed on to Swetrix Ltd. or any other third party.
 
 ## 5. Cookies and storage under Section 25 TDDDG
 

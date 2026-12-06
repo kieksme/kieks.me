@@ -2,6 +2,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 import { defineConfig } from 'astro/config';
+import { loadEnv } from 'vite';
 
 import sitemap from '@astrojs/sitemap';
 import tailwind from '@astrojs/tailwind';
@@ -12,6 +13,7 @@ import compress from 'astro-compress';
 import type { AstroIntegration } from 'astro';
 
 import { prepareCmsBuild, finishCmsBuild } from './src/utils/payload-build';
+import { swetrixIntegration } from './src/integrations/swetrix';
 import astrowind from './vendor/integration';
 
 import { readingTimeRemarkPlugin, responsiveTablesRehypePlugin, lazyImagesRehypePlugin } from './src/utils/frontmatter';
@@ -42,6 +44,7 @@ export default defineConfig({
         },
       },
     },
+    swetrixIntegration(loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), 'PUBLIC_SWETRIX_')),
     tailwind({
       applyBaseStyles: false,
     }),

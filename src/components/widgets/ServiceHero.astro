@@ -19,9 +19,20 @@ export interface Props {
   id?: string;
   /** Optional accent word shown in a starburst (e.g. „mcp“) */
   burstLabel?: string;
+  /** Marks the CTA for Swetrix CTA_CLICK tracking (service pages only). */
+  swetrixCta?: boolean;
 }
 
-const { title, subtitle, ctaText: ctaTextProp, ctaHref: ctaHrefProp, badge: badgeProp, id, burstLabel } = Astro.props;
+const {
+  title,
+  subtitle,
+  ctaText: ctaTextProp,
+  ctaHref: ctaHrefProp,
+  badge: badgeProp,
+  id,
+  burstLabel,
+  swetrixCta = false,
+} = Astro.props;
 const locale = localeFromPath(Astro.url.pathname);
 const ui = t(locale);
 const ctaText = ctaTextProp ?? ui.bookCall;
@@ -52,7 +63,13 @@ const badge = badgeProp ?? ui.service;
           {subtitle}
         </Lead>
         <div>
-          <Button variant="primary" text={ctaText} href={ctaHref} icon="tabler:calendar-event" />
+          <Button
+            variant="primary"
+            text={ctaText}
+            href={ctaHref}
+            icon="tabler:calendar-event"
+            data-swetrix-cta={swetrixCta ? '' : undefined}
+          />
         </div>
       </div>
       {
