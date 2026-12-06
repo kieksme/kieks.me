@@ -9,7 +9,7 @@ const { locale = localeFromUrl(Astro.url) } = Astro.props;
 const english = locale === 'en';
 ---
 
-<section class="mt-12" aria-label={english ? 'Workshop topics' : 'Workshop-Themen'}>
+<section id="workshops" class="mt-12" aria-label={english ? 'Workshop topics' : 'Workshop-Themen'}>
   <h2 class="font-heading text-3xl font-bold">{english ? 'Workshop topics' : 'Workshop-Themen'}</h2>
   <p class="mt-4">
     {

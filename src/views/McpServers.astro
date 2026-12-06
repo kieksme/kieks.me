@@ -2,6 +2,7 @@
 import Layout from '~/layouts/PageLayout.astro';
 import ServiceHero from '~/components/widgets/ServiceHero.astro';
 import SectionCTA from '~/components/widgets/SectionCTA.astro';
+import WorkshopTeaser from '~/components/WorkshopTeaser.astro';
 import Placeholder from '~/components/common/Placeholder.astro';
 import { getSiteContent } from '~/utils/site-content';
 import { localePath } from '~/i18n';
@@ -249,6 +250,8 @@ const preClass =
       </div>
     </div>
   </section>
+
+  <WorkshopTeaser locale={locale} topic="MCP-Server" />
 
   <SectionCTA title={copy.ctaTitle} text={copy.ctaText} />
   <div class="text-center pb-12 -mt-4">

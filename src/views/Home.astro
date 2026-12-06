@@ -15,6 +15,7 @@ import AiAssistantCard from '~/components/ui/molecules/AiAssistantCard.astro';
 import MarqueeBand from '~/components/ui/organisms/MarqueeBand.astro';
 import HeroArtFinger from '~/components/ui/organisms/HeroArtFinger.astro';
 import CtaSection from '~/components/ui/organisms/CtaSection.astro';
+import WorkshopTeaser from '~/components/WorkshopTeaser.astro';
 import { bookingHref } from '~/i18n';
 import { getSiteContent } from '~/utils/site-content';
 import avatarAndre from '~/assets/pop/654-1674_team__imgAndre1.png';
@@ -306,6 +307,8 @@ if (teamMembers.length !== team.length) console.warn('Team members without a bun
   </section>
 
   <ZigzagDivider top="var(--surface)" bottom="var(--pop-fuchsia)" />
+
+  <WorkshopTeaser locale={locale} />
 
   <CtaSection title={copy.ctaTitle} text={copy.ctaText} showEmailLink={true} />
 </Layout>
