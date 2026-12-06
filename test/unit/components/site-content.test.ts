@@ -582,7 +582,7 @@ describe('editable site sections with static fallback', () => {
 
   it('keeps the team placeholder hint only while no real role or biography exists', async () => {
     const { readFile } = await import('node:fs/promises');
-    const page = await readFile(new URL('../../../src/pages/index.astro', import.meta.url), 'utf8');
+    const page = await readFile(new URL('../../../src/views/Home.astro', import.meta.url), 'utf8');
     expect(page).toContain('teamTextsMissing &&');
     // Fallback founders ship with real roles and bios — the homepage hint stays hidden.
     const fallback = resolveSiteContent().team;

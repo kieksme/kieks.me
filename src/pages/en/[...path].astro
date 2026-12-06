@@ -4,21 +4,22 @@ import TrainingTeaser from '~/components/TrainingTeaser.astro';
 import WorkshopTopics from '~/components/WorkshopTopics.astro';
 import { loadCmsBuildContent, mapCmsMetadata, relationId, resolvePublicMedia, text } from '~/utils/payload-build';
 import { localizedRoutes } from '~/utils/localization';
+import { STATIC_EN_PATHS } from '~/i18n/routes';
 import { cmsTrainings } from '~/utils/trainings';
 import { cmsAuthors, renderPublicRichText } from '~/utils/cms-content';
 import { renderMarkdown } from '~/components/editorial/safe-markdown';
 export async function getStaticPaths() {
   const content = await loadCmsBuildContent('en');
-  if (!content.enabled) return [];
   const trainings = cmsTrainings(content);
-  const routes = localizedRoutes(content).filter(
-    (route) => route.collection !== 'trainings' || trainings.some((training) => training.id === route.id)
-  );
+  // Statische Seiten (Home, Leistungen, Kontakt, Rechtstexte …) haben eigene Routen unter src/pages/en/.
+  const routes = (content.enabled ? localizedRoutes(content) : [])
+    .filter((route) => !STATIC_EN_PATHS.includes(route.path))
+    .filter((route) => route.collection !== 'trainings' || trainings.some((training) => training.id === route.id));
   const result = routes.map((route) => ({
     params: { path: route.path.slice(4) || undefined },
     props: { route, content },
   }));
-  for (const path of ['', 'trainings', 'blog']) {
+  for (const path of ['trainings', 'blog']) {
     if (!result.some((item) => (item.params.path ?? '') === path))
       result.push({
         params: { path: path || undefined },
@@ -213,6 +214,11 @@ const linkedRoutes = localizedRoutes(content);
             <p>No trainings are currently published in English.</p>
           )}
         </section>
+      )
+    }
+    {
+      list && route.collection === 'blog' && !linkedRoutes.some((item) => item.collection === 'posts') && (
+        <p class="mt-12">No posts have been published in English yet.</p>
       )
     }
     {

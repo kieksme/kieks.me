@@ -1,0 +1,204 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { getSiteContent, withHighlights } from '~/utils/site-content';
+import ServiceDetail from '~/components/ui/organisms/ServiceDetail.astro';
+import ServiceHero from '~/components/widgets/ServiceHero.astro';
+import SectionCTA from '~/components/widgets/SectionCTA.astro';
+import Features from '~/components/widgets/Features.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import Placeholder from '~/components/common/Placeholder.astro';
+
+interface Props {
+  locale: 'de' | 'en';
+}
+const { locale } = Astro.props;
+
+const copy = {
+  de: {
+    title: 'Web- und Softwareentwicklung für den Mittelstand',
+    description:
+      'Websites, Webanwendungen und Schnittstellen, neu oder als Weiterentwicklung. kieks.me aus Leipzig setzt auf bewährte Technik und eine saubere Übergabe.',
+    heroTitle: 'Software, die zu Ihren Abläufen passt.',
+    heroSubtitle:
+      'Wir entwickeln Websites, Webanwendungen und Schnittstellen. Neu, wo es sinnvoll ist, als Weiterentwicklung, wo schon etwas Gutes existiert.',
+    heroCta: 'Projekt besprechen',
+    badge: 'Leistung: Web & Software',
+    featuresTitle: 'Was wir für Sie tun',
+    highlights: [
+      {
+        title: 'Websites',
+        description: 'Schnell, barrierearm und selbst pflegbar.',
+        icon: 'tabler:world',
+      },
+      {
+        title: 'Webanwendungen',
+        description: 'Von der internen Anwendung bis zur Progressive Web App.',
+        icon: 'tabler:device-desktop',
+      },
+      {
+        title: 'Anbindung von Systemen',
+        description: 'Ihre Systeme sollen miteinander sprechen? Wir verbinden sie über Schnittstellen (APIs).',
+        icon: 'tabler:api',
+      },
+      {
+        title: 'Weiterentwicklung',
+        description:
+          'Sie haben bereits eine Software im Einsatz? Wir verbessern und erweitern sie, statt alles neu zu bauen.',
+        icon: 'tabler:building-bridge',
+      },
+    ],
+    stackTitle: 'Womit wir arbeiten',
+    stackText:
+      'TypeScript, React, Astro, Fastify und Tailwind CSS, also moderne, verbreitete und gut dokumentierte Technik, für die Sie auch später Entwicklerinnen und Entwickler finden.',
+    placeholderLabel: '⟦BESTÄTIGEN⟧',
+    placeholderText: 'Liste stammt aus unseren Repos. Bitte ergänzen oder kürzen.',
+    stepsTitle: 'So läuft ein Projekt',
+    steps: [
+      { title: 'Erstgespräch', description: 'Ziel, Zielgruppe und Rahmen klären.', icon: 'tabler:number-1' },
+      { title: 'Angebot', description: 'Schriftlich, mit Umfang und Zeitrahmen.', icon: 'tabler:number-2' },
+      {
+        title: 'Umsetzung',
+        description: 'In Etappen, mit regelmäßigen Zwischenständen.',
+        icon: 'tabler:number-3',
+      },
+      {
+        title: 'Übergabe',
+        description: 'Code, Dokumentation und auf Wunsch eine Schulung.',
+        icon: 'tabler:number-4',
+      },
+    ],
+    faqTitle: 'Häufige Fragen zu Websites',
+    faqs: [
+      {
+        title: 'Was brauchen Sie von uns für eine neue Website?',
+        description:
+          'Informationen über Ihr Unternehmen, Ihre Produkte und Dienstleistungen, Ihre Zielgruppe und Ihre Ziele. Damit entwickeln wir eine Website, die zu Ihnen passt.',
+      },
+      {
+        title: 'Wie lange dauert das?',
+        description: 'Das hängt von Größe, Anforderungen und Komplexität ab, in der Regel 4 bis 8 Wochen.',
+      },
+      {
+        title: 'Was kostet eine Website?',
+        description:
+          'In der Regel zwischen 1.000 und 10.000 Euro netto, je nach Umfang. Sie erhalten vorab ein schriftliches Angebot.',
+      },
+      {
+        title: 'Können wir die Website selbst pflegen?',
+        description: 'Ja. Wir zeigen Ihrem Team, wie das geht. Alternativ übernehmen wir die Pflege für Sie.',
+      },
+    ],
+    ctaTitle: 'Was soll Ihre Software können?',
+  },
+  en: {
+    title: 'Web and software development for mid-sized businesses',
+    description:
+      'Websites, web applications and interfaces, built from scratch or as an evolution of what you have. kieks.me from Leipzig relies on proven technology and a clean handover.',
+    heroTitle: 'Software that fits your workflows.',
+    heroSubtitle:
+      'We build websites, web applications and interfaces. From scratch where it makes sense, as an evolution where something good already exists.',
+    heroCta: 'Discuss your project',
+    badge: 'Service: Web & software',
+    featuresTitle: 'What we do for you',
+    highlights: [
+      {
+        title: 'Websites',
+        description: 'Fast, accessible and easy for you to maintain.',
+        icon: 'tabler:world',
+      },
+      {
+        title: 'Web applications',
+        description: 'From internal tools to progressive web apps.',
+        icon: 'tabler:device-desktop',
+      },
+      {
+        title: 'System integration',
+        description: 'Want your systems to talk to each other? We connect them through interfaces (APIs).',
+        icon: 'tabler:api',
+      },
+      {
+        title: 'Further development',
+        description:
+          'Already running software? We improve and extend it instead of rebuilding everything from scratch.',
+        icon: 'tabler:building-bridge',
+      },
+    ],
+    stackTitle: 'What we work with',
+    stackText:
+      'TypeScript, React, Astro, Fastify and Tailwind CSS: modern, widely used and well-documented technology, so you can find developers for it later on.',
+    placeholderLabel: '⟦CONFIRM⟧',
+    placeholderText: 'List taken from our repos. Please add or shorten.',
+    stepsTitle: 'How a project works',
+    steps: [
+      { title: 'Kick-off call', description: 'Clarify goals, audience and scope.', icon: 'tabler:number-1' },
+      { title: 'Proposal', description: 'In writing, with scope and timeline.', icon: 'tabler:number-2' },
+      {
+        title: 'Implementation',
+        description: 'In stages, with regular progress updates.',
+        icon: 'tabler:number-3',
+      },
+      {
+        title: 'Handover',
+        description: 'Code, documentation and, on request, training.',
+        icon: 'tabler:number-4',
+      },
+    ],
+    faqTitle: 'Frequently asked questions about websites',
+    faqs: [
+      {
+        title: 'What do you need to provide for a new website?',
+        description:
+          'Information about your company, your products and services, your target audience and your goals. With that, we build a website that fits you.',
+      },
+      {
+        title: 'How long does it take?',
+        description: 'It depends on size, requirements and complexity, usually 4 to 8 weeks.',
+      },
+      {
+        title: 'What does a website cost?',
+        description:
+          'Usually between 1,000 and 10,000 euros net, depending on scope. You receive a written quote upfront.',
+      },
+      {
+        title: 'Can we maintain the website ourselves?',
+        description: 'Yes. We show your team how. Alternatively, we take care of maintenance for you.',
+      },
+    ],
+    ctaTitle: 'What should your software be able to do?',
+  },
+}[locale];
+
+const { serviceHighlights, serviceDetails } = await getSiteContent(locale);
+const highlights = withHighlights(serviceHighlights['entwicklung'], copy.highlights);
+
+const metadata = {
+  title: copy.title,
+  description: copy.description,
+};
+---
+
+<Layout metadata={metadata} locale={locale}>
+  <ServiceHero title={copy.heroTitle} subtitle={copy.heroSubtitle} ctaText={copy.heroCta} badge={copy.badge} />
+
+  <Features title={copy.featuresTitle} items={highlights} />
+
+  <section class="not-prose py-12">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <h2 class="font-heading text-2xl md:text-3xl font-bold text-navy dark:text-white">{copy.stackTitle}</h2>
+      <p class="mt-4 text-lg text-muted">
+        {copy.stackText}
+      </p>
+      <Placeholder label={copy.placeholderLabel} class="mt-4">
+        {copy.placeholderText}
+      </Placeholder>
+    </div>
+  </section>
+
+  <Steps title={copy.stepsTitle} items={copy.steps} />
+
+  <FAQs title={copy.faqTitle} columns={1} classes={{ container: 'max-w-4xl' }} items={copy.faqs} />
+
+  <ServiceDetail html={serviceDetails['entwicklung']} />
+  <SectionCTA title={copy.ctaTitle} />
+</Layout>

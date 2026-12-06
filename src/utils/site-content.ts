@@ -1,5 +1,6 @@
 // Pure, build-time resolver: validated CMS documents (when present) over the static fallback.
 import {
+  fallbackAiTeam,
   fallbackFaqsLeft,
   fallbackFaqsRight,
   fallbackHomeProjects,
@@ -18,7 +19,19 @@ import type {
   SiteServiceView,
   SiteSocialLink,
 } from '../content-model/site-content';
+import {
+  fallbackAiTeamEn,
+  fallbackFaqsLeftEn,
+  fallbackFaqsRightEn,
+  fallbackHomeProjectsEn,
+  fallbackMcpServersEn,
+  fallbackOtherProjectsEn,
+  fallbackServicesEn,
+  fallbackTeamEn,
+} from '../content-model/fallback.en';
 import { footerData, headerData } from '../navigation';
+import { footerDataEn, headerDataEn } from '../navigation.en';
+import type { Locale } from './locale';
 import { escapeHtml, renderRichText } from '../components/editorial/rich-text';
 import { renderPublicRichText } from './cms-content';
 import { loadCmsBuildContent } from './payload-build';
@@ -110,20 +123,24 @@ export type RichRenderer = (value: unknown) => string;
 
 export function resolveSiteContent(
   site?: Record<string, unknown>,
-  renderRich: RichRenderer = renderRichText
+  renderRich: RichRenderer = renderRichText,
+  locale: Locale = 'de'
 ): SiteContent {
   const fromCms: string[] = [];
+  const en = locale === 'en';
+  const nav = en ? footerDataEn : footerData;
   const result: SiteContent = {
-    services: fallbackServices,
-    faqsLeft: fallbackFaqsLeft,
-    faqsRight: fallbackFaqsRight,
-    team: fallbackTeam,
-    homeProjects: fallbackHomeProjects,
-    mcpServers: fallbackMcpServers,
-    otherProjects: fallbackOtherProjects,
-    header: headerData.links as SiteContent['header'],
-    footerColumns: footerData.links as SiteContent['footerColumns'],
-    legalLinks: footerData.secondaryLinks,
+    services: en ? fallbackServicesEn : fallbackServices,
+    faqsLeft: en ? fallbackFaqsLeftEn : fallbackFaqsLeft,
+    faqsRight: en ? fallbackFaqsRightEn : fallbackFaqsRight,
+    team: en ? fallbackTeamEn : fallbackTeam,
+    aiTeam: en ? fallbackAiTeamEn : fallbackAiTeam,
+    homeProjects: en ? fallbackHomeProjectsEn : fallbackHomeProjects,
+    mcpServers: en ? fallbackMcpServersEn : fallbackMcpServers,
+    otherProjects: en ? fallbackOtherProjectsEn : fallbackOtherProjects,
+    header: (en ? headerDataEn : headerData).links as SiteContent['header'],
+    footerColumns: nav.links as SiteContent['footerColumns'],
+    legalLinks: nav.secondaryLinks,
     serviceHighlights: {},
     serviceDetails: {},
     socialLinks: [],
@@ -190,7 +207,7 @@ export function resolveSiteContent(
         name,
         label: name.split(' ')[0].toLowerCase(),
         role: str(doc.position, 400) || undefined,
-        imageAlt: `${name}, Gesellschafter der kieks.me GbR`,
+        imageAlt: en ? `${name}, partner at kieks.me GbR` : `${name}, Gesellschafter der kieks.me GbR`,
         bio: str(doc.bio, 1500) || undefined,
         bioHtml: renderRich(doc.bioRichText) || undefined,
       };
@@ -215,7 +232,7 @@ export function resolveSiteContent(
       }));
       // The Datahub schema has no capabilities or install fields: take them from the fallback entry with the same URL.
       result.mcpServers = result.mcpServers.map((server) => {
-        const known = fallbackMcpServers.find((entry) => entry.url === server.url);
+        const known = (en ? fallbackMcpServersEn : fallbackMcpServers).find((entry) => entry.url === server.url);
         return known ? { ...server, capabilities: known.capabilities, install: known.install } : server;
       });
       result.homeProjects = servers.slice(0, 4).map((doc, index) => ({
@@ -344,26 +361,33 @@ export function dropLinksTo<T extends { href?: string; links?: T[] }>(links: T[]
 }
 
 /** A link to the course overview must never lead to an empty page: drop it while no course is published. */
-export function withoutEmptyCourseLinks(content: SiteContent, hasCourses: boolean): SiteContent {
+export function withoutEmptyCourseLinks(
+  content: SiteContent,
+  hasCourses: boolean,
+  coursesPath = '/kurse'
+): SiteContent {
   if (hasCourses) return content;
   return {
     ...content,
-    header: dropLinksTo(content.header as { href?: string; links?: never[] }[], '/kurse') as SiteContent['header'],
+    header: dropLinksTo(content.header as { href?: string; links?: never[] }[], coursesPath) as SiteContent['header'],
     footerColumns: content.footerColumns
-      .map((column) => ({ ...column, links: dropLinksTo(column.links, '/kurse') }))
+      .map((column) => ({ ...column, links: dropLinksTo(column.links, coursesPath) }))
       .filter((column) => column.links.length),
-    legalLinks: dropLinksTo(content.legalLinks, '/kurse'),
+    legalLinks: dropLinksTo(content.legalLinks, coursesPath),
   };
 }
 
 /** Build-time entry point for pages: published CMS sections (if enabled) over the static fallback. */
-export async function getSiteContent(): Promise<SiteContent> {
-  const content = await loadCmsBuildContent();
+export async function getSiteContent(locale: Locale = 'de'): Promise<SiteContent> {
+  const content = await loadCmsBuildContent(locale);
   const site = content.enabled && Object.keys(content.site ?? {}).length ? content.site : undefined;
   return withoutEmptyCourseLinks(
-    resolveSiteContent(site && { ...site, home: content.pages.filter((page) => page.pageKind === 'home') }, (value) =>
-      renderPublicRichText(value, content)
+    resolveSiteContent(
+      site && { ...site, home: content.pages.filter((page) => page.pageKind === 'home') },
+      (value) => renderPublicRichText(value, content),
+      locale
     ),
-    cmsCourses(content).length > 0
+    cmsCourses(content).length > 0,
+    locale === 'en' ? '/en/courses' : '/kurse'
   );
 }

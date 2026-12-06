@@ -1,0 +1,165 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { getSiteContent, withHighlights } from '~/utils/site-content';
+import ServiceDetail from '~/components/ui/organisms/ServiceDetail.astro';
+import ServiceHero from '~/components/widgets/ServiceHero.astro';
+import SectionCTA from '~/components/widgets/SectionCTA.astro';
+import Features from '~/components/widgets/Features.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Placeholder from '~/components/common/Placeholder.astro';
+
+interface Props {
+  locale: 'de' | 'en';
+}
+const { locale } = Astro.props;
+
+const copy = {
+  de: {
+    title: 'Cloud & DevOps: Infrastruktur als Code und Deployments',
+    description:
+      'Infrastruktur als Code, automatisierte Deployments und verlässlicher Betrieb für Ihre Anwendungen. kieks.me richtet ein, dokumentiert und übergibt.',
+    heroTitle: 'Infrastruktur, die man versteht und wiederholen kann.',
+    heroSubtitle:
+      'Wir beschreiben Ihre Infrastruktur als Code, automatisieren Builds und Deployments und sorgen dafür, dass Ihr Betrieb nicht an einer einzelnen Person hängt.',
+    heroCta: 'Infrastruktur besprechen',
+    badge: 'Leistung: Cloud & DevOps',
+    featuresTitle: 'Was wir für Sie tun',
+    highlights: [
+      {
+        title: 'Infrastruktur als Code',
+        description: 'DNS, Hosting und Cloud-Ressourcen versioniert und nachvollziehbar, zum Beispiel mit Terraform.',
+        icon: 'tabler:code',
+      },
+      {
+        title: 'CI/CD',
+        description: 'Automatische Prüfungen, Builds und Deployments, etwa mit GitHub Actions.',
+        icon: 'tabler:git-merge',
+      },
+      {
+        title: 'Container und Self-Hosting',
+        description: 'Anwendungen in Containern betreiben, auf Plattformen wie Coolify oder in Kubernetes-Umgebungen.',
+        icon: 'tabler:box',
+      },
+      {
+        title: 'Monitoring und Bereitschaft',
+        description: 'Status und Alarme sichtbar machen, zum Beispiel mit Uptime Kuma, Datadog oder SIGNL4.',
+        icon: 'tabler:heartbeat',
+      },
+      {
+        title: 'Dokumentation und Übergabe',
+        description: 'Ihr Team weiß, was läuft, warum es läuft und wie man es ändert.',
+        icon: 'tabler:notebook',
+      },
+    ],
+    placeholderLabel: '⟦BESTÄTIGEN⟧',
+    placeholderText:
+      'Die genannten Werkzeuge stammen aus eigenen Repos (Terraform, GitHub Actions, Docker, Coolify, Kubernetes, Uptime Kuma, Datadog, SIGNL4). Bitte bestätigen, welche davon als Leistung angeboten werden, und ergänzen (z. B. Azure, Contabo, Railway).',
+    benefitsTitle: 'Ihr Nutzen',
+    benefits: [
+      {
+        title: 'Weniger Handarbeit',
+        description: 'Wiederkehrende Schritte laufen automatisch.',
+        icon: 'tabler:player-play',
+      },
+      {
+        title: 'Weniger Überraschungen',
+        description: 'Änderungen sind versioniert und lassen sich nachvollziehen.',
+        icon: 'tabler:history',
+      },
+      {
+        title: 'Kein Kopfmonopol',
+        description: 'Das Wissen steckt im Code und in der Dokumentation, nicht nur in einem Kopf.',
+        icon: 'tabler:share',
+      },
+    ],
+    ctaTitle: 'Wo hakt es in Ihrem Betrieb?',
+    ctaText: 'Ob ein einzelnes Deployment oder die ganze Plattform: Wir schauen es uns gemeinsam an.',
+  },
+  en: {
+    title: 'Cloud & DevOps: infrastructure as code and deployments',
+    description:
+      'Infrastructure as code, automated deployments and reliable operations for your applications. kieks.me sets it up, documents it and hands it over.',
+    heroTitle: 'Infrastructure you can understand and reproduce.',
+    heroSubtitle:
+      'We describe your infrastructure as code, automate builds and deployments, and make sure your operations do not depend on a single person.',
+    heroCta: 'Discuss your infrastructure',
+    badge: 'Service: Cloud & DevOps',
+    featuresTitle: 'What we do for you',
+    highlights: [
+      {
+        title: 'Infrastructure as code',
+        description: 'DNS, hosting and cloud resources, versioned and traceable, for example with Terraform.',
+        icon: 'tabler:code',
+      },
+      {
+        title: 'CI/CD',
+        description: 'Automated checks, builds and deployments, for example with GitHub Actions.',
+        icon: 'tabler:git-merge',
+      },
+      {
+        title: 'Containers and self-hosting',
+        description: 'Run applications in containers, on platforms such as Coolify or in Kubernetes environments.',
+        icon: 'tabler:box',
+      },
+      {
+        title: 'Monitoring and on-call',
+        description: 'Make status and alerts visible, for example with Uptime Kuma, Datadog or SIGNL4.',
+        icon: 'tabler:heartbeat',
+      },
+      {
+        title: 'Documentation and handover',
+        description: 'Your team knows what is running, why it is running and how to change it.',
+        icon: 'tabler:notebook',
+      },
+    ],
+    placeholderLabel: '⟦CONFIRM⟧',
+    placeholderText:
+      'The tools mentioned come from our own repos (Terraform, GitHub Actions, Docker, Coolify, Kubernetes, Uptime Kuma, Datadog, SIGNL4). Please confirm which of them are offered as a service and add others (e.g. Azure, Contabo, Railway).',
+    benefitsTitle: 'Your benefits',
+    benefits: [
+      {
+        title: 'Less manual work',
+        description: 'Recurring steps run automatically.',
+        icon: 'tabler:player-play',
+      },
+      {
+        title: 'Fewer surprises',
+        description: 'Changes are versioned and traceable.',
+        icon: 'tabler:history',
+      },
+      {
+        title: 'No single point of knowledge',
+        description: 'The knowledge lives in code and documentation, not in just one head.',
+        icon: 'tabler:share',
+      },
+    ],
+    ctaTitle: 'Where do your operations get stuck?',
+    ctaText: 'Whether a single deployment or the whole platform: we will take a look together.',
+  },
+}[locale];
+
+const { serviceHighlights, serviceDetails } = await getSiteContent(locale);
+const highlights = withHighlights(serviceHighlights['cloud-devops'], copy.highlights);
+
+const metadata = {
+  title: copy.title,
+  description: copy.description,
+};
+---
+
+<Layout metadata={metadata} locale={locale}>
+  <ServiceHero title={copy.heroTitle} subtitle={copy.heroSubtitle} ctaText={copy.heroCta} badge={copy.badge} />
+
+  <Features title={copy.featuresTitle} items={highlights} />
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 mb-8">
+    <Placeholder label={copy.placeholderLabel}>
+      {copy.placeholderText}
+    </Placeholder>
+  </div>
+
+  <Features2 title={copy.benefitsTitle} columns={3} items={copy.benefits} />
+
+  <ServiceDetail html={serviceDetails['cloud-devops']} />
+  <SectionCTA title={copy.ctaTitle} text={copy.ctaText} />
+</Layout>

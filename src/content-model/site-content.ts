@@ -176,6 +176,8 @@ export interface SiteContent {
   faqsLeft: SiteFaqView[];
   faqsRight: SiteFaqView[];
   team: SiteTeamView[];
+  /** KI assistants shown under the team (not people). */
+  aiTeam: { title: string; description: string; accent: PopAccent }[];
   homeProjects: { name: string; href: string; color: PopAccent }[];
   mcpServers: SiteMcpServerView[];
   otherProjects: SiteOtherProjectView[];

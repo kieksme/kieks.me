@@ -1,0 +1,140 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { getSiteContent, withHighlights } from '~/utils/site-content';
+import ServiceDetail from '~/components/ui/organisms/ServiceDetail.astro';
+import ServiceHero from '~/components/widgets/ServiceHero.astro';
+import SectionCTA from '~/components/widgets/SectionCTA.astro';
+import Features from '~/components/widgets/Features.astro';
+import Placeholder from '~/components/common/Placeholder.astro';
+
+interface Props {
+  locale: 'de' | 'en';
+}
+const { locale } = Astro.props;
+
+const copy = {
+  de: {
+    title: 'IT-Beratung und Workshops zu KI, Cloud und Software',
+    description:
+      'Erst klären, dann bauen: kieks.me berät zu KI, MCP, Cloud und Softwarearchitektur und vermittelt Wissen in praxisnahen Workshops für Ihr Team.',
+    heroTitle: 'Erst verstehen. Dann entscheiden. Dann bauen.',
+    heroSubtitle:
+      'Wir helfen Ihnen, die richtigen Fragen zu stellen, bevor Geld in Technik fließt. Und wir geben unser Wissen so weiter, dass Ihr Team selbst weitermachen kann.',
+    heroCta: 'Beratung anfragen',
+    badge: 'Leistung: Beratung & Workshops',
+    featuresTitle: 'Beratung',
+    highlights: [
+      {
+        title: 'Bestandsaufnahme',
+        description: 'Welche Systeme, Abläufe und Daten gibt es, und wo hakt es?',
+        icon: 'tabler:search',
+      },
+      {
+        title: 'Einordnung',
+        description: 'Was lohnt sich, was ist Hype, was ist ein guter nächster Schritt?',
+        icon: 'tabler:compass',
+      },
+      {
+        title: 'Entscheidungsvorlage',
+        description: 'Optionen mit Aufwand, Risiken und Abhängigkeiten, ehrlich gegenübergestellt.',
+        icon: 'tabler:file-analytics',
+      },
+    ],
+    workshopsTitle: 'Workshops',
+    workshopsIntro: 'Praxisnah, auf Ihre Situation zugeschnitten. Mögliche Themen:',
+    topics: [
+      'KI-Assistenten und MCP im eigenen Unternehmen',
+      'Agent-Skills für Entwicklungsteams',
+      'Infrastruktur als Code und CI/CD',
+      'Moderne Webentwicklung mit Astro und React',
+    ],
+    placeholderLabel: '⟦PLATZHALTER⟧',
+    placeholderText:
+      'Formate (vor Ort in Leipzig / remote), Dauer, Teilnehmerzahl, Preise oder „auf Anfrage“. Bisher keine belegten Angaben.',
+    stanceTitle: 'Unsere Haltung',
+    stanceText: 'Wir beraten herstellerunabhängig und sagen Ihnen auch, wenn wir nicht die Richtigen sind.',
+    ctaTitle: 'Welche Frage beschäftigt Sie gerade?',
+  },
+  en: {
+    title: 'IT consulting and workshops on AI, cloud and software',
+    description:
+      'Clarify first, then build: kieks.me advises on AI, MCP, cloud and software architecture and shares knowledge in hands-on workshops for your team.',
+    heroTitle: 'Understand first. Then decide. Then build.',
+    heroSubtitle:
+      'We help you ask the right questions before money flows into technology. And we pass on our knowledge so that your team can carry on by itself.',
+    heroCta: 'Request consulting',
+    badge: 'Service: Consulting & workshops',
+    featuresTitle: 'Consulting',
+    highlights: [
+      {
+        title: 'Assessment',
+        description: 'Which systems, processes and data exist, and where are the pain points?',
+        icon: 'tabler:search',
+      },
+      {
+        title: 'Evaluation',
+        description: 'What pays off, what is hype, and what is a good next step?',
+        icon: 'tabler:compass',
+      },
+      {
+        title: 'Decision paper',
+        description: 'Options with effort, risks and dependencies, compared honestly.',
+        icon: 'tabler:file-analytics',
+      },
+    ],
+    workshopsTitle: 'Workshops',
+    workshopsIntro: 'Hands-on and tailored to your situation. Possible topics:',
+    topics: [
+      'AI assistants and MCP in your own company',
+      'Agent skills for development teams',
+      'Infrastructure as code and CI/CD',
+      'Modern web development with Astro and React',
+    ],
+    placeholderLabel: '⟦PLACEHOLDER⟧',
+    placeholderText:
+      'Formats (on site in Leipzig / remote), duration, number of participants, prices or "on request". No verified details so far.',
+    stanceTitle: 'Our approach',
+    stanceText: 'We advise independently of vendors and will tell you if we are not the right fit.',
+    ctaTitle: 'Which question is on your mind right now?',
+  },
+}[locale];
+
+const { serviceHighlights, serviceDetails } = await getSiteContent(locale);
+const highlights = withHighlights(serviceHighlights['beratung'], copy.highlights);
+
+const metadata = {
+  title: copy.title,
+  description: copy.description,
+};
+---
+
+<Layout metadata={metadata} locale={locale}>
+  <ServiceHero title={copy.heroTitle} subtitle={copy.heroSubtitle} ctaText={copy.heroCta} badge={copy.badge} />
+
+  <Features title={copy.featuresTitle} items={highlights} />
+
+  <section class="not-prose py-12 md:py-16 bg-navy-50 dark:bg-navy/40">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <h2 class="font-heading text-2xl md:text-3xl font-bold text-navy dark:text-white">{copy.workshopsTitle}</h2>
+      <p class="mt-4 text-lg text-muted">{copy.workshopsIntro}</p>
+      <ul class="mt-4 space-y-2 text-muted list-disc pl-5">
+        {copy.topics.map((topic) => <li>{topic}</li>)}
+      </ul>
+      <Placeholder label={copy.placeholderLabel} class="mt-6">
+        {copy.placeholderText}
+      </Placeholder>
+    </div>
+  </section>
+
+  <section class="not-prose py-12">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <h2 class="font-heading text-2xl md:text-3xl font-bold text-navy dark:text-white">{copy.stanceTitle}</h2>
+      <p class="mt-4 text-lg text-muted">
+        {copy.stanceText}
+      </p>
+    </div>
+  </section>
+
+  <ServiceDetail html={serviceDetails['beratung']} />
+  <SectionCTA title={copy.ctaTitle} />
+</Layout>
