@@ -95,6 +95,12 @@ const t = english
   .site-search-dialog [data-site-search-status]:empty {
     display: none;
   }
+  /* Der Dialog hat einen eigenen Schließen-Button */
+  .site-search-dialog input[type='search']::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+  }
   .site-search-dialog mark {
     background: var(--pop-aqua);
     color: var(--pop-navy);
