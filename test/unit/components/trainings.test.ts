@@ -101,6 +101,10 @@ describe('published trainings and reusable teasers', () => {
     expect(html).toContain('/trainings/ki-praxis');
     expect(html).toContain('KI &lt;Praxis&gt;');
     expect(html).toContain('Public Person');
+    expect(html).toContain('<h2');
+    const h3 = await container.renderToString(TrainingTeaser, { props: { training, headingLevel: 'h3' } });
+    expect(h3).toContain('<h3');
+    expect(h3).not.toContain('<h2');
     const editorial = await container.renderToString(EditorialContent, {
       props: {
         collection: 'pages',
