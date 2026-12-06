@@ -5,20 +5,17 @@ import Button from '~/components/ui/atoms/Button.astro';
 import Sticker from '~/components/ui/atoms/Sticker.astro';
 import Heading from '~/components/ui/atoms/Heading.astro';
 import Lead from '~/components/ui/atoms/Lead.astro';
-import TextLink from '~/components/ui/atoms/TextLink.astro';
 import Halftone from '~/components/ui/atoms/Halftone.astro';
 import ZigzagDivider from '~/components/ui/atoms/ZigzagDivider.astro';
 import Note from '~/components/ui/atoms/Note.astro';
 import ServiceCard from '~/components/ui/molecules/ServiceCard.astro';
-import RepoRow from '~/components/ui/molecules/RepoRow.astro';
 import FaqItem from '~/components/ui/molecules/FaqItem.astro';
 import AvatarCard from '~/components/ui/molecules/AvatarCard.astro';
 import AiAssistantCard from '~/components/ui/molecules/AiAssistantCard.astro';
 import MarqueeBand from '~/components/ui/organisms/MarqueeBand.astro';
 import HeroArtFinger from '~/components/ui/organisms/HeroArtFinger.astro';
 import CtaSection from '~/components/ui/organisms/CtaSection.astro';
-import { GITHUB_ORG_URL } from '~/config/site';
-import { bookingHref, localePath, pick } from '~/i18n';
+import { bookingHref } from '~/i18n';
 import { getSiteContent } from '~/utils/site-content';
 import avatarAndre from '~/assets/pop/654-1674_team__imgAndre1.png';
 import avatarThomas from '~/assets/pop/654-1674_team__imgThomas.png';
@@ -28,98 +25,92 @@ interface Props {
 const { locale } = Astro.props;
 const copy = {
   de: {
-    title: 'kieks.me – AI Consultants für Skills, MCP und Agent-Hubs | Leipzig',
+    title: 'kieks.me – KI-Beratung, Workshops und Trainings | Leipzig',
     description:
-      'kieks.me GbR aus Leipzig: AI Consultants für Skills, MCP-Server, Agents und Agent-Hubs – plus Cloud, DevOps, Webentwicklung und Beratung.',
+      'kieks.me aus Leipzig: KI-Beratung, Workshops und Trainings sowie der Aufbau von KI-Agentensystemen – gestützt auf über 20 Jahre Softwareentwicklung.',
     eyebrow: 'kieks.me GbR · Leipzig',
+    heroHeadline: ['KI sinnvoll und', 'sicher einsetzen.', 'wir zeigen ihnen wie.'],
     heroLead:
-      'Wir sind AI Consultants aus Leipzig. Wir entwickeln Skills, MCP-Server und Agents für Ihr Unternehmen und bauen den Agent-Hub, über den Ihre Teams sie sicher nutzen.',
+      'Sie wollen KI in Ihrem Unternehmen nutzen, wissen aber nicht, wo Sie anfangen sollen. kieks.me begleitet Sie mit KI-Beratung, Workshops, Trainings und dem Aufbau von KI-Agentensystemen.',
     primaryCta: 'Erstgespräch buchen',
-    secondaryCta: 'Leistungen ansehen',
-    heroNoteLabel: '⟦BESTÄTIGEN⟧',
+    secondaryCta: 'Angebot ansehen',
+    noteConfirm: '⟦BESTÄTIGEN⟧',
     heroNote: 'Claim „Ihre Software. Ihr Code. Unsere Erfahrung.“ als Unternehmens-Claim freigeben (D2).',
-    servicesSticker: 'Leistungen',
-    servicesHeading: 'was wir für sie tun',
-    servicesLead:
-      'Vier Schwerpunkte, ein Anspruch: Lösungen, die zu Ihrem Unternehmen passen und die Ihr Team versteht.',
-    servicesNoteLabel: '⟦ENTSCHEIDUNG D6⟧',
-    servicesNote:
-      'Social Media und SEO waren bisher eigene Leistungen. Hier bewusst nicht als Kachel. Weglassen oder als Teil von „Web- & Softwareentwicklung“ nennen?',
-    ossSticker: 'Aus unserer Werkstatt',
-    ossHeading: 'open source, öffentlich nachprüfbar',
-    ossLead:
-      'Wir veröffentlichen eigene MCP-Server, zum Beispiel für Contabo, Swetrix, Listmonk und Balena, sowie Agent-Skills und Werkzeuge auf GitHub. So sehen Sie vor dem ersten Gespräch, wie wir arbeiten.',
-    ossButton: 'Unsere MCP-Server ansehen',
-    ossGithub: 'Alle Projekte auf GitHub',
-    cspSticker: 'Unser Produkt',
-    cspHeading: ['csp: ein eigenes', 'serviceportal für', 'it-dienstleister'],
-    cspLead:
-      'Das Customer Service Portal bündelt Status, Bereitschaft, Ansprechpartner und Supportwissen vor Ihrem vorhandenen Ticketsystem. Open Source unter MIT, mit direktem Weg zum Menschen.',
-    cspButton: 'CSP kennenlernen',
-    cspNoteLabel: '⟦PLATZHALTER / D4⟧',
-    cspNote: 'Ziel-URL: kieks.me/csp oder csp.kieks.me — siehe Entscheidung D4.',
-    cspBadge: 'MIT-Lizenz',
-    teamSticker: 'Team',
-    teamHeading: ['wer', 'dahintersteht'],
+    challengeSticker: 'Die Herausforderung',
+    challengeHeading: ['ki einführen,', 'ohne sich zu verlaufen'],
+    challengeLead:
+      'KI-Werkzeuge gibt es viele, verlässliche Orientierung kaum. Wer KI ohne Erfahrung einführt, riskiert Insellösungen, unklare Verantwortung und Daten an Stellen, an denen sie nicht hingehören. Das kostet Zeit und Vertrauen im Team.',
+    challengeNote:
+      'Text zur Herausforderung ist ein Entwurf in allgemeinen Formulierungen, ohne Zahlen. Tonalität freigeben.',
+    teamSticker: 'Ihr Mentor',
+    teamHeading: ['kieks.me an', 'ihrer seite'],
     teamLead:
-      'kieks.me ist die GbR von André Lademann und Thomas Schöne in Leipzig – AI Consultants für Skills, MCP-Server, Agents und Agent-Hubs. Sie sprechen bei uns direkt mit den Menschen, die Ihr Projekt umsetzen.',
+      'kieks.me ist KI-Beratung, gestützt auf über 20 Jahre Softwareentwicklung. André Lademann und Thomas Schöne gehen den Weg mit Ihnen: Sie sprechen direkt mit den Menschen, die Ihr Projekt umsetzen.',
     teamNoteLabel: '⟦PLATZHALTER D10⟧',
     teamNote: 'Rollen und Kurztexte fehlen in der Copy-Datei — hier bewusst nicht erfunden.',
+    aiHeading: 'unser ki-team',
     aiNotice:
       'Diese Assistenten sind KI-Systeme, keine Menschen. Sie unterstützen uns bei der Arbeit. Verantwortung und Entscheidungen liegen bei André Lademann und Thomas Schöne.',
-    aiSticker: 'Unser KI-Team',
-    aiHeading: 'unser ki-team',
+    offerSticker: 'Angebot',
+    offerHeading: 'das bekommen sie von uns',
+    offerLead:
+      'KI-Beratung, Workshops und Trainings für Ihr Team und der Aufbau ganzer KI-Agentensysteme: Lösungen, die zu Ihrem Unternehmen passen und die Ihr Team versteht.',
+    offerNote:
+      'Die Leistungskacheln kommen unverändert aus dem Inhaltsmodell. Passen sie zur neuen Erzählung (KI-Beratung, Workshops, Trainings, KI-Agentensysteme) oder sollen sie angepasst werden?',
+    resultSticker: 'Das Ergebnis',
+    resultHeading: ['danach wissen sie,', 'was sie tun'],
+    resultLead:
+      'Nach der Zusammenarbeit setzen Sie KI gezielt ein, Ihr Team kennt die Werkzeuge und weiß, wo die Grenzen liegen, und Verantwortung und Datenschutz sind geklärt. Sie müssen nicht dauerhaft von uns abhängig sein.',
+    resultNote:
+      'Text zum Ergebnis ist ein Entwurf ohne Referenzen und Zahlen. Aussagen zu Datenschutz und Unabhängigkeit freigeben.',
     faqSticker: 'FAQ',
     faqHeading: 'häufige fragen',
-    faqLead: 'Kurz und ehrlich beantwortet.',
+    faqLead: 'Zweifel sind erlaubt. Kurz und ehrlich beantwortet.',
     ctaTitle: 'lernen wir uns kennen',
     ctaText:
       'Qualität, Tempo und Verlässlichkeit sind wichtig. Am wichtigsten ist aber, dass wir uns gegenseitig respektieren und vertrauen können. Finden wir in 30 Minuten heraus, ob wir zusammenpassen.',
   },
   en: {
-    title: 'kieks.me – AI Consultants for Skills, MCP and Agent Hubs | Leipzig',
+    title: 'kieks.me – AI consulting, workshops and training | Leipzig',
     description:
-      'kieks.me GbR from Leipzig: AI consultants for skills, MCP servers, agents and agent hubs – plus cloud, DevOps, web development and consulting.',
+      'kieks.me from Leipzig: AI consulting, workshops and training, plus building AI agent systems – backed by more than 20 years of software development.',
     eyebrow: 'kieks.me GbR · Leipzig',
+    heroHeadline: ['use ai sensibly', 'and securely.', 'we show you how.'],
     heroLead:
-      'We are AI consultants from Leipzig. We build skills, MCP servers and agents for your company, and the Agent Hub your teams use to run them securely.',
+      'You want to use AI in your company but do not know where to start. kieks.me supports you with AI consulting, workshops, training and the build-out of AI agent systems.',
     primaryCta: 'Book an intro call',
-    secondaryCta: 'See our services',
-    heroNoteLabel: '⟦CONFIRM⟧',
+    secondaryCta: 'See what we offer',
+    noteConfirm: '⟦CONFIRM⟧',
     heroNote: 'Approve the claim “Your software. Your code. Our experience.” as the company claim (D2).',
-    servicesSticker: 'Services',
-    servicesHeading: 'what we do for you',
-    servicesLead: 'Four focus areas, one standard: solutions that fit your company and that your team understands.',
-    servicesNoteLabel: '⟦DECISION D6⟧',
-    servicesNote:
-      'Social media and SEO used to be separate services. Deliberately not shown as a card here. Leave them out or mention them as part of “Web & software development”?',
-    ossSticker: 'From our workshop',
-    ossHeading: 'open source, publicly verifiable',
-    ossLead:
-      'We publish our own MCP servers, for example for Contabo, Swetrix, Listmonk and Balena, as well as agent skills and tools on GitHub. That way you can see how we work before the first conversation.',
-    ossButton: 'View our MCP servers',
-    ossGithub: 'All projects on GitHub',
-    cspSticker: 'Our product',
-    cspHeading: ['csp: a service portal', 'of your own for', 'it service providers'],
-    cspLead:
-      'The Customer Service Portal bundles status, on-call availability, contacts and support knowledge in front of your existing ticket system. Open source under MIT, with a direct line to a real person.',
-    cspButton: 'Get to know CSP',
-    cspNoteLabel: '⟦PLACEHOLDER / D4⟧',
-    cspNote: 'Target URL: kieks.me/csp or csp.kieks.me — see decision D4.',
-    cspBadge: 'MIT license',
-    teamSticker: 'Team',
-    teamHeading: ['who is', 'behind it'],
+    challengeSticker: 'The challenge',
+    challengeHeading: ['introduce ai', 'without losing your way'],
+    challengeLead:
+      'There are plenty of AI tools but little reliable guidance. Introducing AI without experience risks isolated solutions, unclear responsibility and data ending up where it does not belong. That costs time and trust within the team.',
+    challengeNote: 'The challenge text is a draft in general wording, without figures. Approve the tone.',
+    teamSticker: 'Your mentor',
+    teamHeading: ['kieks.me by', 'your side'],
     teamLead:
-      'kieks.me is the partnership of André Lademann and Thomas Schöne in Leipzig – AI consultants for skills, MCP servers, agents and agent hubs. You talk directly to the people who deliver your project.',
+      'kieks.me is AI consulting backed by more than 20 years of software development. André Lademann and Thomas Schöne walk the path with you: you talk directly to the people who deliver your project.',
     teamNoteLabel: '⟦PLACEHOLDER D10⟧',
     teamNote: 'Roles and short bios are missing from the copy file — deliberately not invented here.',
+    aiHeading: 'our ai team',
     aiNotice:
       'These assistants are AI systems, not people. They support us in our work. Responsibility and decisions rest with André Lademann and Thomas Schöne.',
-    aiSticker: 'Our AI team',
-    aiHeading: 'our ai team',
+    offerSticker: 'Offer',
+    offerHeading: 'what you get from us',
+    offerLead:
+      'AI consulting, workshops and training for your team and the build-out of entire AI agent systems: solutions that fit your company and that your team understands.',
+    offerNote:
+      'The service cards come unchanged from the content model. Do they fit the new narrative (AI consulting, workshops, training, AI agent systems) or should they be adjusted?',
+    resultSticker: 'The result',
+    resultHeading: ['afterwards you know', 'what you are doing'],
+    resultLead:
+      'After working together, you use AI deliberately, your team knows the tools and where their limits are, and responsibility and data protection are settled. You do not have to depend on us permanently.',
+    resultNote:
+      'The result text is a draft without references or figures. Approve the statements on data protection and independence.',
     faqSticker: 'FAQ',
     faqHeading: 'frequently asked questions',
-    faqLead: 'Short and honest answers.',
+    faqLead: 'Doubts are welcome. Short and honest answers.',
     ctaTitle: 'let’s get to know each other',
     ctaText:
       'Quality, speed and reliability matter. What matters most, though, is that we respect and trust each other. Let’s find out in 30 minutes whether we are a good fit.',
@@ -127,7 +118,7 @@ const copy = {
 }[locale];
 const metadata = { title: copy.title, description: copy.description, ignoreTitleTemplate: true };
 
-const { services, homeProjects: projects, faqsLeft, faqsRight, team, aiTeam, hero } = await getSiteContent(locale);
+const { services, faqsLeft, faqsRight, team, aiTeam, hero } = await getSiteContent(locale);
 const portraits = { andre: avatarAndre, thomas: avatarThomas } as const;
 const teamMembers = team.filter((member) => Object.hasOwn(portraits, member.slug));
 // The open-decision hint stays until at least one member has a real role or biography (not the ⟦…⟧ placeholder).
@@ -166,11 +157,11 @@ if (teamMembers.length !== team.length) console.warn('Team members without a bun
                 ))
               ) : (
                 <span class="lowercase">
-                  {pick(locale, 'Ihre Daten.', 'Your data.')}
+                  {copy.heroHeadline[0]}
                   <br />
-                  {pick(locale, 'Ihre Agenten.', 'Your agents.')}
+                  {copy.heroHeadline[1]}
                   <br />
-                  {pick(locale, 'unsere Erfahrung.', 'our experience.')}
+                  {copy.heroHeadline[2]}
                 </span>
               )
             }
@@ -192,7 +183,7 @@ if (teamMembers.length !== team.length) console.warn('Team members without a bun
               text={hero?.secondaryCta?.text ?? copy.secondaryCta}
             />
           </div>
-          <Note label={copy.heroNoteLabel} class="max-w-[520px]">
+          <Note label={copy.noteConfirm} class="max-w-[520px]">
             {copy.heroNote}
           </Note>
         </div>
@@ -205,121 +196,25 @@ if (teamMembers.length !== team.length) console.warn('Team members without a bun
   <MarqueeBand />
   <ZigzagDivider top="var(--band-bg)" bottom="var(--page-bg)" />
 
-  <!-- 3.5 Leistungen -->
-  <section id="leistungen" class="not-prose py-16 md:py-24" style="background: var(--page-bg);">
-    <div class="mx-auto max-w-[1440px] px-5 md:px-20">
-      <Sticker color="aqua" shadow="fuchsia" rotate={3}>{copy.servicesSticker}</Sticker>
-      <Heading level={2} size="l" class="mt-6">{copy.servicesHeading}</Heading>
-      <Lead class="mt-6 max-w-[760px]">
-        {copy.servicesLead}
+  <!-- Ruf und Herausforderung -->
+  <section class="not-prose py-16 md:py-24" style="background: var(--page-bg);">
+    <div class="mx-auto max-w-[1440px] px-5 md:px-20 flex flex-col gap-6">
+      <Sticker color="fuchsia" shadow="aqua" rotate={-2}>{copy.challengeSticker}</Sticker>
+      <Heading level={2} size="l">{copy.challengeHeading[0]}<br />{copy.challengeHeading[1]}</Heading>
+      <Lead class="max-w-[760px]">
+        {copy.challengeLead}
       </Lead>
-      <div class="mt-6 grid sm:grid-cols-2 xl:grid-cols-4 gap-7">
-        {services.map((s) => <ServiceCard {...s} />)}
-      </div>
-      <Note label={copy.servicesNoteLabel} class="mt-6 max-w-[640px]">
-        {copy.servicesNote}
+      <Note label={copy.noteConfirm} class="max-w-[640px]">
+        {copy.challengeNote}
       </Note>
     </div>
   </section>
 
-  <!-- 3.6 Open Source -->
+  <!-- Mentor: Vertrauen, Team und KI-Team -->
   <section
     class="not-prose py-16 md:py-24"
     style="background: var(--surface); border-top: 4px solid var(--ink); border-bottom: 4px solid var(--ink);"
   >
-    <div class="mx-auto max-w-[1440px] px-5 md:px-20 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-      <div class="flex flex-col gap-6">
-        <Sticker color="aqua" shadow="aqua" rotate={-2}>{copy.ossSticker}</Sticker>
-        <Heading level={2} size="l">{copy.ossHeading}</Heading>
-        <Lead>{copy.ossLead}</Lead>
-        <div class="flex flex-col sm:flex-row gap-6 items-start sm:items-center">
-          <Button
-            variant="aqua"
-            shadow="fuchsia"
-            href={localePath(locale, '/projekte/mcp-server')}
-            text={copy.ossButton}
-          />
-          <TextLink href={GITHUB_ORG_URL} target="_blank">{copy.ossGithub}</TextLink>
-        </div>
-      </div>
-      <div class="flex flex-col gap-[18px]">
-        {projects.map((p) => <RepoRow {...p} />)}
-      </div>
-    </div>
-  </section>
-
-  <ZigzagDivider top="var(--surface)" bottom="var(--pop-purple-deep)" />
-
-  <!-- 3.7 CSP -->
-  <section class="relative overflow-hidden not-prose py-16 md:py-24" style="background: var(--pop-purple-deep);">
-    <Halftone
-      class="hidden md:block right-0 top-0"
-      width={700}
-      height={560}
-      pitch={22}
-      origin="top-right"
-      d0={15.8}
-      k={0.0178}
-      color="#ff008f"
-      opacity={0.55}
-    />
-    <div class="relative mx-auto max-w-[1440px] px-5 md:px-20 grid lg:grid-cols-[1.2fr_0.8fr] gap-10 items-center">
-      <div class="flex flex-col gap-6 max-w-[720px]">
-        <Sticker color="aqua" shadow="fuchsia" rotate={3}>{copy.cspSticker}</Sticker>
-        <Heading level={2} size="l" color="#fff" shadowColor="var(--pop-navy)">
-          {copy.cspHeading[0]}<br />{copy.cspHeading[1]}<br />{copy.cspHeading[2]}
-        </Heading>
-        <Lead tone="onColor" class="!text-white">{copy.cspLead}</Lead>
-        <Button variant="primary" href={localePath(locale, '/csp')} text={copy.cspButton} />
-        <Note label={copy.cspNoteLabel} class="max-w-xl">
-          {copy.cspNote}
-        </Note>
-      </div>
-      <div class="relative justify-self-center w-full max-w-[400px] aspect-square">
-        <div class="pointer-events-none absolute inset-0 z-0" style="transform: translate(3%, 3%);" aria-hidden="true">
-          <svg
-            class="motion-safe:pop-spin-slow h-full w-full overflow-visible"
-            viewBox="0 0 400 400"
-            style="transform-origin: center;"
-          >
-            <path
-              d="M200 0L237.27 60.9067L300 26.7949L301.823 98.1766L373.205 100L339.093 162.73L400 200L339.093 237.27L373.205 300L301.823 301.823L300 373.205L237.27 339.093L200 400L162.73 339.093L100 373.205L98.1766 301.823L26.7949 300L60.9067 237.27L0 200L60.9067 162.73L26.7949 100L98.1766 98.1766L100 26.7949L162.73 60.9067L200 0Z"
-              fill="#FF008F"
-              stroke="#1E2A45"
-              stroke-width="5"></path>
-          </svg>
-        </div>
-        <svg
-          class="motion-safe:pop-spin-slow pointer-events-none absolute inset-0 z-10 h-full w-full overflow-visible"
-          viewBox="0 0 400 400"
-          aria-hidden="true"
-        >
-          <path
-            d="M200 0L237.27 60.9067L300 26.7949L301.823 98.1766L373.205 100L339.093 162.73L400 200L339.093 237.27L373.205 300L301.823 301.823L300 373.205L237.27 339.093L200 400L162.73 339.093L100 373.205L98.1766 301.823L26.7949 300L60.9067 237.27L0 200L60.9067 162.73L26.7949 100L98.1766 98.1766L100 26.7949L162.73 60.9067L200 0Z"
-            fill="#00FFDC"
-            stroke="#1E2A45"
-            stroke-width="5"></path>
-        </svg>
-        <div
-          class="absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 text-center font-heading font-black lowercase leading-none"
-          style="transform: translate(-50%, -50%) rotate(6deg); color: var(--pop-navy);"
-        >
-          <p
-            class="text-[clamp(2.6rem,6.2vw,4.15rem)] tracking-[-0.06em] leading-[0.78]"
-            style="text-shadow: 5px 5px 0 var(--pop-fuchsia);"
-          >
-            open<br />source
-          </p>
-          <p class="mt-2 text-[clamp(1.15rem,2.4vw,1.65rem)] tracking-[-0.03em]">{copy.cspBadge}</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <ZigzagDivider top="var(--pop-purple-deep)" bottom="var(--page-bg)" />
-
-  <!-- 3.8 Team -->
-  <section class="not-prose py-16 md:py-24" style="background: var(--page-bg);">
     <div class="mx-auto max-w-[1440px] px-5 md:px-20 flex flex-col gap-16">
       <div class="grid lg:grid-cols-[1fr_auto] gap-12 items-center">
         <div class="flex flex-col gap-6 max-w-md">
@@ -347,6 +242,7 @@ if (teamMembers.length !== team.length) console.warn('Team members without a bun
       </div>
 
       <div class="flex flex-col gap-6">
+        <Heading level={3} size="s" shadowSize="2px 2px 0">{copy.aiHeading}</Heading>
         <p
           class="max-w-4xl border-[3px] border-[var(--ink)] bg-[var(--pop-aqua)] px-4 py-3 font-heading text-base font-extrabold leading-snug md:text-lg"
           style="color: var(--pop-navy); box-shadow: 4px 4px 0 0 var(--pop-fuchsia);"
@@ -354,14 +250,50 @@ if (teamMembers.length !== team.length) console.warn('Team members without a bun
         >
           {copy.aiNotice}
         </p>
-        <Sticker color="aqua" shadow="fuchsia" rotate={-2}>{copy.aiSticker}</Sticker>
-        <Heading level={2} size="l">{copy.aiHeading}</Heading>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
           {aiTeam.map((assistant) => <AiAssistantCard {...assistant} />)}
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Hilfsmittel: Angebot -->
+  <section id="leistungen" class="not-prose py-16 md:py-24" style="background: var(--page-bg);">
+    <div class="mx-auto max-w-[1440px] px-5 md:px-20">
+      <Sticker color="aqua" shadow="fuchsia" rotate={3}>{copy.offerSticker}</Sticker>
+      <Heading level={2} size="l" class="mt-6">{copy.offerHeading}</Heading>
+      <Lead class="mt-6 max-w-[760px]">
+        {copy.offerLead}
+      </Lead>
+      <div class="mt-6 grid sm:grid-cols-2 xl:grid-cols-4 gap-7">
+        {services.map((s) => <ServiceCard {...s} />)}
+      </div>
+      <Note label={copy.noteConfirm} class="mt-6 max-w-[640px]">
+        {copy.offerNote}
+      </Note>
+    </div>
+    <TrainingSections locale={locale} />
+  </section>
+
+  <ZigzagDivider top="var(--page-bg)" bottom="var(--pop-purple-deep)" />
+
+  <!-- Bewährung und Ergebnis -->
+  <section class="not-prose py-16 md:py-24" style="background: var(--pop-purple-deep);">
+    <div class="mx-auto max-w-[1440px] px-5 md:px-20 flex flex-col gap-6">
+      <Sticker color="aqua" shadow="fuchsia" rotate={3}>{copy.resultSticker}</Sticker>
+      <Heading level={2} size="l" color="#fff" shadowColor="var(--pop-navy)">
+        {copy.resultHeading[0]}<br />{copy.resultHeading[1]}
+      </Heading>
+      <Lead tone="onColor" class="max-w-[760px] !text-white">
+        {copy.resultLead}
+      </Lead>
+      <Note label={copy.noteConfirm} class="max-w-[640px]">
+        {copy.resultNote}
+      </Note>
+    </div>
+  </section>
+
+  <ZigzagDivider top="var(--pop-purple-deep)" bottom="var(--surface)" />
 
   <!-- 3.9 FAQ -->
   <section class="not-prose py-16 md:py-24" style="background: var(--surface); border-top: 4px solid var(--ink);">
@@ -403,5 +335,4 @@ if (teamMembers.length !== team.length) console.warn('Team members without a bun
   <ZigzagDivider top="var(--surface)" bottom="var(--pop-fuchsia)" />
 
   <CtaSection title={copy.ctaTitle} text={copy.ctaText} showEmailLink={true} />
-  <TrainingSections locale={locale} />
 </Layout>

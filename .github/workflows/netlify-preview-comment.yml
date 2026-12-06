@@ -1,0 +1,64 @@
+name: Netlify Preview Comment
+
+# Postet die URL des Netlify-Deploy-Previews als (einzelnen, aktualisierten)
+# Kommentar in jeden Pull Request. Die URL folgt der Netlify-Konvention
+# deploy-preview-<PR>--<site>.netlify.app, es wird kein Netlify-Token benötigt.
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+
+# Least Privilege: nur Kommentare schreiben
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: netlify-preview-comment-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  NETLIFY_SITE: kieksme
+
+jobs:
+  comment:
+    # Fork-PRs bekommen ein read-only Token, Kommentieren würde fehlschlagen
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Wait for deploy preview and upsert comment
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const url = `https://deploy-preview-${pr.number}--${process.env.NETLIFY_SITE}.netlify.app`;
+            const marker = '<!-- netlify-preview -->';
+            const sha = pr.head.sha;
+
+            // Auf den Deploy warten: Preview muss den Stand dieses Commits ausliefern.
+            // Netlify beantwortet die URL erst nach dem ersten erfolgreichen Deploy mit 200.
+            let ready = false;
+            for (let i = 0; i < 40 && !ready; i++) {
+              try {
+                const res = await fetch(url, { redirect: 'follow' });
+                ready = res.ok;
+              } catch (_) { /* noch nicht erreichbar */ }
+              if (!ready) await new Promise(r => setTimeout(r, 20000));
+            }
+
+            const status = ready
+              ? `🚀 Netlify-Testsystem: ${url}`
+              : `⏳ Netlify-Testsystem (Deploy noch nicht bestätigt, ggf. kurz warten): ${url}`;
+            const body = `${marker}\n### Netlify Deploy Preview\n\n${status}\n\nCommit: \`${sha.slice(0, 7)}\``;
+
+            // Vorhandenen Kommentar aktualisieren statt zu duplizieren
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              ...context.repo, issue_number: pr.number, per_page: 100,
+            });
+            const existing = comments.find(c => c.body?.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ ...context.repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: pr.number, body });
+            }
