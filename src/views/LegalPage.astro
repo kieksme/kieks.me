@@ -1,0 +1,49 @@
+---
+/**
+ * Rechtstexte (Impressum, Datenschutz) in beiden Sprachen.
+ * CMS-Seite (falls veröffentlicht) vor Markdown-Fallback – wie bisher auf den deutschen Seiten.
+ */
+import MarkdownLayout from '~/layouts/MarkdownLayout.astro';
+import { Content as ImpressumDe, frontmatter as impressumDe } from '../content/legal/impressum.md';
+import { Content as DatenschutzDe, frontmatter as datenschutzDe } from '../content/legal/datenschutz.md';
+import { Content as ImpressumEn, frontmatter as impressumEn } from '../content/legal/legal-notice.en.md';
+import { Content as DatenschutzEn, frontmatter as datenschutzEn } from '../content/legal/privacy.en.md';
+import { loadCmsBuildContent, mapCmsMetadata, text } from '~/utils/payload-build';
+import { renderMarkdown } from '~/components/editorial/safe-markdown';
+import { breadcrumbs } from '~/utils/structured-data';
+import { localePath } from '~/i18n/routes';
+import type { Locale } from '~/utils/locale';
+
+export interface Props {
+  locale: Locale;
+  kind: 'legal-notice' | 'privacy';
+}
+const { locale, kind } = Astro.props;
+const sources = {
+  de: {
+    'legal-notice': { Fallback: ImpressumDe, frontmatter: impressumDe, slug: 'impressum', path: '/impressum' },
+    privacy: { Fallback: DatenschutzDe, frontmatter: datenschutzDe, slug: 'datenschutz', path: '/datenschutz' },
+  },
+  en: {
+    'legal-notice': { Fallback: ImpressumEn, frontmatter: impressumEn, slug: 'legal-notice', path: '/en/legal-notice' },
+    privacy: { Fallback: DatenschutzEn, frontmatter: datenschutzEn, slug: 'privacy', path: '/en/privacy' },
+  },
+} as const;
+const { Fallback, frontmatter, slug, path } = sources[locale][kind];
+const content = await loadCmsBuildContent(locale);
+// Deutsch: Seiten-Slug; Englisch: übersetzter Pfad-Slug (`pathSlug`)
+const page = content.pages.find((candidate) =>
+  locale === 'en' ? candidate.pageKind === 'legal' && candidate.pathSlug === slug : candidate.slug === slug
+);
+const metadata = page ? mapCmsMetadata(page.seo, content) : { ...(frontmatter as { metadata?: object }).metadata };
+metadata.structuredData = [
+  breadcrumbs([
+    { name: locale === 'en' ? 'Home' : 'Startseite', url: localePath(locale, '/') },
+    { name: page ? text(page.title) : frontmatter.title, url: path },
+  ]),
+];
+---
+
+<MarkdownLayout frontmatter={{ ...frontmatter, title: page ? text(page.title) : frontmatter.title, metadata }}>
+  {page ? <Fragment set:html={renderMarkdown(page.contentMarkdown)} /> : <Fallback />}
+</MarkdownLayout>

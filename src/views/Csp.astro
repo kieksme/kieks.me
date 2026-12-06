@@ -1,0 +1,621 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Button from '~/components/ui/atoms/Button.astro';
+import Sticker from '~/components/ui/atoms/Sticker.astro';
+import Heading from '~/components/ui/atoms/Heading.astro';
+import Lead from '~/components/ui/atoms/Lead.astro';
+import Halftone from '~/components/ui/atoms/Halftone.astro';
+import Note from '~/components/ui/atoms/Note.astro';
+import SectionCTA from '~/components/widgets/SectionCTA.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import AvatarCard from '~/components/ui/molecules/AvatarCard.astro';
+import { CONTACT_EMAIL, CSP_DEMO_URL } from '~/config/site';
+import { bookingHref } from '~/i18n';
+import avatarAndre from '~/assets/pop/654-1674_team__imgAndre1.png';
+import avatarThomas from '~/assets/pop/654-1674_team__imgThomas.png';
+
+interface Props {
+  locale: 'de' | 'en';
+}
+
+const { locale } = Astro.props;
+
+const copy = {
+  de: {
+    title: 'CSP by kieks.me · Serviceportal für IT-Dienstleister und Service Desks',
+    description:
+      'Open-Source-Serviceportal für IT-Dienstleister und Service Desks: Status, Bereitschaft und Wissen vor Ihrem Ticketsystem. Einrichtung, Integration, Übergabe.',
+    sticker: 'CSP · Ihr Serviceportal. Ihr Code. Ihre Freiheit.',
+    h1: 'status, zuständigkeit, antwort: ihre kunden finden sie, bevor sie anrufen.',
+    lead: 'Wir verbinden Ihre Servicequellen in einem eigenen Open-Source-Portal, mit direktem menschlichem Support und einer Übergabe, mit der Ihr Team selbst weiterentwickeln kann.',
+    book: '30-Minuten-Gespräch buchen',
+    demo: 'Demo ansehen (synthetische Daten)',
+    badges: 'Open Source · MIT · Ihr Ticketsystem bleibt · Kein verpflichtendes Abo · Direkter Kontakt auch ohne KI',
+    noteTopLabel: '⟦PLATZHALTER / D4 / D5⟧',
+    noteTop: 'URL: kieks.me/csp oder csp.kieks.me. Design derzeit kieks.me-Marke (nicht CSP Petrol/Lime). Demo-URL:',
+    situationsTitle: 'Drei Situationen aus dem Service-Alltag',
+    situations: [
+      {
+        t: 'Störung, und alle rufen gleichzeitig an.',
+        d: 'Ihre Kunden wollen wissen, ob es an ihnen liegt oder an Ihnen.',
+      },
+      {
+        t: '„Wer ist heute zuständig?“',
+        d: 'Die Frage kostet Zeit, obwohl der Schichtplan längst existiert.',
+      },
+      {
+        t: 'Dieselbe Frage zum fünften Mal in dieser Woche.',
+        d: 'Die Antwort steht irgendwo, nur nicht dort, wo Ihre Kunden suchen.',
+      },
+    ],
+    modulesTitle: 'Ein Einstieg für alles, was vor dem Ticket kommt',
+    modulesLead:
+      'CSP bündelt die Informationen, die Ihre Servicekunden am häufigsten suchen, in einem Portal mit Ihrer Marke.',
+    thModule: 'Modul',
+    thShows: 'Was es zeigt',
+    thStatus: 'Einrichtungsstand (CSP 0.13.4)',
+    modules: [
+      ['Kontakt', 'Hotline und Notfallkontakt, direkt erreichbar', 'Öffentliches Portalmodul'],
+      [
+        'Bereitschaft (SIGNL4)',
+        'Team, Schichten, vCards und aktuelle Alerts',
+        'Provider-Verbindung pro Projekt prüfen',
+      ],
+      [
+        'Systemstatus (Uptime Kuma)',
+        'Monitorstatus und Vorfälle Ihrer Statusseite',
+        'Provider-Verbindung pro Projekt prüfen',
+      ],
+      ['Inhalte', 'Prozesse, Links zu Ihrem Ticketsystem, Ticketvorlagen, FAQ', 'Öffentliches Portalmodul'],
+      [
+        'KI-Chat (optional)',
+        'Antworten aus den Quellen Ihres Portals, mit OpenAI, Azure OpenAI oder Ollama',
+        'Provider-Verbindung pro Projekt prüfen',
+      ],
+      [
+        'Datadog (optional)',
+        'Cases, Monitorstatus, SLOs und Bereitschaften',
+        'Live-Anbindung noch ungetestet, lokale Demo vorhanden',
+      ],
+    ],
+    modulesFootnote:
+      'Produktbilder zeigen synthetische Demodaten. Die Standardmodule sind öffentlich lesbar. Veröffentlichte Inhalte müssen dafür geeignet sein.',
+    noSwitchTitle: 'Kein Systemwechsel. Ein zusätzlicher Einstieg.',
+    noSwitchText:
+      'Ihr Ticketsystem, Ihr Monitoring und Ihre ITSM-Prozesse bleiben. CSP verlinkt Ihr vorhandenes Ticketsystem und stellt Vorlagen bereit. Der KI-Chat legt keine Tickets an und verändert keine Alerts oder Schichten. CSP ist keine Migration und keine fertige Mandantenplattform: Je Servicekunde entsteht eine eigene Instanz.',
+    aiTitle: 'KI ist ein Angebot, keine Hürde.',
+    aiText:
+      'Ihre Kunden können den KI-Assistenten jederzeit überspringen. Die Hotline ist direkt erreichbar, ganz ohne KI. Mit einem eingerichteten Support-Plugin können sie im Chat schon vor der ersten KI-Nachricht eine echte Person anfordern. Der Bot pausiert, Ihr Serviceteam übernimmt.',
+    aiSmall:
+      'Die Chat-Übernahme benötigt eines der Support-Plugins für Microsoft Teams, Slack oder Telegram. Besetzung und Antwortzeiten richten sich nach Ihren vereinbarten Servicezeiten.',
+    teams: 'Microsoft Teams',
+    teamsText: ' (mit Entra-Anmeldung): lokale Demo vorhanden, Live-Anbindung laut Katalog noch zu verifizieren.',
+    slack: 'Slack:',
+    slackText: 'echte Slack-Anbindung noch ungetestet.',
+    telegram: 'Telegram:',
+    telegramText: 'echte Verbindung noch ungetestet.',
+    noteD9Label: '⟦PLATZHALTER D9⟧',
+    noteD9: 'Status aktualisieren, sobald eine Anbindung live verifiziert ist.',
+    measureTitle: 'Messen statt versprechen',
+    measureText:
+      'Ein optionaler KI-Assistent beantwortet wiederkehrende Fragen aus den freigegebenen Quellen Ihres Portals und bereitet Anliegen für Ihr Team vor. Was das in Ihrem Support bewirkt, messen wir gemeinsam im Pilot, nicht vorab im Marketing.',
+    pilotBadge: 'Pilot mit Messung',
+    measureText2:
+      'Vollständig beantwortet, vorbereitet, an Menschen übergeben, falsch beantwortet: Wir zählen jede Kategorie getrennt. Dass der direkte Weg zum Menschen funktioniert, ist ein eigenes Abnahmekriterium.',
+    stepsTitle: 'Klein anfangen, sauber messen, dann entscheiden.',
+    steps: [
+      ['30-Minuten-Orientierung:', 'Problem, heutiger Ablauf und mögliche Pilotgrenze. Unverbindlich.'],
+      [
+        'Readiness- und Scope-Phase:',
+        'Quellen, Berechtigungen, Datenrollen, Betriebsverantwortung, Servicezeiten und Abnahmekriterien. Aufwand wird separat vereinbart.',
+      ],
+      [
+        'Pilot:',
+        'eine Kundenorganisation, eine wiederkehrende Anfrageart, ein menschlicher Supportkanal, eine freigegebene Wissensbasis und ausgewählte vorhandene Quellen.',
+      ],
+      [
+        'Ausbau und Übergabe:',
+        'dokumentierter Code, Skills, UI/CI-Tokens und Betriebsanleitung. Weitere Betreuung nur, wenn Sie sie ausdrücklich beauftragen.',
+      ],
+    ],
+    noteD7Label: '⟦PLATZHALTER D7⟧',
+    noteD7: 'Preisrahmen nur, falls entschieden. Sonst keine Preise und keine Personentage nennen.',
+    freedomTitle: 'Einmal integrieren. Dauerhaft selbst bestimmen.',
+    freedom: [
+      [
+        'Keine CSP-Lizenzgebühr:',
+        'Das Produkt steht unter MIT. Sie können es nutzen, verändern und in Ihrer eigenen Infrastruktur betreiben.',
+      ],
+      ['Kein verpflichtendes Abo:', 'Einrichtung und Integration werden als individuelles Projekt vereinbart.'],
+      [
+        'Kein Zwang zum Anbieter:',
+        'Sie erhalten Projektstand, Konfiguration, Dokumentation und Skills. Ihr Team oder ein anderer Dienstleister kann weiterarbeiten.',
+      ],
+      [
+        'Klare Fremdkosten:',
+        'Hosting, SIGNL4, Microsoft- und Slack-Dienste sowie KI-Anbieter können eigene Kosten verursachen. Wir besprechen sie vorab und weisen sie separat aus.',
+      ],
+    ],
+    freedomSmall: 'Die Nutzung der CSP-Markenassets ist gesondert geregelt.',
+    checkTitle: 'Ein ehrlicher Selbst-Check',
+    goodTitle: 'Gute Voraussetzungen',
+    good: [
+      'B2B-Support mit wiederkehrenden Fragen zu Status, Zuständigkeit oder bekannten Abläufen.',
+      'Servicequellen wie Monitoring, Schichtplan, FAQ oder Ticketsystem, die bleiben sollen.',
+      'Eine Person verantwortet den Service; eine technische Ansprechperson kann die Übergabe übernehmen.',
+    ],
+    badTitle: 'Eher (noch) nicht passend',
+    bad: [
+      'Sie brauchen sofort eine vollständige ITSM- oder Mandantenplattform.',
+      'Für Integration und Betrieb ist kein Budget vorgesehen.',
+    ],
+    teamTitle: 'Zwei Ansprechpartner. Kein Callcenter.',
+    teamText:
+      'CSP ist ein Angebot der kieks.me GbR aus Leipzig, Gesellschafter André Lademann und Thomas Schöne. Sie sprechen direkt mit den Menschen, die Ihr Portal einrichten und übergeben.',
+    andreAlt: 'André Lademann, Gesellschafter der kieks.me GbR',
+    thomasAlt: 'Thomas Schöne, Gesellschafter der kieks.me GbR',
+    role: '⟦PLATZHALTER D10: Rolle und 1–2 Sätze, selbst formuliert⟧',
+    github: 'Produktcode, Plugin-Dokumentation und Kunden-Skills liegen öffentlich auf GitHub.',
+    faqTitle: 'Häufige Fragen',
+    faqs: [
+      {
+        title: 'Was genau bezahlen wir?',
+        description:
+          'Die vereinbarte Einrichtung, Anpassung, Integration und Übergabe. CSP selbst ist Open Source unter MIT. Ein individuelles Angebot macht den Projektumfang und separate Anbieter- oder Infrastrukturkosten transparent.',
+      },
+      {
+        title: 'Gibt es ein Abonnement oder laufende Lizenzkosten?',
+        description:
+          'Für CSP gibt es keine Lizenzgebühr und bei unserem Integrationsangebot kein verpflichtendes Abo. Hosting, externe Dienste und KI-Nutzung können laufende Kosten verursachen. Spätere Unterstützung oder Erweiterungen beauftragen Sie separat.',
+      },
+      {
+        title: 'Ersetzt CSP unser Ticketsystem?',
+        description:
+          'Nein. CSP ist der Einstieg vor Ihrem Ticketsystem. Das Inhalte-Modul verlinkt Ihr vorhandenes System und bietet Vorlagen. Der KI-Chat legt keine Tickets an.',
+      },
+      {
+        title: 'Bekommt jeder unserer Servicekunden ein eigenes Portal?',
+        description:
+          'Ja, jede Kundeninstanz wird eigenständig mit eigener Marke und eigener Modulauswahl betrieben. Eine fertig abgenommene Mandantenplattform ist CSP nicht.',
+      },
+      {
+        title: 'Wer betreibt das Portal?',
+        description:
+          'Das legen wir im Projekt fest: Ihr Team, Ihr Hoster oder eine andere vereinbarte Lösung. Frontend und API laufen pro Kunde getrennt.',
+      },
+      {
+        title: 'Können unsere Kunden die KI jederzeit überspringen?',
+        description:
+          'Ja. Die Hotline bietet direkten Kontakt ohne KI. Mit einem eingerichteten Teams-, Slack- oder Telegram-Plugin können Kunden im Chat vor der ersten KI-Nachricht eine Person anfordern. Es gelten Ihre vereinbarten Servicezeiten.',
+      },
+      {
+        title: 'Sind unsere Informationen automatisch privat?',
+        description:
+          'Nein. Die Standardmodule sind öffentlich. Veröffentlichte Inhalte müssen dafür geeignet sein. Geschützte Supportgespräche und die zugehörige Anmeldung werden separat eingerichtet. Datenfreigaben, KI-Anbieter und Betrieb klären wir im Projekt.',
+      },
+    ],
+    ctaTitle: 'Passt ein eigenes Serviceportal zu Ihrer Supportlandschaft?',
+    ctaText:
+      'Im Erstgespräch klären wir Ihre Quellen, den menschlichen Supportkanal und einen messbaren Pilotumfang. 30 Minuten, unverbindlich.',
+    calendarNote: 'Sie wählen einen Termin im Kalender von kieks.me. E-Mail:',
+  },
+  en: {
+    title: 'CSP by kieks.me · Service portal for IT service providers and service desks',
+    description:
+      'Open-source service portal for IT service providers and service desks: status, on-call and knowledge in front of your ticketing system. Setup, integration, handover.',
+    sticker: 'CSP · Your service portal. Your code. Your freedom.',
+    h1: 'status, ownership, answers: your customers find them before they call.',
+    lead: 'We connect your service sources in a dedicated open-source portal, with direct human support and a handover that lets your own team keep developing it.',
+    book: 'Book a 30-minute call',
+    demo: 'View demo (synthetic data)',
+    badges:
+      'Open source · MIT · Your ticketing system stays · No mandatory subscription · Direct contact without AI, too',
+    noteTopLabel: '⟦PLACEHOLDER / D4 / D5⟧',
+    noteTop:
+      'URL: kieks.me/csp or csp.kieks.me. Design currently uses the kieks.me brand (not CSP Petrol/Lime). Demo URL:',
+    situationsTitle: 'Three everyday service desk situations',
+    situations: [
+      {
+        t: 'An outage, and everyone calls at once.',
+        d: 'Your customers want to know whether the problem is on their side or yours.',
+      },
+      {
+        t: '“Who is on duty today?”',
+        d: 'The question costs time, even though the shift schedule already exists.',
+      },
+      {
+        t: 'The same question for the fifth time this week.',
+        d: 'The answer exists somewhere, just not where your customers look.',
+      },
+    ],
+    modulesTitle: 'One entry point for everything that comes before the ticket',
+    modulesLead:
+      'CSP bundles the information your service customers search for most often in a single portal under your brand.',
+    thModule: 'Module',
+    thShows: 'What it shows',
+    thStatus: 'Setup status (CSP 0.13.4)',
+    modules: [
+      ['Contact', 'Hotline and emergency contact, directly reachable', 'Public portal module'],
+      ['On-call (SIGNL4)', 'Team, shifts, vCards and current alerts', 'Check provider connection per project'],
+      [
+        'System status (Uptime Kuma)',
+        'Monitor status and incidents from your status page',
+        'Check provider connection per project',
+      ],
+      ['Content', 'Processes, links to your ticketing system, ticket templates, FAQ', 'Public portal module'],
+      [
+        'AI chat (optional)',
+        'Answers drawn from your portal’s sources, using OpenAI, Azure OpenAI or Ollama',
+        'Check provider connection per project',
+      ],
+      [
+        'Datadog (optional)',
+        'Cases, monitor status, SLOs and on-call schedules',
+        'Live integration not yet tested, local demo available',
+      ],
+    ],
+    modulesFootnote:
+      'Product images show synthetic demo data. The standard modules are publicly readable, so published content must be suitable for that.',
+    noSwitchTitle: 'No system change. One additional entry point.',
+    noSwitchText:
+      'Your ticketing system, your monitoring and your ITSM processes stay as they are. CSP links to your existing ticketing system and provides templates. The AI chat does not create tickets and does not change alerts or shifts. CSP is not a migration and not a finished multi-tenant platform: each service customer gets its own instance.',
+    aiTitle: 'AI is an offer, not a hurdle.',
+    aiText:
+      'Your customers can skip the AI assistant at any time. The hotline is directly reachable, with no AI involved. With a configured support plugin, they can request a real person in the chat even before the first AI message. The bot pauses and your service team takes over.',
+    aiSmall:
+      'Chat handover requires one of the support plugins for Microsoft Teams, Slack or Telegram. Staffing and response times follow your agreed service hours.',
+    teams: 'Microsoft Teams',
+    teamsText:
+      ' (with Entra sign-in): local demo available, live integration still to be verified according to the catalog.',
+    slack: 'Slack:',
+    slackText: 'real Slack integration not yet tested.',
+    telegram: 'Telegram:',
+    telegramText: 'real connection not yet tested.',
+    noteD9Label: '⟦PLACEHOLDER D9⟧',
+    noteD9: 'Update the status as soon as an integration has been verified live.',
+    measureTitle: 'Measure instead of promise',
+    measureText:
+      'An optional AI assistant answers recurring questions from the approved sources of your portal and prepares requests for your team. What that does for your support, we measure together in the pilot, not up front in marketing.',
+    pilotBadge: 'Pilot with measurement',
+    measureText2:
+      'Fully answered, prepared, handed over to a human, answered incorrectly: we count each category separately. That the direct path to a human works is an acceptance criterion in its own right.',
+    stepsTitle: 'Start small, measure cleanly, then decide.',
+    steps: [
+      ['30-minute orientation:', 'Problem, current workflow and possible pilot scope. Non-binding.'],
+      [
+        'Readiness and scope phase:',
+        'Sources, permissions, data roles, operational responsibility, service hours and acceptance criteria. Effort is agreed separately.',
+      ],
+      [
+        'Pilot:',
+        'one customer organization, one recurring request type, one human support channel, one approved knowledge base and selected existing sources.',
+      ],
+      [
+        'Rollout and handover:',
+        'documented code, skills, UI/CI tokens and operating guide. Further support only if you explicitly commission it.',
+      ],
+    ],
+    noteD7Label: '⟦PLACEHOLDER D7⟧',
+    noteD7: 'Price range only if decided. Otherwise do not state prices or person-days.',
+    freedomTitle: 'Integrate once. Stay in control for good.',
+    freedom: [
+      [
+        'No CSP license fee:',
+        'The product is MIT-licensed. You can use it, modify it and run it in your own infrastructure.',
+      ],
+      ['No mandatory subscription:', 'Setup and integration are agreed as an individual project.'],
+      [
+        'No vendor lock-in:',
+        'You receive the project state, configuration, documentation and skills. Your team or another provider can carry on.',
+      ],
+      [
+        'Transparent third-party costs:',
+        'Hosting, SIGNL4, Microsoft and Slack services and AI providers may incur their own costs. We discuss them up front and list them separately.',
+      ],
+    ],
+    freedomSmall: 'Use of the CSP brand assets is governed separately.',
+    checkTitle: 'An honest self-check',
+    goodTitle: 'Good prerequisites',
+    good: [
+      'B2B support with recurring questions about status, ownership or known procedures.',
+      'Service sources such as monitoring, shift schedule, FAQ or ticketing system that are meant to stay.',
+      'One person is responsible for the service; a technical contact can take over the handover.',
+    ],
+    badTitle: 'Probably not (yet) a fit',
+    bad: [
+      'You need a complete ITSM or multi-tenant platform right away.',
+      'No budget is planned for integration and operations.',
+    ],
+    teamTitle: 'Two contacts. No call center.',
+    teamText:
+      'CSP is an offering of kieks.me GbR from Leipzig, Germany, with partners André Lademann and Thomas Schöne. You talk directly to the people who set up and hand over your portal.',
+    andreAlt: 'André Lademann, partner at kieks.me GbR',
+    thomasAlt: 'Thomas Schöne, partner at kieks.me GbR',
+    role: '⟦PLACEHOLDER D10: role and 1–2 sentences, self-written⟧',
+    github: 'Product code, plugin documentation and customer skills are publicly available on GitHub.',
+    faqTitle: 'Frequently asked questions',
+    faqs: [
+      {
+        title: 'What exactly are we paying for?',
+        description:
+          'The agreed setup, customization, integration and handover. CSP itself is open source under MIT. An individual quote makes the project scope and separate provider or infrastructure costs transparent.',
+      },
+      {
+        title: 'Is there a subscription or ongoing license cost?',
+        description:
+          'CSP has no license fee, and our integration offering has no mandatory subscription. Hosting, external services and AI usage may cause ongoing costs. Later support or extensions are commissioned separately.',
+      },
+      {
+        title: 'Does CSP replace our ticketing system?',
+        description:
+          'No. CSP is the entry point in front of your ticketing system. The content module links to your existing system and offers templates. The AI chat does not create tickets.',
+      },
+      {
+        title: 'Does each of our service customers get its own portal?',
+        description:
+          'Yes, each customer instance is operated independently with its own brand and its own module selection. CSP is not a finished, production-accepted multi-tenant platform.',
+      },
+      {
+        title: 'Who operates the portal?',
+        description:
+          'We define that in the project: your team, your hosting provider or another agreed solution. Frontend and API run separately per customer.',
+      },
+      {
+        title: 'Can our customers skip the AI at any time?',
+        description:
+          'Yes. The hotline offers direct contact without AI. With a configured Teams, Slack or Telegram plugin, customers can request a person in the chat before the first AI message. Your agreed service hours apply.',
+      },
+      {
+        title: 'Is our information automatically private?',
+        description:
+          'No. The standard modules are public, so published content must be suitable for that. Protected support conversations and the related sign-in are set up separately. We clarify data releases, AI providers and operations in the project.',
+      },
+    ],
+    ctaTitle: 'Does your own service portal fit your support landscape?',
+    ctaText:
+      'In an initial call we clarify your sources, the human support channel and a measurable pilot scope. 30 minutes, non-binding.',
+    calendarNote: 'You pick a slot in the kieks.me calendar. Email:',
+  },
+}[locale];
+
+const metadata = {
+  title: copy.title,
+  description: copy.description,
+  ignoreTitleTemplate: true,
+};
+
+const booking = bookingHref(locale);
+
+/** Design note: /csp uses kieks.me brand (Navy/Aqua/Fuchsia, Hanken Grotesk), not CSP Petrol/Lime — ⟦ENTSCHEIDUNG D5⟧ */
+---
+
+<Layout metadata={metadata} locale={locale}>
+  <section class="relative overflow-hidden not-prose" style="background: var(--pop-purple-deep);">
+    <Halftone
+      class="hidden md:block right-0 top-0"
+      width={700}
+      height={560}
+      pitch={22}
+      origin="top-right"
+      d0={15.8}
+      k={0.0178}
+      color="#ff008f"
+      opacity={0.55}
+    />
+    <div class="relative mx-auto max-w-[1440px] px-5 md:px-20 pt-16 md:pt-[88px] pb-16 flex flex-col gap-7 max-w-4xl">
+      <Sticker color="aqua" shadow="fuchsia" rotate={3}>{copy.sticker}</Sticker>
+      <Heading level={1} size="l" color="#fff" shadowColor="var(--pop-navy)" shadowSize="6px 6px 0">
+        {copy.h1}
+      </Heading>
+      <Lead tone="onColor" class="!text-white/90 max-w-3xl">
+        {copy.lead}
+      </Lead>
+      <div class="flex flex-col sm:flex-row gap-5">
+        <Button variant="primary" text={copy.book} href={booking} icon="tabler:calendar-event" />
+        <Button
+          variant="secondary"
+          shadow="aqua"
+          text={copy.demo}
+          href={CSP_DEMO_URL.startsWith('http') || CSP_DEMO_URL.startsWith('/') ? CSP_DEMO_URL : '#demo-placeholder'}
+        />
+      </div>
+      <p class="text-sm text-white/80">
+        {copy.badges}
+      </p>
+      <Note label={copy.noteTopLabel} class="max-w-2xl">
+        {copy.noteTop}
+        {CSP_DEMO_URL}
+      </Note>
+    </div>
+  </section>
+
+  <section class="not-prose py-12 md:py-16" id="demo-placeholder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <h2 class="font-heading text-3xl font-bold text-navy dark:text-white">{copy.situationsTitle}</h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        {
+          copy.situations.map((item) => (
+            <article class="kanten-card p-6">
+              <h3 class="font-heading font-bold text-lg text-navy dark:text-white">{item.t}</h3>
+              <p class="mt-2 text-muted">{item.d}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose py-12 md:py-16 bg-navy-50 dark:bg-navy/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 overflow-x-auto">
+      <h2 class="font-heading text-3xl font-bold text-navy dark:text-white">
+        {copy.modulesTitle}
+      </h2>
+      <p class="mt-4 text-lg text-muted max-w-3xl">
+        {copy.modulesLead}
+      </p>
+      <table class="mt-8 w-full text-left text-sm border-collapse min-w-[40rem]">
+        <thead>
+          <tr class="border-b-2 border-navy text-navy dark:text-aqua dark:border-aqua">
+            <th class="py-3 pr-4 font-heading">{copy.thModule}</th>
+            <th class="py-3 pr-4 font-heading">{copy.thShows}</th>
+            <th class="py-3 font-heading">{copy.thStatus}</th>
+          </tr>
+        </thead>
+        <tbody class="text-muted">
+          {
+            copy.modules.map(([module, shows, status], index) => (
+              <tr class:list={[index < copy.modules.length - 1 && 'border-b border-navy-100 dark:border-navy-300']}>
+                <td class="py-3 pr-4 font-semibold text-navy dark:text-white">{module}</td>
+                <td class="py-3 pr-4">{shows}</td>
+                <td class="py-3">{status}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <p class="mt-4 text-sm text-muted">
+        {copy.modulesFootnote}
+      </p>
+    </div>
+  </section>
+
+  <section class="not-prose py-12 md:py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 space-y-10">
+      <div>
+        <h2 class="font-heading text-2xl md:text-3xl font-bold text-navy dark:text-white">
+          {copy.noSwitchTitle}
+        </h2>
+        <p class="mt-4 text-lg text-muted">
+          {copy.noSwitchText}
+        </p>
+      </div>
+      <div>
+        <h2 class="font-heading text-2xl md:text-3xl font-bold text-navy dark:text-white">
+          {copy.aiTitle}
+        </h2>
+        <p class="mt-4 text-lg text-muted">
+          {copy.aiText}
+        </p>
+        <p class="mt-3 text-sm text-muted">
+          {copy.aiSmall}
+        </p>
+        <ul class="mt-4 space-y-2 text-muted list-disc pl-5">
+          <li>
+            <strong>{copy.teams}</strong>{copy.teamsText}
+          </li>
+          <li><strong>{copy.slack}</strong> {copy.slackText}</li>
+          <li><strong>{copy.telegram}</strong> {copy.telegramText}</li>
+        </ul>
+        <Note label={copy.noteD9Label} class="mt-4">
+          {copy.noteD9}
+        </Note>
+      </div>
+      <div>
+        <h2 class="font-heading text-2xl md:text-3xl font-bold text-navy dark:text-white">{copy.measureTitle}</h2>
+        <p class="mt-4 text-lg text-muted">
+          {copy.measureText}
+        </p>
+        <p class="mt-3 inline-block bg-aqua text-navy font-heading font-bold px-3 py-1 text-sm">{copy.pilotBadge}</p>
+        <p class="mt-3 text-muted">
+          {copy.measureText2}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose py-12 md:py-16 bg-navy-50 dark:bg-navy/40">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <h2 class="font-heading text-2xl md:text-3xl font-bold text-navy dark:text-white">
+        {copy.stepsTitle}
+      </h2>
+      <ol class="mt-6 space-y-4 text-muted list-decimal pl-5">
+        {
+          copy.steps.map(([label, text]) => (
+            <li>
+              <strong class="text-navy dark:text-white">{label}</strong> {text}
+            </li>
+          ))
+        }
+      </ol>
+      <Note label={copy.noteD7Label} class="mt-6">
+        {copy.noteD7}
+      </Note>
+    </div>
+  </section>
+
+  <section class="not-prose py-12 md:py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <h2 class="font-heading text-2xl md:text-3xl font-bold text-navy dark:text-white">
+        {copy.freedomTitle}
+      </h2>
+      <ul class="mt-6 space-y-3 text-muted list-disc pl-5">
+        {
+          copy.freedom.map(([label, text]) => (
+            <li>
+              <strong class="text-navy dark:text-white">{label}</strong> {text}
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-4 text-sm text-muted">{copy.freedomSmall}</p>
+    </div>
+  </section>
+
+  <section class="not-prose py-12 md:py-16 bg-navy-50 dark:bg-navy/40">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <h2 class="font-heading text-2xl md:text-3xl font-bold text-navy dark:text-white">{copy.checkTitle}</h2>
+      <div class="mt-6 grid gap-6 md:grid-cols-2">
+        <div class="kanten-card p-5">
+          <h3 class="font-heading font-bold text-navy dark:text-white">{copy.goodTitle}</h3>
+          <ul class="mt-3 space-y-2 text-sm text-muted list-disc pl-4">
+            {copy.good.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="kanten-card kanten-card--fuchsia p-5">
+          <h3 class="font-heading font-bold text-navy dark:text-white">{copy.badTitle}</h3>
+          <ul class="mt-3 space-y-2 text-sm text-muted list-disc pl-4">
+            {copy.bad.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose py-12 md:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <h2 class="font-heading text-2xl md:text-3xl font-bold text-navy dark:text-white">
+        {copy.teamTitle}
+      </h2>
+      <p class="mt-4 text-lg text-muted max-w-3xl">
+        {copy.teamText}
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-10">
+        <AvatarCard name="André Lademann" label="andré" image={avatarAndre} imageAlt={copy.andreAlt} role={copy.role} />
+        <AvatarCard
+          name="Thomas Schöne"
+          label="thomas"
+          image={avatarThomas}
+          imageAlt={copy.thomasAlt}
+          role={copy.role}
+        />
+      </div>
+      <p class="mt-6 text-muted">{copy.github}</p>
+      <div class="mt-3 flex flex-wrap gap-4">
+        <a href="https://github.com/kieksme/csp" target="_blank" rel="noopener noreferrer">github.com/kieksme/csp →</a>
+        <a href="https://github.com/kieksme/csp-brand" target="_blank" rel="noopener noreferrer"
+          >github.com/kieksme/csp-brand →</a
+        >
+      </div>
+    </div>
+  </section>
+
+  <FAQs title={copy.faqTitle} columns={1} classes={{ container: 'max-w-4xl' }} items={copy.faqs} />
+
+  <SectionCTA title={copy.ctaTitle} text={copy.ctaText} ctaText={copy.book} ctaHref={booking} showEmailLink={true} />
+  <div class="text-center pb-10 -mt-2 px-4">
+    <p class="text-sm text-muted">
+      {copy.calendarNote}{' '}
+      {CONTACT_EMAIL}
+    </p>
+  </div>
+</Layout>

@@ -2,8 +2,13 @@
 import TrainingTeaser from './TrainingTeaser.astro';
 import { loadCmsBuildContent, relationId } from '~/utils/payload-build';
 import { cmsTrainings } from '~/utils/trainings';
-const content = await loadCmsBuildContent();
-const home = content.pages.find((page) => page.pageKind === 'home' && page.slug === 'startseite');
+import { localeFromUrl } from '~/i18n';
+interface Props {
+  locale?: 'de' | 'en';
+}
+const { locale = localeFromUrl(Astro.url) } = Astro.props;
+const content = await loadCmsBuildContent(locale);
+const home = content.pages.find((page) => page.pageKind === 'home' && (locale === 'en' || page.slug === 'startseite'));
 const sections = Array.isArray(home?.sections) ? home.sections : [];
 const trainings = cmsTrainings(content);
 const selected = sections

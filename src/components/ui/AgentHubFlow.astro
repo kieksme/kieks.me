@@ -1,4 +1,6 @@
 ---
+import { localeFromPath } from '~/utils/locale';
+const en = localeFromPath(Astro.url.pathname) === 'en';
 /**
  * Pop-Art flow diagram: Produktteams → Review → Agent-Hub → Entwicklerrechner & CI
  * Öffentliche Marketplaces are shown as blocked.
@@ -7,33 +9,36 @@
 
 <figure class="agent-hub-flow not-prose" aria-labelledby="agent-hub-flow-caption">
   <figcaption id="agent-hub-flow-caption" class="sr-only">
-    Ablauf: Produktteams reichen ein, Review prüft, Agent-Hub stellt bereit, Entwicklerrechner und CI nutzen nur
-    Freigegebenes. Öffentliche Marketplaces sind blockiert.
+    {
+      en
+        ? 'Flow: product teams submit, review checks, the Agent Hub provides, developer machines and CI use only approved items. Public marketplaces are blocked.'
+        : 'Ablauf: Produktteams reichen ein, Review prüft, Agent-Hub stellt bereit, Entwicklerrechner und CI nutzen nur Freigegebenes. Öffentliche Marketplaces sind blockiert.'
+    }
   </figcaption>
 
   <div class="agent-hub-flow__track" role="list">
     <div class="agent-hub-flow__node agent-hub-flow__node--aqua" role="listitem">
       <span class="agent-hub-flow__step">01</span>
-      <span class="agent-hub-flow__label">Produktteams</span>
-      <span class="agent-hub-flow__hint">reichen ein</span>
+      <span class="agent-hub-flow__label">{en ? 'Product teams' : 'Produktteams'}</span>
+      <span class="agent-hub-flow__hint">{en ? 'submit' : 'reichen ein'}</span>
     </div>
     <span class="agent-hub-flow__arrow" aria-hidden="true">→</span>
     <div class="agent-hub-flow__node agent-hub-flow__node--fuchsia" role="listitem">
       <span class="agent-hub-flow__step">02</span>
       <span class="agent-hub-flow__label">Review</span>
-      <span class="agent-hub-flow__hint">prüft</span>
+      <span class="agent-hub-flow__hint">{en ? 'checks' : 'prüft'}</span>
     </div>
     <span class="agent-hub-flow__arrow" aria-hidden="true">→</span>
     <div class="agent-hub-flow__node agent-hub-flow__node--navy" role="listitem">
       <span class="agent-hub-flow__step">03</span>
-      <span class="agent-hub-flow__label">Agent-Hub</span>
-      <span class="agent-hub-flow__hint">versioniert &amp; pinnt</span>
+      <span class="agent-hub-flow__label">{en ? 'Agent Hub' : 'Agent-Hub'}</span>
+      <span class="agent-hub-flow__hint">{en ? 'versions & pins' : 'versioniert & pinnt'}</span>
     </div>
     <span class="agent-hub-flow__arrow" aria-hidden="true">→</span>
     <div class="agent-hub-flow__node agent-hub-flow__node--purple" role="listitem">
       <span class="agent-hub-flow__step">04</span>
-      <span class="agent-hub-flow__label">Entwicklerrechner &amp; CI</span>
-      <span class="agent-hub-flow__hint">nur Freigegebenes</span>
+      <span class="agent-hub-flow__label">{en ? 'Developer machines & CI' : 'Entwicklerrechner & CI'}</span>
+      <span class="agent-hub-flow__hint">{en ? 'approved only' : 'nur Freigegebenes'}</span>
     </div>
   </div>
 
@@ -44,8 +49,14 @@
       <line x1="15" y1="33" x2="33" y2="15" stroke="#e8202a" stroke-width="3.5" stroke-linecap="square"></line>
     </svg>
     <div>
-      <p class="agent-hub-flow__blocked-title">öffentliche Marketplaces</p>
-      <p class="agent-hub-flow__blocked-text">blockiert — kein direkter Weg auf Entwicklerrechner oder in die CI</p>
+      <p class="agent-hub-flow__blocked-title">{en ? 'public marketplaces' : 'öffentliche Marketplaces'}</p>
+      <p class="agent-hub-flow__blocked-text">
+        {
+          en
+            ? 'blocked — no direct path to developer machines or CI'
+            : 'blockiert — kein direkter Weg auf Entwicklerrechner oder in die CI'
+        }
+      </p>
     </div>
   </div>
 </figure>

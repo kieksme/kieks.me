@@ -111,6 +111,37 @@ describe('editable site sections with static fallback', () => {
     expect(content.team).toEqual(resolveSiteContent().team);
   });
 
+  it('gives every fallback MCP server except HTTP Kit capabilities and matching install packages', () => {
+    for (const server of fallbackMcpServers) {
+      expect(server.capabilities?.length).toBeGreaterThanOrEqual(3);
+      expect(server.capabilities?.length).toBeLessThanOrEqual(5);
+      if (server.url.endsWith('/mcp-http-kit')) {
+        expect(server.install).toBeUndefined();
+        continue;
+      }
+      expect(server.install?.packages.join(', ')).toBe(server.npm);
+    }
+  });
+
+  it('renders CMS MCP servers with an unknown repository URL without capabilities or install', () => {
+    const content = resolveSiteContent({
+      'mcp-projects': [
+        {
+          ...published,
+          id: 1,
+          sortOrder: 10,
+          kind: 'mcp-server',
+          name: 'Other MCP',
+          summary: 's',
+          repositoryUrl: 'https://github.com/kieksme/mcp-unknown',
+          npmPackages: [{ name: '@kieksme/other' }],
+        },
+      ],
+    });
+    expect(content.mcpServers[0].capabilities).toBeUndefined();
+    expect(content.mcpServers[0].install).toBeUndefined();
+  });
+
   it('maps Datahub team and MCP project documents', () => {
     const content = resolveSiteContent({
       team: [{ ...published, id: 1, slug: 'andre', name: 'André Lademann', position: 'Gesellschafter' }],
@@ -154,6 +185,8 @@ describe('editable site sections with static fallback', () => {
         npm: '@kieksme/contabo-mcp, @kieksme/x',
         license: 'GPL-3.0',
         url: 'https://github.com/kieksme/mcp-contabo',
+        capabilities: fallbackMcpServers[0].capabilities,
+        install: fallbackMcpServers[0].install,
       },
     ]);
     expect(content.homeProjects.map((p) => p.name)).toEqual(['mcp-server · contabo']);
@@ -549,7 +582,7 @@ describe('editable site sections with static fallback', () => {
 
   it('keeps the team placeholder hint only while no real role or biography exists', async () => {
     const { readFile } = await import('node:fs/promises');
-    const page = await readFile(new URL('../../../src/pages/index.astro', import.meta.url), 'utf8');
+    const page = await readFile(new URL('../../../src/views/Home.astro', import.meta.url), 'utf8');
     expect(page).toContain('teamTextsMissing &&');
     // Fallback founders ship with real roles and bios — the homepage hint stays hidden.
     const fallback = resolveSiteContent().team;

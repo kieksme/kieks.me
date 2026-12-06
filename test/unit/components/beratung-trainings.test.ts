@@ -21,16 +21,19 @@ const training = (id: number, slug: string, title: string) => ({
   deliveryLanguages: ['de'],
 });
 
-const render = async (data: CmsBuildContent) => {
+const render = async (data: CmsBuildContent, locale: 'de' | 'en' = 'de') => {
   vi.resetModules();
   vi.doMock('../../../src/utils/payload-build', async (original) => ({
     ...(await original<object>()),
     loadCmsBuildContent: async () => data,
   }));
   vi.doMock('~/layouts/PageLayout.astro', async () => import('./stub-layout.astro'));
-  const { default: Page } = await import('../../../src/pages/leistungen/beratung.astro');
+  const { default: Page } = await import('../../../src/views/ServiceConsulting.astro');
   const container = await AstroContainer.create();
-  const html = await container.renderToString(Page, { request: new Request('http://localhost/leistungen/beratung') });
+  const html = await container.renderToString(Page, {
+    props: { locale },
+    request: new Request('http://localhost/leistungen/beratung'),
+  });
   // Drop dev-only source annotations so the markup assertions stay readable
   return html.replace(/ data-astro-[a-z0-9-]+(="[^"]*")?/g, '');
 };
@@ -48,6 +51,11 @@ describe('/leistungen/beratung trainings section', () => {
     expect(html).toContain('href="/trainings"');
     expect(html.indexOf('Workshops</h2>')).toBeLessThan(html.indexOf('>Trainings</h2>'));
     expect(html.indexOf('>Trainings</h2>')).toBeLessThan(html.indexOf('Unsere Haltung'));
+  });
+  it('omits the section on the English page', async () => {
+    const html = await render(content([training(7, 'ki-praxis', 'KI Praxis')]), 'en');
+    expect(html).not.toContain('>Trainings</h2>');
+    expect(html).toContain('Workshops</h2>');
   });
   it('omits the section without trainings', async () => {
     const html = await render(content([]));

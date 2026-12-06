@@ -1,5 +1,7 @@
 ---
 import Sticker from '~/components/ui/atoms/Sticker.astro';
+import { localeFromPath } from '~/utils/locale';
+import { t } from '~/i18n/ui';
 
 export interface Props {
   sticker?: string;
@@ -7,11 +9,8 @@ export interface Props {
   class?: string;
 }
 
-const {
-  sticker = 'unsere haltung',
-  text = 'einfach statt kompliziert  ·  bewährt statt modisch  ·  offen statt abhängig',
-  class: className = '',
-} = Astro.props;
+const ui = t(localeFromPath(Astro.url.pathname));
+const { sticker = ui.ourStance, text = ui.marquee, class: className = '' } = Astro.props;
 const statements = text.split(/\s*·\s*/).filter(Boolean);
 ---
 

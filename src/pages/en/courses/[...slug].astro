@@ -6,8 +6,7 @@ import { cmsCourses } from '~/utils/courses';
 import type { Course } from '~/utils/courses';
 export async function getStaticPaths() {
   const content = await loadCmsBuildContent('en');
-  // The English site only exists once the localized Datahub is enabled.
-  if (!content.enabled) return [];
+  // The overview always exists (empty state); course pages only once the localized Datahub is enabled.
   const courses = cmsCourses(content);
   return [
     { params: { slug: undefined }, props: { courses, course: undefined } },

@@ -1,10 +1,11 @@
 ---
 import { workshopTopics } from '~/content-model/workshops';
 import { CONTACT_EMAIL } from '~/config/site';
+import { localeFromUrl } from '~/i18n';
 interface Props {
   locale?: 'de' | 'en';
 }
-const { locale = 'de' } = Astro.props;
+const { locale = localeFromUrl(Astro.url) } = Astro.props;
 const english = locale === 'en';
 ---
 

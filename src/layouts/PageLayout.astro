@@ -3,26 +3,36 @@ import Layout from '~/layouts/Layout.astro';
 import Header from '~/components/ui/organisms/Header.astro';
 import Footer from '~/components/ui/organisms/Footer.astro';
 import { headerData, footerData } from '~/navigation';
+import { headerDataEn, footerDataEn } from '~/navigation.en';
 import { getSiteContent } from '~/utils/site-content';
+import { localeFromPath } from '~/utils/locale';
+import type { Locale } from '~/utils/locale';
 import type { CallToAction, MetaData } from '~/types';
 
 export interface Props {
   metadata?: MetaData;
+  /** Defaults to the language of the URL (`/en/...` is English). */
+  locale?: Locale;
 }
 
 const { metadata } = Astro.props;
-const site = await getSiteContent();
+const locale: Locale = Astro.props.locale ?? localeFromPath(Astro.url.pathname);
+const site = await getSiteContent(locale);
+const nav = locale === 'en' ? headerDataEn : headerData;
+const foot = locale === 'en' ? footerDataEn : footerData;
 const header = {
-  ...headerData,
+  ...nav,
   links: site.header,
-  actions: (site.headerActions ?? headerData.actions) as CallToAction[],
+  actions: (site.headerActions ?? nav.actions) as CallToAction[],
 };
 const footer = {
-  ...footerData,
+  ...foot,
   links: site.footerColumns,
   secondaryLinks: site.legalLinks,
   socialLinks: site.socialLinks,
-  footNote: site.footNote ?? footerData.footNote,
+  footNote: site.footNote ?? foot.footNote,
+  locale,
+  homeHref: locale === 'en' ? '/en' : undefined,
 };
 ---
 

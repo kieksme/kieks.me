@@ -131,6 +131,10 @@ export interface SiteMcpServerView {
   url: string;
   /** Sanitized HTML from the rich-text description (plain `description` is the fallback). */
   descriptionHtml?: string;
+  /** Short German bullet points ("Was kann er?"); only from the static fallback. */
+  capabilities?: string[];
+  /** npx install info; absent for libraries. `envHint` names the env variables, never values. */
+  install?: { packages: string[]; envHint?: string };
 }
 export interface SiteOtherProjectView {
   name: string;
@@ -172,6 +176,8 @@ export interface SiteContent {
   faqsLeft: SiteFaqView[];
   faqsRight: SiteFaqView[];
   team: SiteTeamView[];
+  /** KI assistants shown under the team (not people). */
+  aiTeam: { title: string; description: string; accent: PopAccent }[];
   homeProjects: { name: string; href: string; color: PopAccent }[];
   mcpServers: SiteMcpServerView[];
   otherProjects: SiteOtherProjectView[];

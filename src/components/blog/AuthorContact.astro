@@ -1,14 +1,22 @@
 ---
+import { localeFromPath } from '~/utils/locale';
 export interface Props {
   authorSlug: string;
   authorName: string;
   isDemo?: boolean;
 }
 const { authorSlug, authorName, isDemo = false } = Astro.props;
+const en = localeFromPath(Astro.url.pathname) === 'en';
 if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(authorSlug)) throw new Error('Invalid public author slug');
 ---
 
 <form
+  lang={en ? 'en' : 'de'}
+  data-sending={en ? 'Your message is being sent …' : 'Deine Nachricht wird gesendet …'}
+  data-sent={en ? 'Thank you! Your message has reached us.' : 'Danke! Deine Nachricht ist bei uns angekommen.'}
+  data-failed={en
+    ? 'The message could not be sent right now. Please try again later.'
+    : 'Die Nachricht konnte gerade nicht gesendet werden. Bitte versuche es später erneut.'}
   method="post"
   action={`https://datahub.kieks.me/api/author-contact/${authorSlug}`}
   data-author-contact
@@ -16,9 +24,9 @@ if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(authorSlug)) throw new Error('Invalid pub
   data-demo={isDemo ? 'true' : undefined}
   class="grid gap-4 mt-8 max-w-xl"
 >
-  <h2 class="text-2xl font-heading font-bold">Nachricht an {authorName}</h2>
+  <h2 class="text-2xl font-heading font-bold">{en ? `Message to ${authorName}` : `Nachricht an ${authorName}`}</h2>
   <label class="grid gap-1"
-    >Dein Name<input
+    >{en ? 'Your name' : 'Dein Name'}<input
       class="border rounded px-3 py-2 bg-transparent"
       name="name"
       autocomplete="name"
@@ -27,7 +35,7 @@ if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(authorSlug)) throw new Error('Invalid pub
     /></label
   >
   <label class="grid gap-1"
-    >Deine E-Mail-Adresse<input
+    >{en ? 'Your email address' : 'Deine E-Mail-Adresse'}<input
       class="border rounded px-3 py-2 bg-transparent"
       type="email"
       name="email"
@@ -37,7 +45,7 @@ if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(authorSlug)) throw new Error('Invalid pub
     /></label
   >
   <label class="grid gap-1"
-    >Deine Nachricht<textarea
+    >{en ? 'Your message' : 'Deine Nachricht'}<textarea
       class="border rounded px-3 py-2 bg-transparent"
       name="message"
       rows="6"
@@ -47,12 +55,16 @@ if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(authorSlug)) throw new Error('Invalid pub
   >
   <div hidden aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
   <p class="text-sm">
-    Deine Nachricht wird zur Bearbeitung in unserem Backend gespeichert. Hinweise findest du in der <a
-      href="/datenschutz"
-      class="underline">Datenschutzerklärung</a
+    {
+      en
+        ? 'Your message is stored in our backend for processing. You can find details in the '
+        : 'Deine Nachricht wird zur Bearbeitung in unserem Backend gespeichert. Hinweise findest du in der '
+    }<a href={en ? '/en/privacy' : '/datenschutz'} class="underline">{en ? 'privacy policy' : 'Datenschutzerklärung'}</a
     >.
   </p>
-  <button type="submit" disabled={isDemo} class="btn-primary justify-self-start">Nachricht senden</button>
+  <button type="submit" disabled={isDemo} class="btn-primary justify-self-start"
+    >{en ? 'Send message' : 'Nachricht senden'}</button
+  >
   <p data-contact-status role="status" aria-live="polite"></p>
 </form>
 <script>
@@ -67,7 +79,7 @@ if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(authorSlug)) throw new Error('Invalid pub
         const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
         const data = new FormData(form);
         button.disabled = true;
-        status.textContent = 'Deine Nachricht wird gesendet …';
+        status.textContent = form.dataset.sending!;
         try {
           const response = await fetch(form.dataset.endpoint!, {
             method: 'POST',
@@ -82,10 +94,10 @@ if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(authorSlug)) throw new Error('Invalid pub
             signal: AbortSignal.timeout(15000),
           });
           if (!response.ok) throw new Error('unavailable');
-          status.textContent = 'Danke! Deine Nachricht ist bei uns angekommen.';
+          status.textContent = form.dataset.sent!;
           form.reset();
         } catch {
-          status.textContent = 'Die Nachricht konnte gerade nicht gesendet werden. Bitte versuche es später erneut.';
+          status.textContent = form.dataset.failed!;
         } finally {
           button.disabled = false;
         }

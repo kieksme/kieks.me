@@ -6,6 +6,8 @@ import Flames from '~/components/ui/atoms/Flames.astro';
 import SpeechBubble from '~/components/ui/molecules/SpeechBubble.astro';
 import Note from '~/components/ui/atoms/Note.astro';
 import { BOOKING_URL, CONTACT_EMAIL, HAS_BOOKING_URL } from '~/config/site';
+import { localeFromPath } from '~/utils/locale';
+import { t } from '~/i18n/ui';
 
 export interface Props {
   title: string;
@@ -19,11 +21,15 @@ export interface Props {
 const {
   title,
   text,
-  ctaText = 'Erstgespräch buchen',
-  ctaHref = BOOKING_URL,
+  ctaText: ctaTextProp,
+  ctaHref: ctaHrefProp,
   showEmailLink = false,
   class: className = '',
 } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const ui = t(locale);
+const ctaText = ctaTextProp ?? ui.bookCall;
+const ctaHref = ctaHrefProp ?? (locale === 'en' && BOOKING_URL === '/kontakt' ? '/en/contact' : BOOKING_URL);
 ---
 
 <section class:list={['pop-cta relative overflow-hidden not-prose', className]} style="background: var(--pop-fuchsia);">
@@ -82,7 +88,7 @@ const {
               class="font-heading font-extrabold text-base md:text-lg"
               style="color: var(--text-link);"
             >
-              Lieber per E-Mail: {CONTACT_EMAIL}
+              {ui.emailInstead} {CONTACT_EMAIL}
             </a>
           )
         }
@@ -90,8 +96,8 @@ const {
     </SpeechBubble>
     {
       !HAS_BOOKING_URL && (
-        <Note label="⟦PLATZHALTER⟧" class="md:mx-auto mt-6 md:mt-7 max-w-[460px] text-left">
-          Buchungslink fürs 30-Minuten-Erstgespräch (Tool noch offen).
+        <Note label={ui.placeholderLabel} class="md:mx-auto mt-6 md:mt-7 max-w-[460px] text-left">
+          {ui.bookingPlaceholder}
         </Note>
       )
     }

@@ -4,7 +4,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 
 const ORIGIN = 'https://kieks.me';
-const NOINDEX = [/^404\.html$/, /^kontakt-erfolgreich\//, /^docs\//];
+const NOINDEX = [/^404\.html$/, /^kontakt-erfolgreich\//, /^en\/contact-success\//, /^docs\//];
 
 function attrs(tag) {
   const out = {};
