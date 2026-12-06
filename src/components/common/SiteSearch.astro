@@ -93,9 +93,13 @@ const t = english
     color: var(--pop-navy);
   }
   .site-search-dialog mark {
-    background: var(--pop-fuchsia);
-    color: #fff;
+    background: var(--pop-aqua);
+    color: var(--pop-navy);
     padding: 0 2px;
+  }
+  .site-search-dialog [role='option'][aria-selected='true'] mark {
+    background: var(--pop-navy);
+    color: var(--pop-aqua);
   }
   [data-site-search-trigger]:not([hidden]) {
     display: inline-flex;
@@ -116,6 +120,7 @@ const t = english
 
     let pagefind: Pagefind | null = null;
     let loadFailed = false;
+    let loadedLang = '';
     let lastFocus: HTMLElement | null = null;
     let active = -1;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -160,11 +165,21 @@ const t = english
     };
 
     const loadPagefind = async (): Promise<Pagefind | null> => {
-      if (pagefind || loadFailed) return pagefind;
+      if (loadFailed) return pagefind;
+      const lang = document.documentElement.lang;
+      if (pagefind) {
+        // ClientRouter wechselt die Sprache ohne Reload: Index neu initialisieren, damit <html lang> greift
+        if (loadedLang !== lang) {
+          await (pagefind as Pagefind & { destroy?: () => Promise<void> }).destroy?.();
+          loadedLang = lang;
+        }
+        return pagefind;
+      }
       try {
         // Pfad per Variable, damit Vite/Astro den Import nicht beim Build auflösen
         const url = '/pagefind/pagefind.js';
         pagefind = (await import(/* @vite-ignore */ url)) as Pagefind;
+        loadedLang = lang;
       } catch {
         loadFailed = true;
       }
@@ -195,7 +210,7 @@ const t = english
         if (id !== seq) return;
         clearResults();
         if (!items.length) {
-          setStatus(`${p.d.dataset.empty} „${q}“`);
+          setStatus(p.d.dataset.lang === 'en' ? `${p.d.dataset.empty} “${q}”` : `${p.d.dataset.empty} „${q}“`);
           return;
         }
         items.forEach((item, i) => {
@@ -273,6 +288,8 @@ const t = english
         if (link) {
           e.preventDefault();
           link.click();
+          // Gleiche Seite: keine Navigation, Dialog trotzdem schließen
+          close();
         }
       } else if (e.key === 'Tab') {
         // Fokusfalle: nur Eingabe und Schließen-Button sind tabbar
