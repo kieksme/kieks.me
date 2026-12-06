@@ -73,6 +73,10 @@ approver: their frontmatter sets it. Each agent replies with one line;
 you are notified when it finishes, and you advance that job then. While agents
 run, don't poll and don't wait: end your turn with a one-line status.
 
+Give every Agent call a `description` that starts with the job id, then the
+agent: `<id> · builder`, `<id> · reviewer-ux`. The app lists them grouped under
+the job, and the dashboard shows the same agents nested under the job's card.
+
 Every prompt starts with the job's header, built from `job.json`:
 
 ```
