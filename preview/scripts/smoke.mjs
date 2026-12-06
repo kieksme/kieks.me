@@ -162,7 +162,7 @@ try {
   assert.ok(!homeHtml.includes(secret), 'secret must never be rendered');
   assert.match(
     homeHtml,
-    /<img alt="kieks\.me" src="data:image\/svg\+xml,[^"]*circle%20cx='249\.5'%20cy='275\.5'%20r='221\.5'/,
+    /<img\b(?=[^>]*\balt="kieks\.me")[^>]*\bsrc="data:image\/svg\+xml,[^"]*circle%20cx='249\.5'%20cy='275\.5'%20r='221\.5'/,
     'original circle logo preserved'
   );
   assert.ok(homeHtml.includes('Interne Vorschau'));
