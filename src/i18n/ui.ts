@@ -20,6 +20,18 @@ const ui = {
     legalNotice: 'Impressum',
     contact: 'Kontakt',
     menu: 'menü',
+    search: {
+      open: 'Suche öffnen',
+      shortcut: 'Strg K / ⌘K',
+      dialog: 'Seitensuche',
+      label: 'Suche',
+      close: 'Suche schließen',
+      hint: 'Suchbegriff eingeben, um die Seite zu durchsuchen.',
+      // {q} wird zur Laufzeit durch die Suchanfrage (als Text) ersetzt
+      empty: 'Keine Treffer für „{q}“',
+      loading: 'Suche läuft …',
+      unavailable: 'Suche ist in dieser Umgebung nicht verfügbar.',
+    },
   },
   en: {
     bookCall: 'Book an intro call',
@@ -36,6 +48,18 @@ const ui = {
     legalNotice: 'Legal notice',
     contact: 'Contact',
     menu: 'menu',
+    search: {
+      open: 'Open search',
+      shortcut: 'Ctrl K / ⌘K',
+      dialog: 'Site search',
+      label: 'Search',
+      close: 'Close search',
+      hint: 'Type to search the site.',
+      // {q} is replaced at runtime by the query (as text)
+      empty: 'No results for “{q}”',
+      loading: 'Searching…',
+      unavailable: 'Search is not available in this environment.',
+    },
   },
 } as const;
 

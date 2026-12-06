@@ -38,4 +38,13 @@ describe('Seitensuche', () => {
     expect(html).toContain('aria-label="Close search"');
     expect(html).toContain('<label for="site-search-input"');
   });
+
+  it('Statustexte kommen pro Sprache aus i18n, Anfrage nur als Platzhalter', async () => {
+    const de = await render(SiteSearch, 'http://localhost/');
+    const en = await render(SiteSearch, 'http://localhost/en/contact');
+    expect(de).toContain('data-empty="Keine Treffer für „{q}“"');
+    expect(de).toContain('Suche ist in dieser Umgebung nicht verfügbar.');
+    expect(en).toContain('data-empty="No results for “{q}”"');
+    expect(en).toContain('Search is not available in this environment.');
+  });
 });

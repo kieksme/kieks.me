@@ -1,31 +1,10 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { localeFromPath } from '~/utils/locale';
+import { t as ui } from '~/i18n/ui';
 
-const english = localeFromPath(Astro.url.pathname) === 'en';
-const t = english
-  ? {
-      open: 'Open search',
-      shortcut: 'Ctrl K / ⌘K',
-      dialog: 'Site search',
-      label: 'Search',
-      close: 'Close search',
-      hint: 'Type to search the site.',
-      empty: 'No results for',
-      loading: 'Searching…',
-      unavailable: 'Search is not available in this environment.',
-    }
-  : {
-      open: 'Suche öffnen',
-      shortcut: 'Strg K / ⌘K',
-      dialog: 'Seitensuche',
-      label: 'Suche',
-      close: 'Suche schließen',
-      hint: 'Suchbegriff eingeben, um die Seite zu durchsuchen.',
-      empty: 'Keine Treffer für',
-      loading: 'Suche läuft …',
-      unavailable: 'Suche ist in dieser Umgebung nicht verfügbar.',
-    };
+const locale = localeFromPath(Astro.url.pathname);
+const t = ui(locale).search;
 ---
 
 <button
@@ -48,7 +27,6 @@ const t = english
   data-empty={t.empty}
   data-loading={t.loading}
   data-hint={t.hint}
-  data-lang={english ? 'en' : 'de'}
   class="site-search-dialog m-auto mt-[10vh] w-[min(92vw,640px)] max-h-[80vh] p-0 overflow-hidden border-[3px] border-[var(--ink)] bg-[var(--surface)] text-[var(--text-primary)] shadow-[6px_6px_0_0_var(--pop-fuchsia)]"
 >
   <div class="flex flex-col max-h-[80vh]">
@@ -219,7 +197,7 @@ const t = english
         if (id !== seq) return;
         clearResults();
         if (!items.length) {
-          setStatus(p.d.dataset.lang === 'en' ? `${p.d.dataset.empty} “${q}”` : `${p.d.dataset.empty} „${q}“`);
+          setStatus((p.d.dataset.empty ?? '').replace('{q}', () => q));
           return;
         }
         items.forEach((item, i) => {
