@@ -17,6 +17,11 @@ export function sanitizeExcerpt(html: string): string {
     .join('');
 }
 
+/** Pagefind liefert `/seite/`; die Seite läuft mit trailingSlash 'never'. */
+export function normalizeUrl(url: string): string {
+  return url.length > 1 ? url.replace(/\/+$/, '') || '/' : url;
+}
+
 /** Nächster aktiver Index mit Umbruch; -1 = noch keiner aktiv. */
 export function nextIndex(current: number, delta: 1 | -1, count: number): number {
   if (count <= 0) return -1;

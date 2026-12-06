@@ -92,6 +92,9 @@ const t = english
     background: var(--pop-aqua);
     color: var(--pop-navy);
   }
+  .site-search-dialog [data-site-search-status]:empty {
+    display: none;
+  }
   .site-search-dialog mark {
     background: var(--pop-aqua);
     color: var(--pop-navy);
@@ -110,7 +113,7 @@ const t = english
 </style>
 
 <script>
-  import { DEBOUNCE_MS, MAX_RESULTS, escapeHtml, nextIndex, sanitizeExcerpt } from '~/utils/site-search';
+  import { DEBOUNCE_MS, MAX_RESULTS, escapeHtml, nextIndex, normalizeUrl, sanitizeExcerpt } from '~/utils/site-search';
 
   type PagefindResult = { data: () => Promise<{ url: string; excerpt: string; meta: { title?: string } }> };
   type Pagefind = { search: (q: string) => Promise<{ results: PagefindResult[] }> };
@@ -222,7 +225,7 @@ const t = english
           li.setAttribute('role', 'option');
           li.setAttribute('aria-selected', 'false');
           li.className = 'border-b border-[var(--ink)]';
-          li.innerHTML = `<a href="${escapeHtml(item.url)}" class="block px-4 py-3 no-underline text-inherit focus-visible:outline focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-[var(--pop-fuchsia)]" tabindex="-1"><span class="block font-heading font-black">${escapeHtml(item.meta?.title ?? item.url)}</span><span class="block text-sm opacity-90">${sanitizeExcerpt(item.excerpt)}</span></a>`;
+          li.innerHTML = `<a href="${escapeHtml(normalizeUrl(item.url))}" class="block px-4 py-3 no-underline text-inherit focus-visible:outline focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-[var(--pop-fuchsia)]" tabindex="-1"><span class="block font-heading font-black">${escapeHtml(item.meta?.title ?? item.url)}</span><span class="block text-sm opacity-90">${sanitizeExcerpt(item.excerpt)}</span></a>`;
           p.list.append(li);
         });
         p.list.hidden = false;
@@ -283,7 +286,11 @@ const t = english
       const p = parts();
       if (!p) return;
       const count = p.list.querySelectorAll('[role="option"]').length;
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (e.key === 'Escape') {
+        // Natives type="search" leert beim ersten Esc nur den Text; Esc soll immer schließen
+        e.preventDefault();
+        close();
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
         setActive(nextIndex(active, e.key === 'ArrowDown' ? 1 : -1, count));
       } else if (e.key === 'Enter' && target === p.input) {

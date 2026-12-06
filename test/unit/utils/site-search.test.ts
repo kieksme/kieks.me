@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { escapeHtml, nextIndex, sanitizeExcerpt } from '../../../src/utils/site-search';
+import { escapeHtml, nextIndex, normalizeUrl, sanitizeExcerpt } from '../../../src/utils/site-search';
 
 describe('site-search helper', () => {
   it('escapeHtml escapes markup characters', () => {
@@ -10,6 +10,12 @@ describe('site-search helper', () => {
     expect(sanitizeExcerpt('a <mark>hit</mark> <script>x</script> <b>y</b>')).toBe(
       'a <mark>hit</mark> &lt;script&gt;x&lt;/script&gt; &lt;b&gt;y&lt;/b&gt;'
     );
+  });
+
+  it('normalizeUrl strips the trailing slash except for root', () => {
+    expect(normalizeUrl('/leistungen/beratung/')).toBe('/leistungen/beratung');
+    expect(normalizeUrl('/en/services/consulting')).toBe('/en/services/consulting');
+    expect(normalizeUrl('/')).toBe('/');
   });
 
   it('nextIndex wraps around', () => {
