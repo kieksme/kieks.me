@@ -93,6 +93,8 @@ export function rewriteHtml(html: string, base: string): { html: string; scriptH
   let out = html
     // No analytics, beacons or third-party scripts in a private preview.
     .replace(/<script\b[^>]*\bsrc=["']https?:\/\/[^"']*["'][^>]*><\/script>/gi, '')
+    // Injected page script of the swetrix integration (bundled, same-origin /_astro/page.<hash>.js).
+    .replace(/<script\b[^>]*\bsrc=["']\/_astro\/page\.[^"']*["'][^>]*><\/script>/gi, '')
     .replace(/<script\b(?![^>]*\bsrc=)[^>]*>(?:(?!<\/script>)[\s\S])*swetrix(?:(?!<\/script>)[\s\S])*<\/script>/gi, '')
     .replace(/<noscript>(?:(?!<\/noscript>)[\s\S])*swetrix(?:(?!<\/noscript>)[\s\S])*<\/noscript>/gi, '')
     .replace(/<link\b[^>]*\brel=["'](?:canonical|sitemap)["'][^>]*>/gi, '')

@@ -23,7 +23,7 @@ read `.gitignore` sees those copies too; exclude `.worktrees/` in its config.
 
 ## Swetrix tracking
 
-- Self-hosted Swetrix, enabled by `PUBLIC_SWETRIX_PROJECT_ID` and `PUBLIC_SWETRIX_API_URL` (build time, see `.env.example`). Without both values nothing is rendered or loaded.
+- Self-hosted Swetrix, enabled by `PUBLIC_SWETRIX_PROJECT_ID` and `PUBLIC_SWETRIX_API_URL` (build time, see `.env.example`). Without both values the build injects no tracking script and nothing is loaded (an Astro integration, `src/integrations/swetrix.ts`, adds the entry only when both are set).
 - Pageviews on every `astro:page-load`; custom events `CONTACT_CLICK`, `MAIL_CLICK`, `CONTACT_FORM_SUBMIT`, `CTA_CLICK` via delegated listeners (`src/utils/swetrix.ts`).
 - Mark a main CTA with `data-swetrix-cta` (also on `Button`) to send `CTA_CLICK`. Mark only main CTAs, not footer links or form submits.
 

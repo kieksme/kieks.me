@@ -1,7 +1,13 @@
-import { initSwetrix, registerEventListeners, trackPageview, type SwetrixConfig } from '~/utils/swetrix';
+import {
+  getSwetrixConfig,
+  initSwetrix,
+  registerEventListeners,
+  trackPageview,
+  type SwetrixConfig,
+} from '~/utils/swetrix';
 
-/** Loaded lazily by Analytics.astro only when tracking is configured. Runs once, also across View Transitions. */
-export const startTracking = (config: SwetrixConfig): void => {
+/** Injected by the swetrix integration only when tracking is configured. Runs once, also across View Transitions. */
+export const startTracking = (config: SwetrixConfig | null = getSwetrixConfig()): void => {
   if (!initSwetrix(config)) return;
   registerEventListeners();
   // This chunk loads asynchronously, so the initial astro:page-load may already have fired: track the initial page

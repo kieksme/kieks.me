@@ -1,5 +1,4 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 
 const mocks = vi.hoisted(() => ({ init: vi.fn(), track: vi.fn(), pageview: vi.fn() }));
 vi.mock('swetrix', () => mocks);
@@ -123,27 +122,27 @@ describe('listener registration', () => {
   });
 });
 
-describe('Analytics.astro', () => {
-  const render = async () => {
-    const { default: Analytics } = await import('../../../src/components/common/Analytics.astro');
-    // The module script src carries the checkout path, which may contain the job name.
-    return (await (await AstroContainer.create()).renderToString(Analytics)).replace(/src="[^"]*"/g, 'src=""');
+describe('swetrix integration', () => {
+  const injected = async (env: Record<string, string | undefined>) => {
+    const { swetrixIntegration } = await import('../../../src/integrations/swetrix');
+    const injectScript = vi.fn();
+    await (swetrixIntegration(env).hooks['astro:config:setup'] as (o: unknown) => void)({ injectScript });
+    return injectScript;
   };
 
-  it('renders no swetrix markup without full config', async () => {
-    vi.stubEnv('PUBLIC_SWETRIX_PROJECT_ID', 'only-id');
-    vi.stubEnv('PUBLIC_SWETRIX_API_URL', '');
-    const html = await render();
-    expect(html).not.toMatch(/swetrix|noscript|analytics-config/i);
+  it('injects no script without full config', async () => {
+    expect(await injected({})).not.toHaveBeenCalled();
+    expect(await injected({ PUBLIC_SWETRIX_PROJECT_ID: 'only-id', PUBLIC_SWETRIX_API_URL: '' })).not.toHaveBeenCalled();
+    expect(await injected({ PUBLIC_SWETRIX_API_URL: config.apiUrl })).not.toHaveBeenCalled();
   });
 
-  it('renders the config when both values are set', async () => {
-    vi.stubEnv('PUBLIC_SWETRIX_PROJECT_ID', config.projectId);
-    vi.stubEnv('PUBLIC_SWETRIX_API_URL', config.apiUrl);
-    const html = await render();
-    expect(html).toContain('analytics-config');
-    expect(html).toContain('WLyuZFcf4lw1');
-    expect(html).toContain('https://analytics.kieks.me/log');
-    expect(html).not.toMatch(/noscript/i);
+  it('injects the tracking entry once when both values are set', async () => {
+    const injectScript = await injected({
+      PUBLIC_SWETRIX_PROJECT_ID: config.projectId,
+      PUBLIC_SWETRIX_API_URL: config.apiUrl,
+    });
+    expect(injectScript).toHaveBeenCalledTimes(1);
+    expect(injectScript.mock.calls[0][0]).toBe('page');
+    expect(injectScript.mock.calls[0][1]).toContain('~/scripts/tracking');
   });
 });

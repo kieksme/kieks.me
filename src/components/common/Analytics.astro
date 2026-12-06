@@ -1,9 +1,6 @@
 ---
 import { GoogleAnalytics } from '@astrolib/analytics';
 import { ANALYTICS } from 'astrowind:config';
-import { getSwetrixConfig } from '~/utils/swetrix';
-
-const swetrix = getSwetrixConfig();
 ---
 
 {
@@ -14,22 +11,3 @@ const swetrix = getSwetrixConfig();
     />
   ) : null
 }
-
-{
-  swetrix ? (
-    <script
-      type="application/json"
-      id="analytics-config"
-      set:html={JSON.stringify({ provider: 'swetrix', ...swetrix })}
-    />
-  ) : null
-}
-
-<script>
-  // Bundled by Astro; the tracking chunk is only fetched when the config element above exists.
-  const el = document.getElementById('analytics-config');
-  if (el?.textContent) {
-    const config = JSON.parse(el.textContent);
-    void import('~/scripts/tracking').then((m) => m.startTracking(config));
-  }
-</script>
