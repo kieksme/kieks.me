@@ -1,6 +1,9 @@
 ---
 import { GoogleAnalytics } from '@astrolib/analytics';
 import { ANALYTICS } from 'astrowind:config';
+import { getSwetrixConfig } from '~/utils/swetrix';
+
+const swetrix = getSwetrixConfig();
 ---
 
 {
@@ -12,16 +15,21 @@ import { ANALYTICS } from 'astrowind:config';
   ) : null
 }
 
-<script is:inline src="https://swetrix.org/swetrix.js" defer></script>
-<script is:inline>
-  document.addEventListener('DOMContentLoaded', function () {
-    if (typeof window.swetrix !== 'undefined') {
-      window.swetrix.init('oGhr5vx4aCwW');
-      window.swetrix.trackViews();
-    }
-  });
-</script>
+{
+  swetrix ? (
+    <script
+      type="application/json"
+      id="analytics-config"
+      set:html={JSON.stringify({ provider: 'swetrix', ...swetrix })}
+    />
+  ) : null
+}
 
-<noscript>
-  <img src="https://api.swetrix.com/log/noscript?pid=oGhr5vx4aCwW" alt="" referrerpolicy="no-referrer-when-downgrade" />
-</noscript>
+<script>
+  // Bundled by Astro; the tracking chunk is only fetched when the config element above exists.
+  const el = document.getElementById('analytics-config');
+  if (el?.textContent) {
+    const config = JSON.parse(el.textContent);
+    void import('~/scripts/tracking').then((m) => m.startTracking(config));
+  }
+</script>

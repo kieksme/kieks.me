@@ -4,11 +4,11 @@
 /// <reference types="vite/client" />
 /// <reference types="../vendor/integration/types.d.ts" />
 
-interface SwetrixClient {
-  init: (projectId: string) => void;
-  trackViews: () => void;
+interface ImportMetaEnv {
+  readonly PUBLIC_SWETRIX_PROJECT_ID?: string;
+  readonly PUBLIC_SWETRIX_API_URL?: string;
 }
 
-interface Window {
-  swetrix?: SwetrixClient;
+interface ImportMeta {
+  readonly env: ImportMetaEnv;
 }
