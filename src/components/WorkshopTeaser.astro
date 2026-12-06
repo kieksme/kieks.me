@@ -1,0 +1,110 @@
+---
+/**
+ * Compact promo for our workshops. One source for the copy so every page says
+ * the same: online, remote or on site. No dates, prices or trainer names.
+ */
+import { CONTACT_EMAIL } from '~/config/site';
+
+interface Props {
+  locale?: 'de' | 'en';
+  /** Section background; match the neighbouring section so dividers still line up. */
+  background?: string;
+  /** Topic the request mail is about, e.g. the page's subject. */
+  topic?: string;
+  class?: string;
+}
+
+const { locale = 'de', background = 'transparent', topic, class: className = '' } = Astro.props;
+const english = locale === 'en';
+
+const copy = english
+  ? {
+      label: 'Workshops',
+      title: 'Learn it hands-on, with your team',
+      text: 'We run practical workshops on AI, MCP, cloud and software, tailored to your team.',
+      formats: ['Online', 'Remote', 'On site'],
+      cta: 'Request a workshop',
+      topics: 'See workshop topics',
+      subject: 'Workshop request',
+      topicsHref: '/en/trainings#workshops',
+    }
+  : {
+      label: 'Workshops',
+      title: 'Praxisnah lernen, gemeinsam im Team',
+      text: 'Wir bieten Workshops zu KI, MCP, Cloud und Software an – zugeschnitten auf Ihr Team.',
+      formats: ['Online', 'Remote', 'Vor Ort'],
+      cta: 'Workshop anfragen',
+      topics: 'Workshop-Themen ansehen',
+      subject: 'Workshop-Anfrage',
+      topicsHref: '/trainings#workshops',
+    };
+
+const subject = topic ? `${copy.subject}: ${topic}` : copy.subject;
+const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
+---
+
+<section
+  class:list={['workshop-teaser not-prose py-10 md:py-14', className]}
+  style={`background: ${background};`}
+  aria-labelledby="workshop-teaser-title"
+>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6">
+    <div class="workshop-teaser__card">
+      <div>
+        <p class="text-sm font-bold uppercase">{copy.label}</p>
+        <h2 id="workshop-teaser-title" class="mt-2 text-2xl md:text-3xl font-bold font-heading">{copy.title}</h2>
+        <p class="mt-3 text-lg">{copy.text}</p>
+        <ul class="mt-4 flex flex-wrap gap-2" aria-label={english ? 'Formats' : 'Formate'}>
+          {copy.formats.map((format) => <li class="workshop-teaser__chip">{format}</li>)}
+        </ul>
+      </div>
+      <div class="workshop-teaser__actions">
+        <a class="workshop-teaser__button" href={mailto}>{copy.cta} →</a>
+        <a class="underline underline-offset-4 font-bold" href={copy.topicsHref}>{copy.topics}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .workshop-teaser__card {
+    display: grid;
+    gap: 1.5rem;
+    border: 3px solid var(--pop-ink);
+    box-shadow: 6px 6px 0 var(--pop-aqua);
+    padding: 1.5rem;
+    background: var(--surface);
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 768px) {
+    .workshop-teaser__card {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      padding: 2rem;
+    }
+  }
+  .workshop-teaser__chip {
+    border: 2px solid var(--pop-ink);
+    padding: 0.125rem 0.75rem;
+    font-weight: 700;
+    font-size: 0.875rem;
+  }
+  .workshop-teaser__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+  .workshop-teaser__button {
+    display: inline-block;
+    border: 3px solid var(--pop-ink);
+    background: var(--pop-aqua);
+    color: var(--pop-ink);
+    padding: 0.625rem 1.25rem;
+    font-weight: 800;
+  }
+  .workshop-teaser__button:hover {
+    box-shadow: 4px 4px 0 var(--pop-ink);
+  }
+</style>

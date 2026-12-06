@@ -4,6 +4,7 @@ import { getSiteContent, withHighlights } from '~/utils/site-content';
 import ServiceDetail from '~/components/ui/organisms/ServiceDetail.astro';
 import ServiceHero from '~/components/widgets/ServiceHero.astro';
 import SectionCTA from '~/components/widgets/SectionCTA.astro';
+import WorkshopTeaser from '~/components/WorkshopTeaser.astro';
 import Features from '~/components/widgets/Features.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 import Placeholder from '~/components/common/Placeholder.astro';
@@ -161,5 +162,7 @@ const metadata = {
   <Features2 title={copy.benefitsTitle} columns={3} items={copy.benefits} />
 
   <ServiceDetail html={serviceDetails['cloud-devops']} />
+  <WorkshopTeaser locale={locale} topic="Cloud & DevOps" />
+
   <SectionCTA title={copy.ctaTitle} text={copy.ctaText} />
 </Layout>

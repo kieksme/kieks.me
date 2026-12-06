@@ -7,6 +7,7 @@ import Lead from '~/components/ui/atoms/Lead.astro';
 import Halftone from '~/components/ui/atoms/Halftone.astro';
 import Note from '~/components/ui/atoms/Note.astro';
 import SectionCTA from '~/components/widgets/SectionCTA.astro';
+import WorkshopTeaser from '~/components/WorkshopTeaser.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import AvatarCard from '~/components/ui/molecules/AvatarCard.astro';
 import { CONTACT_EMAIL, CSP_DEMO_URL } from '~/config/site';
@@ -610,6 +611,8 @@ const booking = bookingHref(locale);
   </section>
 
   <FAQs title={copy.faqTitle} columns={1} classes={{ container: 'max-w-4xl' }} items={copy.faqs} />
+
+  <WorkshopTeaser locale={locale} topic="CSP" />
 
   <SectionCTA title={copy.ctaTitle} text={copy.ctaText} ctaText={copy.book} ctaHref={booking} showEmailLink={true} />
   <div class="text-center pb-10 -mt-2 px-4">

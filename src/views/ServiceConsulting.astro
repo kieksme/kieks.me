@@ -4,6 +4,7 @@ import { getSiteContent, withHighlights } from '~/utils/site-content';
 import ServiceDetail from '~/components/ui/organisms/ServiceDetail.astro';
 import ServiceHero from '~/components/widgets/ServiceHero.astro';
 import SectionCTA from '~/components/widgets/SectionCTA.astro';
+import WorkshopTeaser from '~/components/WorkshopTeaser.astro';
 import Features from '~/components/widgets/Features.astro';
 import Placeholder from '~/components/common/Placeholder.astro';
 import TrainingTeaser from '~/components/TrainingTeaser.astro';
@@ -52,8 +53,7 @@ const copy = {
       'Moderne Webentwicklung mit Astro und React',
     ],
     placeholderLabel: '⟦PLATZHALTER⟧',
-    placeholderText:
-      'Formate (vor Ort in Leipzig / remote), Dauer, Teilnehmerzahl, Preise oder „auf Anfrage“. Bisher keine belegten Angaben.',
+    placeholderText: 'Dauer, Teilnehmerzahl, Preise oder „auf Anfrage“. Bisher keine belegten Angaben.',
     stanceTitle: 'Unsere Haltung',
     stanceText: 'Wir beraten herstellerunabhängig und sagen Ihnen auch, wenn wir nicht die Richtigen sind.',
     ctaTitle: 'Welche Frage beschäftigt Sie gerade?',
@@ -94,8 +94,7 @@ const copy = {
       'Modern web development with Astro and React',
     ],
     placeholderLabel: '⟦PLACEHOLDER⟧',
-    placeholderText:
-      'Formats (on site in Leipzig / remote), duration, number of participants, prices or "on request". No verified details so far.',
+    placeholderText: 'Duration, number of participants, prices or "on request". No verified details so far.',
     stanceTitle: 'Our approach',
     stanceText: 'We advise independently of vendors and will tell you if we are not the right fit.',
     ctaTitle: 'Which question is on your mind right now?',
@@ -162,5 +161,7 @@ const metadata = {
   </section>
 
   <ServiceDetail html={serviceDetails['beratung']} />
+  <WorkshopTeaser locale={locale} topic="Beratung" />
+
   <SectionCTA title={copy.ctaTitle} />
 </Layout>

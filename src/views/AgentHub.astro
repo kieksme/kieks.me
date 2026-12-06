@@ -16,6 +16,7 @@ import Marker from '~/components/ui/atoms/Marker.astro';
 import FeatureCard from '~/components/ui/molecules/FeatureCard.astro';
 import StepCard from '~/components/ui/molecules/StepCard.astro';
 import CtaSection from '~/components/ui/organisms/CtaSection.astro';
+import WorkshopTeaser from '~/components/WorkshopTeaser.astro';
 import AgentHubFlow from '~/components/ui/AgentHubFlow.astro';
 import { bookingHref } from '~/i18n';
 import { getSiteContent, withHighlights } from '~/utils/site-content';
@@ -433,5 +434,7 @@ const flowColors = ['aqua', 'fuchsia', 'purple', 'navy'] as const;
 
   <!-- TODO ⟦PLATZHALTER: Buchungslink⟧ -->
   <ServiceDetail html={serviceDetails['agent-hub']} />
+  <WorkshopTeaser locale={locale} topic="Agent-Hub" />
+
   <CtaSection title={copy.ctaTitle} text={copy.ctaText} ctaText={copy.cta} />
 </Layout>

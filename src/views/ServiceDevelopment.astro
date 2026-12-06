@@ -4,6 +4,7 @@ import { getSiteContent, withHighlights } from '~/utils/site-content';
 import ServiceDetail from '~/components/ui/organisms/ServiceDetail.astro';
 import ServiceHero from '~/components/widgets/ServiceHero.astro';
 import SectionCTA from '~/components/widgets/SectionCTA.astro';
+import WorkshopTeaser from '~/components/WorkshopTeaser.astro';
 import Features from '~/components/widgets/Features.astro';
 import Steps from '~/components/widgets/Steps.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
@@ -200,5 +201,7 @@ const metadata = {
   <FAQs title={copy.faqTitle} columns={1} classes={{ container: 'max-w-4xl' }} items={copy.faqs} />
 
   <ServiceDetail html={serviceDetails['entwicklung']} />
+  <WorkshopTeaser locale={locale} topic="Entwicklung" />
+
   <SectionCTA title={copy.ctaTitle} />
 </Layout>

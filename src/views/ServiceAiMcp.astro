@@ -12,6 +12,7 @@ import FeatureCard from '~/components/ui/molecules/FeatureCard.astro';
 import SchemaBox from '~/components/ui/molecules/SchemaBox.astro';
 import StepCard from '~/components/ui/molecules/StepCard.astro';
 import CtaSection from '~/components/ui/organisms/CtaSection.astro';
+import WorkshopTeaser from '~/components/WorkshopTeaser.astro';
 import burstMcp from '~/assets/pop/659-963_ki-hero-art-mcp__imgBurst.svg?url';
 import { bookingHref, localePath } from '~/i18n';
 import { getSiteContent, withHighlights } from '~/utils/site-content';
@@ -341,5 +342,7 @@ const steps = copy.steps.map((s, i) => ({ ...stepMeta[i], ...s }));
 
   <!-- 4.6 CTA -->
   <ServiceDetail html={serviceDetails['ki-mcp']} />
+  <WorkshopTeaser locale={locale} topic="KI & MCP" />
+
   <CtaSection title={copy.ctaTitle} text={copy.ctaText} />
 </Layout>
