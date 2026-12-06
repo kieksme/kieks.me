@@ -1,5 +1,6 @@
 import { loadCmsBuildContent, publicSlug, relationId, text } from './payload-build';
 import { cmsCourses } from './courses';
+import { staticAlternates } from '../i18n/routes';
 import type { CmsBuildContent, CmsDocument } from './payload-build';
 export type Locale = 'de' | 'en';
 export interface LocalizedRoute {
@@ -60,6 +61,9 @@ export function localizedRoutes(content: CmsBuildContent): LocalizedRoute[] {
   return routes;
 }
 export async function alternatesForPath(path: string) {
+  // Statische Seiten gibt es immer in beiden Sprachen, unabhängig vom CMS.
+  const fixed = staticAlternates(path);
+  if (fixed) return fixed;
   const [de, en] = await Promise.all([loadCmsBuildContent('de'), loadCmsBuildContent('en')]);
   const german = localizedRoutes(de),
     english = localizedRoutes(en);
@@ -72,14 +76,22 @@ export async function alternatesForPath(path: string) {
     );
     if (pair.length === 2) return pair.map(({ locale, path }) => ({ locale, path }));
   }
+  // Die Übersichtsseiten gibt es immer in beiden Sprachen (ohne Inhalte mit Leerzustand).
+  const clean = path.replace(/\/$/, '');
+  if (['/kurse', '/en/courses'].includes(clean))
+    return [
+      { locale: 'de' as const, path: '/kurse' },
+      { locale: 'en' as const, path: '/en/courses' },
+    ];
+  if (['/trainings', '/en/trainings', '/blog', '/en/blog'].includes(clean)) {
+    const suffix = clean.replace(/^\/en/, '');
+    return [
+      { locale: 'de' as const, path: suffix },
+      { locale: 'en' as const, path: '/en' + suffix },
+    ];
+  }
   if (en.enabled) {
     // Courses are not part of the generic localized routes: they have their own pages and pair by Datahub id.
-    const clean = path.replace(/\/$/, '');
-    if (['/kurse', '/en/courses'].includes(clean))
-      return [
-        { locale: 'de' as const, path: '/kurse' },
-        { locale: 'en' as const, path: '/en/courses' },
-      ];
     const germanCourses = cmsCourses(de),
       englishCourses = cmsCourses(en);
     const course = [...germanCourses, ...englishCourses].find((item) => item.url === clean);
@@ -91,17 +103,5 @@ export async function alternatesForPath(path: string) {
         { locale: 'en' as const, path: pairEn.url },
       ];
   }
-  if (en.enabled && ['/trainings', '/en/trainings', '/blog', '/en/blog'].includes(path.replace(/\/$/, ''))) {
-    const suffix = path.replace(/^\/en/, '').replace(/\/$/, '');
-    return [
-      { locale: 'de' as const, path: suffix },
-      { locale: 'en' as const, path: '/en' + suffix },
-    ];
-  }
-  if (en.enabled && ['/', '/en', '/en/'].includes(path))
-    return [
-      { locale: 'de' as const, path: '/' },
-      { locale: 'en' as const, path: '/en' },
-    ];
   return [];
 }

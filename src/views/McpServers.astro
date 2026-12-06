@@ -1,0 +1,257 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import ServiceHero from '~/components/widgets/ServiceHero.astro';
+import SectionCTA from '~/components/widgets/SectionCTA.astro';
+import Placeholder from '~/components/common/Placeholder.astro';
+import { getSiteContent } from '~/utils/site-content';
+import { localePath } from '~/i18n';
+
+interface Props {
+  locale: 'de' | 'en';
+}
+const { locale } = Astro.props;
+
+const copy = {
+  de: {
+    title: 'Open-Source-MCP-Server von kieks.me',
+    description:
+      'MCP-Server von kieks.me für Contabo, Swetrix, Hashnode, Listmonk, Balena und Enhancv. Open Source auf GitHub, als npm-Pakete für Claude, Cursor und VS Code.',
+    badge: 'Projekte · MCP-Server',
+    heroTitle: 'Unsere MCP-Server: Open Source und einsatzbereit.',
+    heroSubtitle:
+      'Mit diesen Servern steuern KI-Assistenten wie Claude, Cursor oder VS Code bekannte Dienste direkt. Der Code liegt öffentlich auf GitHub.',
+    note: 'Beschreibungen aus den jeweiligen Repo-READMEs (Stand 21.10.2026), übersetzt. Vor Veröffentlichung kurz gegenprüfen.',
+    capabilities: 'Was kann er?',
+    installHeading: 'So installieren Sie ihn',
+    installClaudeCursor: 'Claude (Desktop/Code) und Cursor (<code>.cursor/mcp.json</code>):',
+    installVsCode: 'VS Code (<code>.vscode/mcp.json</code>) nutzt den Schlüssel <code>servers</code>:',
+    ariaClaudeCursor: 'Installation Claude und Cursor',
+    ariaVsCode: 'Installation VS Code',
+    license: 'Lizenz:',
+    repo: 'Repository auf GitHub',
+    onNpm: 'auf npm →',
+    placeholderLabel: '⟦PLATZHALTER D14⟧',
+    placeholderText: 'Lizenz für mcp-hashnode auf GitHub hinterlegen.',
+    otherTitle: 'Weitere Open-Source-Projekte',
+    docs: 'Dokumentation →',
+    pageLink: 'Seite /csp →',
+    ctaTitle: 'Sie brauchen einen MCP-Server für Ihr System?',
+    ctaText: 'Wir entwickeln ihn für Sie, nach denselben Standards wie unsere eigenen Server.',
+    moreLink: 'Mehr zu KI & MCP →',
+  },
+  en: {
+    title: 'Open-source MCP servers by kieks.me',
+    description:
+      'MCP servers by kieks.me for Contabo, Swetrix, Hashnode, Listmonk, Balena and Enhancv. Open source on GitHub, available as npm packages for Claude, Cursor and VS Code.',
+    badge: 'Projects · MCP servers',
+    heroTitle: 'Our MCP servers: open source and ready to use.',
+    heroSubtitle:
+      'With these servers, AI assistants such as Claude, Cursor or VS Code control well-known services directly. The code is public on GitHub.',
+    note: 'Descriptions taken from the respective repo READMEs (as of 21 Oct 2026), translated. Please double-check before publishing.',
+    capabilities: 'What can it do?',
+    installHeading: 'How to install it',
+    installClaudeCursor: 'Claude (Desktop/Code) and Cursor (<code>.cursor/mcp.json</code>):',
+    installVsCode: 'VS Code (<code>.vscode/mcp.json</code>) uses the key <code>servers</code>:',
+    ariaClaudeCursor: 'Installation Claude and Cursor',
+    ariaVsCode: 'Installation VS Code',
+    license: 'License:',
+    repo: 'Repository on GitHub',
+    onNpm: 'on npm →',
+    placeholderLabel: '⟦PLACEHOLDER D14⟧',
+    placeholderText: 'Add the license for mcp-hashnode on GitHub.',
+    otherTitle: 'More open-source projects',
+    docs: 'Documentation →',
+    pageLink: 'Page /csp →',
+    ctaTitle: 'Need an MCP server for your system?',
+    ctaText: 'We build it for you, to the same standards as our own servers.',
+    moreLink: 'More on AI & MCP →',
+  },
+}[locale];
+
+const metadata = { title: copy.title, description: copy.description };
+
+const { mcpServers: servers, otherProjects } = await getSiteContent(locale);
+
+// Same entries for Claude and Cursor (`mcpServers`); VS Code uses the key `servers` in `.vscode/mcp.json`.
+const installSnippet = (packages: string[], key: 'mcpServers' | 'servers') => {
+  const entries = Object.fromEntries(
+    packages.map((pkg) => [pkg.split('/').pop()?.replace(/-mcp$/, ''), { command: 'npx', args: ['-y', pkg] }])
+  );
+  return JSON.stringify({ [key]: entries }, null, 2);
+};
+const npxText = (packages: string[]) => packages.map((pkg) => `npx -y ${pkg}`).join('\n');
+const preClass =
+  'mt-2 overflow-x-auto rounded-none border-[length:var(--pop-border-width)] border-[color:var(--pop-navy)] dark:border-[color:var(--pop-aqua)] p-3 text-xs leading-relaxed bg-navy-50 text-navy dark:bg-navy/60 dark:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2';
+---
+
+<Layout metadata={metadata} locale={locale}>
+  <ServiceHero title={copy.heroTitle} subtitle={copy.heroSubtitle} badge={copy.badge} />
+
+  <section class="not-prose py-12 md:py-16" style="background: var(--pop-page-bg);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <p class="text-sm mb-8" style="color: var(--pop-text-secondary);">
+        {copy.note}
+      </p>
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {
+          servers.map((server) => (
+            <article class="pop-card p-6 min-w-0">
+              <h2 class="font-heading text-xl font-extrabold lowercase" style="color: var(--pop-text-primary);">
+                {server.name}
+              </h2>
+              {server.descriptionHtml ? (
+                <div
+                  class="cms-rich mt-3"
+                  style="color: var(--pop-text-secondary);"
+                  set:html={server.descriptionHtml}
+                />
+              ) : (
+                <p class="mt-3" style="color: var(--pop-text-secondary);">
+                  {server.description}
+                </p>
+              )}
+              {server.capabilities && server.capabilities.length > 0 && (
+                <>
+                  <h3 class="mt-4 font-heading font-bold" style="color: var(--pop-text-primary);">
+                    {copy.capabilities}
+                  </h3>
+                  <ul class="mt-2 list-disc pl-5 text-sm space-y-1" style="color: var(--pop-text-secondary);">
+                    {server.capabilities.map((capability) => (
+                      <li>{capability}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {server.install && (
+                <>
+                  <h3 class="mt-4 font-heading font-bold" style="color: var(--pop-text-primary);">
+                    {copy.installHeading}
+                  </h3>
+                  <p
+                    class="mt-2 text-sm"
+                    style="color: var(--pop-text-secondary);"
+                    set:html={copy.installClaudeCursor}
+                  />
+                  <div
+                    class={preClass}
+                    style="outline-color: var(--pop-text-primary);"
+                    role="region"
+                    tabindex="0"
+                    aria-label={`${copy.ariaClaudeCursor} ${server.name}`}
+                  >
+                    {/* prettier-ignore */}
+                    <pre class="m-0"><code>{npxText(server.install.packages) + '\n\n' + installSnippet(server.install.packages, 'mcpServers')}</code></pre>
+                  </div>
+                  <p class="mt-2 text-sm" style="color: var(--pop-text-secondary);" set:html={copy.installVsCode} />
+                  <div
+                    class={preClass}
+                    style="outline-color: var(--pop-text-primary);"
+                    role="region"
+                    tabindex="0"
+                    aria-label={`${copy.ariaVsCode} ${server.name}`}
+                  >
+                    {/* prettier-ignore */}
+                    <pre class="m-0"><code>{installSnippet(server.install.packages, 'servers')}</code></pre>
+                  </div>
+                  {server.install.envHint && (
+                    <p class="mt-2 text-sm" style="color: var(--pop-text-secondary);">
+                      {server.install.envHint}
+                    </p>
+                  )}
+                </>
+              )}
+              <dl class="mt-4 text-sm space-y-1">
+                <div>
+                  <dt class="inline font-semibold" style="color: var(--pop-text-primary);">
+                    npm:
+                  </dt>
+                  <dd class="inline ml-1 font-mono" style="color: var(--pop-text-secondary);">
+                    {server.npm}
+                  </dd>
+                </div>
+                <div>
+                  <dt class="inline font-semibold" style="color: var(--pop-text-primary);">
+                    {copy.license}
+                  </dt>
+                  <dd class="inline ml-1" style="color: var(--pop-text-secondary);">
+                    {server.license}
+                  </dd>
+                </div>
+              </dl>
+              <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                <a href={server.url} class="btn-primary inline-block" target="_blank" rel="noopener noreferrer">
+                  {copy.repo}
+                </a>
+                {(server.install?.packages ?? server.npm.split(', ').filter(Boolean)).map((pkg) => (
+                  <a
+                    href={`https://www.npmjs.com/package/${pkg}`}
+                    class="text-sm underline-offset-4 hover:underline"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {pkg} {copy.onNpm}
+                  </a>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <Placeholder label={copy.placeholderLabel} class="mt-6">
+        {copy.placeholderText}
+      </Placeholder>
+    </div>
+  </section>
+
+  <section class="not-prose py-12 md:py-16 bg-navy-50 dark:bg-navy/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <h2 class="font-heading text-2xl md:text-3xl font-bold text-navy dark:text-white">
+        {copy.otherTitle}
+      </h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        {
+          otherProjects.map((project) => (
+            <article>
+              <h3 class="font-heading text-lg font-bold text-navy dark:text-white">{project.name}</h3>
+              {project.descriptionHtml ? (
+                <div class="cms-rich mt-2 text-muted" set:html={project.descriptionHtml} />
+              ) : (
+                <p class="mt-2 text-muted">{project.description}</p>
+              )}
+              <div class="mt-3 flex flex-col gap-1 text-sm">
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="underline-offset-4 hover:underline"
+                >
+                  GitHub →
+                </a>
+                {project.extra && (
+                  <a
+                    href={project.extra}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="underline-offset-4 hover:underline"
+                  >
+                    {copy.docs}
+                  </a>
+                )}
+                {project.page && (
+                  <a href={project.page} class="underline-offset-4 hover:underline">
+                    {copy.pageLink}
+                  </a>
+                )}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <SectionCTA title={copy.ctaTitle} text={copy.ctaText} />
+  <div class="text-center pb-12 -mt-4">
+    <a href={localePath(locale, '/leistungen/ki-mcp')} class="underline-offset-4 hover:underline">{copy.moreLink}</a>
+  </div>
+</Layout>

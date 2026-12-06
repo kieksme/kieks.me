@@ -1,0 +1,437 @@
+---
+/**
+ * Agent-Hub service page (DE + EN)
+ *
+ * TODO ⟦PLATZHALTER: Buchungslink⟧ — CTAs use bookingHref(locale) (contact page until BOOKING_URL is set in site.ts)
+ * TODO ⟦PLATZHALTER: Preisrahmen Agent-Hub, Angabe folgt von André⟧ — visible block shows „Preisrahmen folgt“ until set
+ */
+import Layout from '~/layouts/PageLayout.astro';
+import Button from '~/components/ui/atoms/Button.astro';
+import Sticker from '~/components/ui/atoms/Sticker.astro';
+import Heading from '~/components/ui/atoms/Heading.astro';
+import Lead from '~/components/ui/atoms/Lead.astro';
+import Halftone from '~/components/ui/atoms/Halftone.astro';
+import ZigzagDivider from '~/components/ui/atoms/ZigzagDivider.astro';
+import Marker from '~/components/ui/atoms/Marker.astro';
+import FeatureCard from '~/components/ui/molecules/FeatureCard.astro';
+import StepCard from '~/components/ui/molecules/StepCard.astro';
+import CtaSection from '~/components/ui/organisms/CtaSection.astro';
+import AgentHubFlow from '~/components/ui/AgentHubFlow.astro';
+import { bookingHref } from '~/i18n';
+import { getSiteContent, withHighlights } from '~/utils/site-content';
+import ServiceDetail from '~/components/ui/organisms/ServiceDetail.astro';
+
+interface Props {
+  locale: 'de' | 'en';
+}
+const { locale } = Astro.props;
+
+const copy = {
+  de: {
+    metadata: {
+      title: 'Agent-Hub für Unternehmen – Skills, MCP-Server und Agents sicher verteilen',
+      description:
+        'kieks.me baut Ihren internen Agent-Hub: geprüfte Skills, MCP-Server und Agents an einem Ort, mit Review-Gate, Versionierung und Richtlinien für Claude Code, Codex & Co.',
+    },
+    offersBase: [
+      {
+        title: 'Hub-Design',
+        description:
+          'Struktur, Repository, Versionierung und Verteilweg passend zu Ihren Werkzeugen, etwa Claude Code, Codex oder Google Cloud Agent Registry.',
+        edge: 'aqua' as const,
+      },
+      {
+        title: 'Review-Prozess',
+        description: 'Prüfkriterien, Rollen und ein Service-Level, damit das Review kein Flaschenhals wird.',
+        edge: 'fuchsia' as const,
+      },
+      {
+        title: 'Richtlinien und Durchsetzung',
+        description:
+          'Allowlists für Marketplaces und MCP-Server, Managed Settings und Verteilung über Ihre bestehenden Werkzeuge.',
+        edge: 'aqua' as const,
+      },
+      {
+        title: 'Skills, MCP-Server und Agents entwickeln',
+        description: 'Wir bauen die Komponenten, die Ihre Teams wirklich brauchen, und bringen sie geprüft in den Hub.',
+        edge: 'fuchsia' as const,
+      },
+      {
+        title: 'Identitäten und Secrets',
+        description: 'Sichere Anbindung von MCP-Servern an Ihre Systeme und Zugangsdaten.',
+        edge: 'aqua' as const,
+      },
+      {
+        title: 'Betrieb und Monitoring',
+        description: 'Nachvollziehen, was wo installiert ist, mit Audit-Trail und Begleitung im laufenden Betrieb.',
+        edge: 'fuchsia' as const,
+      },
+    ],
+    benefits: [
+      'Eine Stelle, an der ein fehlerhafter Skill einmal repariert wird – für alle.',
+      'Ein Audit-Trail und eine klare Antwort auf die Frage „Was ist wo installiert?“.',
+      'Weniger Doppelarbeit zwischen Teams.',
+      'Eine Grundlage, um KI-Werkzeuge sicher im ganzen Unternehmen auszurollen.',
+    ],
+    steps: [
+      {
+        title: 'Bestandsaufnahme',
+        description: 'Welche Skills, MCP-Server und Agents nutzen Ihre Teams heute, und woher kommen sie?',
+      },
+      {
+        title: 'Konzept',
+        description: 'Hub-Struktur, Review-Gate und Richtlinien für Ihre Umgebung.',
+      },
+      {
+        title: 'Aufbau',
+        description: 'Wir richten den Hub ein und überführen die ersten Komponenten.',
+      },
+      {
+        title: 'Begleitung',
+        description: 'Wir unterstützen beim Betrieb und entwickeln neue Komponenten mit Ihnen.',
+      },
+    ],
+    flowSteps: [
+      {
+        title: 'Beitragen',
+        description: 'Ihre Teams reichen Skills, MCP-Server und Agents per Pull Request ein.',
+      },
+      {
+        title: 'Prüfen',
+        description:
+          'Ein Review klärt, was eine Komponente anweist, was sie ausführt und womit sie sich verbindet – für MCP-Server und Agents genauso streng wie für Skills.',
+      },
+      {
+        title: 'Freigeben',
+        description: 'Geprüfte Komponenten werden versioniert und gepinnt im internen Marketplace bereitgestellt.',
+      },
+      {
+        title: 'Durchsetzen',
+        description:
+          'Richtlinien legen fest, dass auf Entwicklerrechnern und in der CI nur Freigegebenes landet. Öffentliche Marketplaces bleiben außen vor.',
+      },
+    ],
+    heroTitle: 'ein ort für alle skills, mcp-server und agents ihres unternehmens',
+    heroLead:
+      'Irgendwo in Ihrem Unternehmen gibt es denselben Skill fünfmal: kopiert, leicht verändert, aus dem Internet ergänzt. Niemand hat etwas falsch gemacht, es fehlte nur ein Ort, an dem ein Skill leben, besser werden und Vertrauen aufbauen kann. Diesen Ort bauen wir mit Ihnen auf.',
+    cta: 'Erstgespräch vereinbaren',
+    article: 'Zum Fachartikel →',
+    articleHref: 'https://blog.andrelademann.de/de/posts/warum-unternehmen-einen-agent-hub-brauchen/',
+    problemSticker: 'Das Problem',
+    problemTitle: 'mehr als ein skill-repository',
+    problemLead:
+      'Skills, MCP-Server und Agents haben sehr unterschiedliche Risikoprofile. Ein Skill ist überwiegend Markdown mit gelegentlichem Skript. Ein MCP-Server ist laufende Software mit Netzwerkzugriff und Zugangsdaten. Ein Agent bündelt Anweisungen, Werkzeuge und Berechtigungen. Ein Ordner namens „skills“ wird dem nicht gerecht – ein Agent-Hub schon.',
+    flowSticker: 'Ablauf',
+    flowTitle: 'ein hub, ein review-gate',
+    securitySticker: 'Sicherheit',
+    securityTitle: 'das internet ist keine paketquelle',
+    securityBefore:
+      'Ein Skill ist Software: Er kann einen Agenten anweisen, Befehle auszuführen, und eigene Skripte mitbringen. Jede ungeprüfte Installation ist ungeprüfte Codeausführung. Koi Security hat alle 2.857 Skills im öffentlichen Marketplace ClawHub geprüft und 341 bösartige gefunden (',
+    securitySource: 'Quelle: Cloud Security Alliance, Stand: Anfang 2026',
+    securityAfter:
+      '). Scanner helfen, ersetzen aber kein Review. Für Unternehmen mit hohen Sicherheitsanforderungen, etwa im KRITIS-Umfeld, ist ein kontrollierter Hub deshalb Pflicht.',
+    offersSticker: 'Leistungen',
+    offersTitle: 'was wir für sie tun',
+    benefitsSticker: 'Ihr Nutzen',
+    benefitsTitle: 'was sie davon haben',
+    stepsSticker: 'Vorgehen',
+    stepsTitle: 'so starten wir',
+    priceLabel: 'Preisrahmen',
+    priceTitle: 'Preisrahmen folgt',
+    priceText: 'Konkreter Betrag folgt. Im Erstgespräch klären wir Umfang und Angebot.',
+    ctaTitle: 'wie heißt diese schicht bei ihnen?',
+    ctaText:
+      'Skill-Repository, Agent-Hub, Registry oder noch gar nichts? Lassen Sie uns darüber sprechen, wie Ihr Unternehmen Skills, MCP-Server und Agents sicher und gemeinsam nutzt.',
+  },
+  en: {
+    metadata: {
+      title: 'Agent Hub for Enterprises – Distribute Skills, MCP Servers and Agents Securely',
+      description:
+        'kieks.me builds your internal Agent Hub: vetted skills, MCP servers and agents in one place, with a review gate, versioning and policies for Claude Code, Codex & co.',
+    },
+    offersBase: [
+      {
+        title: 'Hub design',
+        description:
+          'Structure, repository, versioning and distribution path tailored to your tooling, such as Claude Code, Codex or Google Cloud Agent Registry.',
+        edge: 'aqua' as const,
+      },
+      {
+        title: 'Review process',
+        description: 'Review criteria, roles and a service level so that the review does not become a bottleneck.',
+        edge: 'fuchsia' as const,
+      },
+      {
+        title: 'Policies and enforcement',
+        description:
+          'Allowlists for marketplaces and MCP servers, managed settings and rollout through your existing tools.',
+        edge: 'aqua' as const,
+      },
+      {
+        title: 'Building skills, MCP servers and agents',
+        description: 'We build the components your teams actually need and bring them into the hub, fully vetted.',
+        edge: 'fuchsia' as const,
+      },
+      {
+        title: 'Identities and secrets',
+        description: 'Secure connection of MCP servers to your systems and credentials.',
+        edge: 'aqua' as const,
+      },
+      {
+        title: 'Operations and monitoring',
+        description: 'Know what is installed where, with an audit trail and support during day-to-day operations.',
+        edge: 'fuchsia' as const,
+      },
+    ],
+    benefits: [
+      'One place where a faulty skill is fixed once – for everyone.',
+      'An audit trail and a clear answer to the question “What is installed where?”.',
+      'Less duplicated work between teams.',
+      'A foundation for rolling out AI tools securely across the whole company.',
+    ],
+    steps: [
+      {
+        title: 'Inventory',
+        description: 'Which skills, MCP servers and agents do your teams use today, and where do they come from?',
+      },
+      {
+        title: 'Concept',
+        description: 'Hub structure, review gate and policies for your environment.',
+      },
+      {
+        title: 'Build',
+        description: 'We set up the hub and migrate the first components.',
+      },
+      {
+        title: 'Support',
+        description: 'We support day-to-day operations and develop new components with you.',
+      },
+    ],
+    flowSteps: [
+      {
+        title: 'Contribute',
+        description: 'Your teams submit skills, MCP servers and agents via pull request.',
+      },
+      {
+        title: 'Review',
+        description:
+          'A review clarifies what a component instructs, what it executes and what it connects to – just as strictly for MCP servers and agents as for skills.',
+      },
+      {
+        title: 'Approve',
+        description: 'Vetted components are versioned, pinned and published in the internal marketplace.',
+      },
+      {
+        title: 'Enforce',
+        description:
+          'Policies ensure that only approved components reach developer machines and CI. Public marketplaces stay out.',
+      },
+    ],
+    heroTitle: 'one place for all your company’s skills, mcp servers and agents',
+    heroLead:
+      'Somewhere in your company, the same skill exists five times: copied, slightly modified, extended with snippets from the internet. Nobody did anything wrong – there was simply no place where a skill could live, improve and build trust. We build that place with you.',
+    cta: 'Book an intro call',
+    article: 'Read the article →',
+    articleHref: 'https://blog.andrelademann.de/de/posts/warum-unternehmen-einen-agent-hub-brauchen/',
+    problemSticker: 'The problem',
+    problemTitle: 'more than a skill repository',
+    problemLead:
+      'Skills, MCP servers and agents have very different risk profiles. A skill is mostly Markdown with an occasional script. An MCP server is running software with network access and credentials. An agent bundles instructions, tools and permissions. A folder called “skills” does not do justice to that – an Agent Hub does.',
+    flowSticker: 'Process',
+    flowTitle: 'one hub, one review gate',
+    securitySticker: 'Security',
+    securityTitle: 'the internet is not a package source',
+    securityBefore:
+      'A skill is software: it can instruct an agent to run commands and ship its own scripts. Every unreviewed installation is unreviewed code execution. Koi Security audited all 2,857 skills in the public ClawHub marketplace and found 341 malicious ones (',
+    securitySource: 'Source: Cloud Security Alliance, as of early 2026',
+    securityAfter:
+      '). Scanners help, but they do not replace a review. For companies with high security requirements, for example in critical infrastructure (KRITIS), a controlled hub is therefore a must.',
+    offersSticker: 'Services',
+    offersTitle: 'what we do for you',
+    benefitsSticker: 'Your benefits',
+    benefitsTitle: 'what you get out of it',
+    stepsSticker: 'Approach',
+    stepsTitle: 'how we get started',
+    priceLabel: 'Price range',
+    priceTitle: 'Price range to follow',
+    priceText: 'The exact amount will follow. In the intro call we clarify scope and offer.',
+    ctaTitle: 'what do you call this layer?',
+    ctaText:
+      'Skill repository, Agent Hub, registry or nothing at all yet? Let’s talk about how your company can share skills, MCP servers and agents securely and together.',
+  },
+}[locale];
+
+const { serviceHighlights, serviceDetails } = await getSiteContent(locale);
+const offers = withHighlights(serviceHighlights['agent-hub'], copy.offersBase);
+
+const stepMeta = [
+  { num: '01', accent: 'aqua' as const, rotate: 1.5 },
+  { num: '02', accent: 'fuchsia' as const, rotate: -1.5 },
+  { num: '03', accent: 'navy' as const, rotate: 1.5 },
+  { num: '04', accent: 'purple' as const, rotate: -1.5 },
+];
+const steps = copy.steps.map((s, i) => ({ ...stepMeta[i], ...s }));
+
+const flowColors = ['aqua', 'fuchsia', 'purple', 'navy'] as const;
+---
+
+<Layout metadata={copy.metadata} locale={locale}>
+  <section class="relative overflow-hidden not-prose" style="background: var(--hero-bg);">
+    <Halftone
+      class="hidden md:block right-0 top-0"
+      width={620}
+      height={560}
+      pitch={20}
+      origin="top-right"
+      d0={14.78}
+      k={0.018}
+      color="var(--hero-dots)"
+      opacity={0.22}
+    />
+    <div class="relative mx-auto max-w-[1440px] px-5 md:px-20 pt-16 md:pt-[88px] pb-16 md:pb-20">
+      <div class="flex flex-col gap-7 max-w-[900px]">
+        <Sticker color="aqua" shadow="fuchsia" rotate={3}>Agent-Hub</Sticker>
+        <Heading level={1} size="l" color="var(--hero-heading)" shadowColor="var(--pop-fuchsia)" shadowSize="6px 6px 0">
+          {copy.heroTitle}
+        </Heading>
+        <Lead size="l" class="!text-[color:var(--hero-text)]">
+          {copy.heroLead}
+        </Lead>
+        <div class="flex flex-col sm:flex-row gap-5">
+          <!-- TODO ⟦PLATZHALTER: Buchungslink⟧ -->
+          <Button variant="primary" text={copy.cta} href={bookingHref(locale)} icon="tabler:calendar-event" />
+          <Button variant="secondary" shadow="aqua" text={copy.article} href={copy.articleHref} target="_blank" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ZigzagDivider top="var(--hero-bg)" bottom="var(--surface)" />
+
+  <section class="not-prose py-16 md:py-24" style="background: var(--surface);">
+    <div class="mx-auto max-w-[1440px] px-5 md:px-20 max-w-3xl flex flex-col gap-6">
+      <Sticker color="fuchsia" shadow="aqua" rotate={3}>{copy.problemSticker}</Sticker>
+      <Heading level={2} size="l">{copy.problemTitle}</Heading>
+      <Lead>
+        {copy.problemLead}
+      </Lead>
+    </div>
+  </section>
+
+  <section class="not-prose py-16 md:py-24" style="background: var(--page-bg);">
+    <div class="mx-auto max-w-[1440px] px-5 md:px-20 flex flex-col gap-6">
+      <Sticker color="aqua" shadow="fuchsia" rotate={3}>{copy.flowSticker}</Sticker>
+      <Heading level={2} size="l">{copy.flowTitle}</Heading>
+      <ol class="mt-2 grid sm:grid-cols-2 gap-5 list-none p-0 m-0">
+        {
+          copy.flowSteps.map((s, i) => (
+            <li
+              class="p-5 bg-[var(--surface)] border-[3px] border-[var(--ink)]"
+              style={`box-shadow: 6px 6px 0 0 var(--pop-${flowColors[i % 4]});`}
+            >
+              <p class="font-heading font-black text-2xl" style="color: var(--pop-fuchsia);">
+                {String(i + 1).padStart(2, '0')}
+              </p>
+              <h3 class="font-heading font-extrabold text-lg lowercase mt-1" style="color: var(--text-primary);">
+                {s.title}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed" style="color: var(--text-secondary);">
+                {s.description}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="mt-6">
+        <AgentHubFlow />
+      </div>
+    </div>
+  </section>
+
+  <ZigzagDivider top="var(--page-bg)" bottom="var(--pop-navy)" />
+
+  <section class="not-prose py-16 md:py-24" style="background: var(--pop-navy);">
+    <div class="mx-auto max-w-[1440px] px-5 md:px-20 max-w-3xl flex flex-col gap-6">
+      <Sticker color="aqua" shadow="fuchsia" rotate={3}>{copy.securitySticker}</Sticker>
+      <Heading level={2} size="l" color="#fff" shadowColor="var(--pop-fuchsia)">
+        {copy.securityTitle}
+      </Heading>
+      <Lead tone="onColor" class="!text-white/90">
+        {copy.securityBefore}
+        <a
+          href="https://labs.cloudsecurityalliance.org/research/csa-research-note-openclaw-clawhub-supply-chain-risk-2026070/"
+          class="font-bold underline underline-offset-4"
+          style="color: var(--pop-aqua);"
+          target="_blank"
+          rel="noopener"
+        >
+          {copy.securitySource}
+        </a>
+        {copy.securityAfter}
+      </Lead>
+    </div>
+  </section>
+
+  <ZigzagDivider top="var(--pop-navy)" bottom="var(--page-bg)" />
+
+  <section class="not-prose py-16 md:py-24" style="background: var(--page-bg);">
+    <div class="mx-auto max-w-[1440px] px-5 md:px-20 flex flex-col gap-6">
+      <Sticker color="fuchsia" shadow="aqua" rotate={-2}>{copy.offersSticker}</Sticker>
+      <Heading level={2} size="l">{copy.offersTitle}</Heading>
+      <div class="grid sm:grid-cols-2 gap-7">
+        {offers.map((o) => <FeatureCard title={o.title} description={o.description} edge={o.edge} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose py-16 md:py-24" style="background: var(--surface); border-top: 4px solid var(--ink);">
+    <div class="mx-auto max-w-[1440px] px-5 md:px-20 max-w-3xl flex flex-col gap-6">
+      <Sticker color="aqua" shadow="fuchsia" rotate={3}>{copy.benefitsSticker}</Sticker>
+      <Heading level={2} size="l">{copy.benefitsTitle}</Heading>
+      <ul class="mt-2 space-y-4 list-none p-0 m-0">
+        {
+          copy.benefits.map((b, i) => (
+            <li class="flex gap-5 items-start">
+              <Marker
+                variant="diamond"
+                color={(['aqua', 'fuchsia', 'purple', 'navy'] as const)[i % 4]}
+                class="mt-1.5"
+              />
+              <span class="text-lg" style="color: var(--text-primary);">
+                {b}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="not-prose py-16 md:py-24" style="background: var(--page-bg);">
+    <div class="mx-auto max-w-[1440px] px-5 md:px-20 flex flex-col gap-6">
+      <Sticker color="aqua" shadow="fuchsia" rotate={3}>{copy.stepsSticker}</Sticker>
+      <Heading level={2} size="l">{copy.stepsTitle}</Heading>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {steps.map((s) => <StepCard {...s} />)}
+      </div>
+      {/* TODO ⟦PLATZHALTER: Preisrahmen Agent-Hub, Angabe folgt von André⟧ */}
+      <aside
+        class="mt-4 max-w-xl p-6 border-[3px] border-[var(--ink)]"
+        style="background: var(--pop-aqua); box-shadow: 8px 8px 0 0 var(--pop-fuchsia); color: var(--pop-navy);"
+        aria-label={copy.priceLabel}
+      >
+        <p class="font-heading font-extrabold lowercase text-sm tracking-wide">{copy.priceLabel}</p>
+        <p class="font-heading font-black lowercase text-2xl md:text-3xl mt-2 leading-tight">{copy.priceTitle}</p>
+        <p class="mt-2 text-sm font-semibold opacity-80">
+          {copy.priceText}
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <ZigzagDivider top="var(--page-bg)" bottom="var(--pop-fuchsia)" />
+
+  <!-- TODO ⟦PLATZHALTER: Buchungslink⟧ -->
+  <ServiceDetail html={serviceDetails['agent-hub']} />
+  <CtaSection title={copy.ctaTitle} text={copy.ctaText} ctaText={copy.cta} />
+</Layout>

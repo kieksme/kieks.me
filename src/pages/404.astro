@@ -1,12 +1,8 @@
 ---
 import Layout from '~/layouts/Layout.astro';
 import { getHomePermalink } from '~/utils/permalinks';
-import { loadCmsBuildContent } from '~/utils/payload-build';
 
 const title = `Error 404`;
-
-// Solange die englische Version noch nicht veröffentlicht ist, würde `/en` selbst eine 404 liefern.
-const englishEnabled = (await loadCmsBuildContent('en')).enabled;
 
 // Eine statische 404-Seite kennt die Sprache der angefragten URL nicht,
 // deshalb zeigen wir beide Sprachen untereinander (Deutsch zuerst = Default-Sprache).
@@ -25,7 +21,7 @@ const messages = [
     title: "Sorry, we couldn't find this page.",
     text: "But don't worry, you can find plenty of other things on our homepage.",
     cta: 'Back to homepage',
-    href: englishEnabled ? '/en' : getHomePermalink(),
+    href: '/en',
   },
 ] as const;
 ---

@@ -48,13 +48,14 @@ export default defineConfig({
     sitemap({
       filter: (page) =>
         !page.includes('/kontakt-erfolgreich') &&
+        !page.includes('/en/contact-success') &&
         !page.includes('/docs/') &&
         !page.includes('/homes/') &&
         !page.includes('/landing/') &&
-        !page.includes('/services') &&
+        !/^https?:\/\/[^/]+\/services/.test(page) &&
         !page.includes('/about') &&
         !page.includes('/pricing') &&
-        !page.includes('/contact') &&
+        !/^https?:\/\/[^/]+\/contact/.test(page) &&
         !page.includes('/category/') &&
         !page.includes('/tag/'),
     }),
