@@ -80,7 +80,14 @@ const ctaHref = ctaHrefProp ?? (locale === 'en' && BOOKING_URL === '/kontakt' ? 
       <div
         class="mt-[18px] md:mt-[22px] flex flex-col md:flex-row gap-[18px] md:gap-7 md:justify-center items-start md:items-center"
       >
-        <Button variant="primary" size="lg" href={ctaHref} text={ctaText} class="!text-lg md:!text-xl" />
+        <Button
+          variant="primary"
+          size="lg"
+          href={ctaHref}
+          text={ctaText}
+          class="!text-lg md:!text-xl"
+          data-swetrix-cta
+        />
         {
           showEmailLink && (
             <a
