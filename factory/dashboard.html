@@ -292,6 +292,59 @@
         color: var(--faint);
         width: 20px;
       }
+      /* Subagents nested under the job (the card is the main task). */
+      .agents {
+        margin: 10px 0 0;
+        padding: 0;
+        list-style: none;
+        font-family: var(--mono);
+        font-size: 10.5px;
+      }
+      .agents ul {
+        margin: 2px 0 2px 5px;
+        padding: 0 0 0 10px;
+        list-style: none;
+        border-left: 1px solid var(--line);
+      }
+      .agents li {
+        padding: 2px 0;
+      }
+      .ag {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--muted);
+      }
+      .ag .st {
+        flex: 0 0 7px;
+        height: 7px;
+        border-radius: 50%;
+        border: 1px dashed var(--faint);
+      }
+      .ag.done .st {
+        border: 0;
+        background: var(--pass);
+      }
+      .ag.run .st {
+        border: 0;
+        background: var(--active);
+        animation: pulse 1.6s ease-in-out infinite;
+      }
+      .ag.stop .st {
+        border: 0;
+        background: var(--human);
+      }
+      .ag.run {
+        color: var(--text);
+      }
+      .ag .rn {
+        color: var(--faint);
+      }
+      .ag .chip {
+        flex: 0 0 auto;
+        margin-left: auto;
+        padding: 1px 6px;
+      }
       .chip {
         flex: 1;
         text-align: center;
@@ -800,15 +853,72 @@
         return `<span class="chip ${extra} ${cls}" title="${esc(title)}: ${esc(v)}">${esc(label)}</span>`;
       }
 
-      function roundRow(job, n, v) {
-        const current = n === job.round;
-        const cells = [chip('gate', v.gate, current && job.stage === 'gate', 'gate', 'gate')];
-        if (v.gate === 'PASS') {
-          for (const r of Object.keys(job.agents.reviewers)) {
-            cells.push(chip(SHORT[r] || r, v.reviews[r], current && job.stage === 'review', r));
+      // The card is the main task; each agent the orchestrator spawned for it is a
+      // nested row, with the gate and the routed reviewers one level below their build round.
+      const PIPE = ['intake', 'spec', 'build', 'gate', 'review', 'approve', 'merging'];
+
+      function agentRow(label, state, chipHtml = '', children = '') {
+        return `<li><div class="ag ${state}"><span class="st"></span>${label}${chipHtml}</div>${
+          children ? `<ul>${children}</ul>` : ''
+        }</li>`;
+      }
+
+      function agentTree(job, verdicts) {
+        const idx = PIPE.indexOf(job.stage);
+        const parked = idx < 0; // needs-info, needs-human, merged, rejected
+        const past = (i) => parked || idx > i;
+        const rows = [];
+        const intakeState =
+          job.stage === 'intake'
+            ? 'run'
+            : job.stage === 'rejected'
+              ? 'stop'
+              : job.stage === 'needs-info'
+                ? 'wait'
+                : 'done';
+        rows.push(
+          agentRow(
+            'intake',
+            intakeState,
+            job.intake?.decision ? chip(job.intake.decision.toLowerCase(), 'PASS', false, 'intake') : ''
+          )
+        );
+        if (job.stage === 'rejected' || job.stage === 'needs-info' || idx === 0) return rows.join('');
+        rows.push(agentRow('spec-writer', past(1) ? 'done' : 'run'));
+        verdicts.forEach((v, i) => {
+          const n = i + 1;
+          const current = n === job.round;
+          const building = current && job.stage === 'build';
+          const kids = [];
+          if (!building) {
+            kids.push(
+              agentRow(
+                'gate',
+                current && job.stage === 'gate'
+                  ? 'run'
+                  : v.gate === 'FAIL'
+                    ? 'stop'
+                    : v.gate === 'PASS'
+                      ? 'done'
+                      : 'wait',
+                chip(v.gate, v.gate, current && job.stage === 'gate', 'gate')
+              )
+            );
           }
+          if (v.gate === 'PASS') {
+            for (const r of Object.keys(job.agents.reviewers)) {
+              const rv = v.reviews[r];
+              const state =
+                rv === 'pending' ? (current && job.stage === 'review' ? 'run' : '') : rv === 'PASS' ? 'done' : 'stop';
+              kids.push(agentRow(`reviewer-${esc(r)}`, state, chip(rv, rv, current && job.stage === 'review', r)));
+            }
+          }
+          rows.push(agentRow(`<span class="rn">R${n}</span> builder`, building ? 'run' : 'done', '', kids.join('')));
+        });
+        if (job.stage === 'approve' || job.stage === 'merging' || job.stage === 'merged') {
+          rows.push(agentRow('approver', job.stage === 'approve' ? 'run' : 'done'));
         }
-        return `<div class="round"><span class="r">R${n}</span>${cells.join('')}</div>`;
+        return rows.join('');
       }
 
       function elapsed(job) {
@@ -827,7 +937,7 @@
         return out.join('');
       }
 
-      function card(job, rounds) {
+      function card(job, verdicts) {
         const live = LIVE.has(job.stage);
         const human = job.stage === 'needs-human';
         const done = job.stage === 'merged' || job.stage === 'rejected';
@@ -855,7 +965,7 @@
       </div>
       <p class="feature">${esc(job.title)}</p>
       <div class="links">${links(job)}</div>
-      ${rounds.length ? `<div class="rounds">${rounds.join('')}</div>` : ''}
+      <ul class="agents">${agentTree(job, verdicts)}</ul>
       <div class="meta">${meta}</div>
       ${human ? `<div class="hint">${job.pr ? `merge PR #${job.pr} to approve<br>` : ''}or give feedback: /factory &lt;anything&gt;</div>` : ''}
     </article>`;
@@ -869,9 +979,9 @@
             problems.push(`Job ${job.id} has unknown stage "${job.stage}"`);
             continue;
           }
-          const rounds = [];
-          for (let n = 1; n <= job.round; n++) rounds.push(roundRow(job, n, await roundVerdicts(job, n)));
-          cards.get(COLUMNS.find((c) => c.stages.includes(job.stage))).push(card(job, rounds));
+          const verdicts = [];
+          for (let n = 1; n <= job.round; n++) verdicts.push(await roundVerdicts(job, n));
+          cards.get(COLUMNS.find((c) => c.stages.includes(job.stage))).push(card(job, verdicts));
         }
         // Newest first within a column.
         const html = COLUMNS.map(
