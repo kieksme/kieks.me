@@ -149,7 +149,13 @@ const metadata = {
 ---
 
 <Layout metadata={metadata} locale={locale}>
-  <ServiceHero title={copy.heroTitle} subtitle={copy.heroSubtitle} ctaText={copy.heroCta} badge={copy.badge} />
+  <ServiceHero
+    title={copy.heroTitle}
+    subtitle={copy.heroSubtitle}
+    ctaText={copy.heroCta}
+    badge={copy.badge}
+    swetrixCta
+  />
 
   <Features title={copy.featuresTitle} items={highlights} />
 
@@ -164,5 +170,5 @@ const metadata = {
   <ServiceDetail html={serviceDetails['cloud-devops']} />
   <WorkshopTeaser locale={locale} topic="Cloud & DevOps" />
 
-  <SectionCTA title={copy.ctaTitle} text={copy.ctaText} />
+  <SectionCTA title={copy.ctaTitle} text={copy.ctaText} swetrixCta />
 </Layout>

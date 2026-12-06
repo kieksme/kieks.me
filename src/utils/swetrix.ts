@@ -10,6 +10,7 @@ export type SwetrixEvent = 'CONTACT_CLICK' | 'CONTACT_FORM_SUBMIT' | 'MAIL_CLICK
 const CONTACT_PATHS = ['/kontakt', '/en/contact'];
 
 let initialized = false;
+let listenersRegistered = false;
 
 /** Returns the config only when both values are non-empty, otherwise null (tracking off). */
 export const getSwetrixConfig = (
@@ -67,6 +68,8 @@ export const eventsForSubmit = (target: Element | null): SwetrixEvent[] =>
 
 /** Registers the delegated listeners once; they survive View Transitions as they live on document. */
 export const registerEventListeners = (doc: Document = document): void => {
+  if (listenersRegistered) return;
+  listenersRegistered = true;
   doc.addEventListener('click', (e) => {
     eventsForClick(e.target as Element | null, doc.location.origin).forEach(trackEvent);
   });

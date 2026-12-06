@@ -106,6 +106,23 @@ describe('event mapping', () => {
   });
 });
 
+describe('listener registration', () => {
+  it('registers delegated listeners only once', async () => {
+    const { initSwetrix, registerEventListeners } = await load();
+    const handlers: Record<string, ((e: unknown) => void)[]> = { click: [], submit: [] };
+    const doc = {
+      location: { origin },
+      addEventListener: (type: string, fn: (e: unknown) => void) => handlers[type].push(fn),
+    } as unknown as Document;
+    initSwetrix(config);
+    registerEventListeners(doc);
+    registerEventListeners(doc);
+    expect(handlers.click).toHaveLength(1);
+    handlers.click.forEach((fn) => fn({ target: link('mailto:a@example.invalid') }));
+    expect(mocks.track).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe('Analytics.astro', () => {
   const render = async () => {
     const { default: Analytics } = await import('../../../src/components/common/Analytics.astro');

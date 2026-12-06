@@ -8,7 +8,3 @@ interface ImportMetaEnv {
   readonly PUBLIC_SWETRIX_PROJECT_ID?: string;
   readonly PUBLIC_SWETRIX_API_URL?: string;
 }
-
-interface ImportMeta {
-  readonly env: ImportMetaEnv;
-}
