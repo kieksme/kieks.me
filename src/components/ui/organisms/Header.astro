@@ -45,7 +45,10 @@ const english = currentPath === '/en' || currentPath.startsWith('/en/');
     </a>
 
     <nav class="hidden xl:flex items-center gap-8" aria-label={english ? 'Main navigation' : 'Hauptnavigation'}>
-      <ul class="flex items-center gap-8 font-heading font-bold text-[17px]" style="color: var(--text-primary);">
+      <ul
+        class="flex items-center gap-8 xl:gap-6 font-heading font-bold text-[17px]"
+        style="color: var(--text-primary);"
+      >
         {
           links.map(({ text, href, links: sub }) => (
             <li class={sub?.length ? 'relative group' : ''}>
@@ -84,18 +87,18 @@ const english = currentPath === '/en' || currentPath.startsWith('/en/');
       </ul>
     </nav>
 
-    <div class="flex flex-wrap w-full sm:w-auto items-center justify-end gap-2 sm:gap-3">
+    <div class="flex flex-wrap xl:flex-nowrap w-full sm:w-auto items-center justify-end gap-2 sm:gap-3">
       <SiteSearch />
       <LanguageSwitcher />
       {
         showToggleTheme && (
           <ToggleTheme
-            class="inline-flex items-center justify-center border-[3px] border-[var(--ink)] bg-[var(--pop-aqua)] p-2 text-[var(--pop-navy)] shadow-[4px_4px_0_0_var(--pop-fuchsia)]"
+            class="inline-flex items-center justify-center border-[3px] border-[var(--ink)] bg-[var(--pop-aqua)] h-11 w-11 text-[var(--pop-navy)] shadow-[4px_4px_0_0_var(--pop-fuchsia)]"
             iconClass="w-5 h-5"
           />
         )
       }
-      <div class="hidden xl:block">
+      <div class="hidden xl:flex items-center">
         {
           actions.map((a) => (
             <Button
@@ -104,13 +107,14 @@ const english = currentPath === '/en' || currentPath.startsWith('/en/');
               size="sm"
               href={a.href ? String(a.href) : undefined}
               text={typeof a.text === 'string' ? a.text : undefined}
+              class="h-11 !py-0 whitespace-nowrap inline-flex items-center justify-center"
             />
           ))
         }
       </div>
       <details class="xl:hidden relative">
         <summary
-          class="list-none cursor-pointer font-heading font-black text-lg lowercase px-3 py-2 border-[3px] border-[var(--ink)] bg-[var(--pop-aqua)] text-[var(--pop-navy)]"
+          class="list-none cursor-pointer inline-flex items-center h-11 font-heading font-black text-lg lowercase px-3 border-[3px] border-[var(--ink)] bg-[var(--pop-aqua)] text-[var(--pop-navy)]"
           style="box-shadow: 4px 4px 0 0 var(--pop-fuchsia);"
         >
           {english ? 'menu' : 'menü'}

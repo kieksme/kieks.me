@@ -9,14 +9,14 @@ const locales = [
   { code: 'en', short: 'EN', full: 'English' },
 ] as const;
 
-// Gemeinsame Basis: gleiche Höhe wie der Theme-Toggle (p-2 + 20px Icon + 3px Rahmen)
+// Gemeinsame Basis: füllt die Höhe des Nav (h-11, wie Toggle, Suche und CTA im Header)
 const base =
   'inline-flex items-center justify-center px-2.5 min-h-[36px] font-heading font-black text-sm tracking-wide';
 ---
 
 <nav
   aria-label={english ? 'Language' : 'Sprache'}
-  class="inline-flex items-stretch border-[3px] border-[var(--ink)] bg-[var(--surface)] shadow-[4px_4px_0_0_var(--pop-fuchsia)]"
+  class="inline-flex items-stretch h-11 border-[3px] border-[var(--ink)] bg-[var(--surface)] shadow-[4px_4px_0_0_var(--pop-fuchsia)]"
 >
   {
     locales.map(({ code, short, full }, i) => {
