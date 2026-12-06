@@ -16,6 +16,8 @@ export interface Props {
 }
 
 const { metadata } = Astro.props;
+// Seiten mit robots index:false (z. B. Anfrage versendet) bekommen kein data-pagefind-body und bleiben so aus dem Index
+const searchIgnored = metadata?.robots?.index === false;
 const locale: Locale = Astro.props.locale ?? localeFromPath(Astro.url.pathname);
 const site = await getSiteContent(locale);
 const nav = locale === 'en' ? headerDataEn : headerData;
@@ -40,7 +42,7 @@ const footer = {
   <slot name="header">
     <Header {...header} isSticky showToggleTheme />
   </slot>
-  <main>
+  <main data-pagefind-body={searchIgnored ? undefined : ''}>
     <slot />
   </main>
   <slot name="footer">

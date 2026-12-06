@@ -7,6 +7,7 @@ import { trimSlash } from '~/utils/permalinks';
 import type { CallToAction } from '~/types';
 import { Icon } from 'astro-icon/components';
 import LanguageSwitcher from '~/components/LanguageSwitcher.astro';
+import SiteSearch from '~/components/common/SiteSearch.astro';
 
 interface Link {
   text?: string;
@@ -83,7 +84,8 @@ const english = currentPath === '/en' || currentPath.startsWith('/en/');
       </ul>
     </nav>
 
-    <div class="flex w-full sm:w-auto items-center justify-end gap-3">
+    <div class="flex flex-wrap w-full sm:w-auto items-center justify-end gap-2 sm:gap-3">
+      <SiteSearch />
       <LanguageSwitcher />
       {
         showToggleTheme && (

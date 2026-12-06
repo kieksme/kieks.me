@@ -1,0 +1,328 @@
+---
+import { Icon } from 'astro-icon/components';
+import { localeFromPath } from '~/utils/locale';
+import { t as ui } from '~/i18n/ui';
+
+const locale = localeFromPath(Astro.url.pathname);
+const t = ui(locale).search;
+---
+
+<button
+  type="button"
+  hidden
+  data-site-search-trigger
+  aria-label={t.open}
+  aria-haspopup="dialog"
+  aria-keyshortcuts="Control+K Meta+K"
+  title={`${t.open} (${t.shortcut})`}
+  class="items-center justify-center min-h-[36px] min-w-[36px] border-[3px] border-[var(--ink)] bg-[var(--pop-aqua)] text-[var(--pop-navy)] shadow-[4px_4px_0_0_var(--pop-fuchsia)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--pop-fuchsia)]"
+>
+  <Icon name="tabler:search" class="w-5 h-5" aria-hidden="true" />
+</button>
+
+<dialog
+  data-site-search-dialog
+  aria-label={t.dialog}
+  data-unavailable={t.unavailable}
+  data-empty={t.empty}
+  data-loading={t.loading}
+  data-hint={t.hint}
+  class="site-search-dialog m-auto mt-[10vh] w-[min(92vw,640px)] max-h-[80vh] p-0 overflow-hidden border-[3px] border-[var(--ink)] bg-[var(--surface)] text-[var(--text-primary)] shadow-[6px_6px_0_0_var(--pop-fuchsia)]"
+>
+  <div class="flex flex-col max-h-[80vh]">
+    <div
+      class="flex items-center gap-2 p-3 border-b-[3px] border-[var(--ink)] bg-[var(--pop-aqua)] text-[var(--pop-navy)]"
+    >
+      <label for="site-search-input" class="sr-only">{t.label}</label>
+      <input
+        id="site-search-input"
+        type="search"
+        role="combobox"
+        aria-expanded="false"
+        aria-controls="site-search-results"
+        aria-activedescendant=""
+        aria-autocomplete="list"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder={t.label}
+        class="flex-1 min-w-0 min-h-[40px] px-3 font-heading font-bold border-[3px] border-[var(--ink)] bg-[var(--surface)] text-[var(--text-primary)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--pop-fuchsia)]"
+      />
+      <button
+        type="button"
+        data-site-search-close
+        aria-label={t.close}
+        class="inline-flex items-center justify-center min-h-[40px] min-w-[40px] border-[3px] border-[var(--ink)] bg-[var(--surface)] text-[var(--text-primary)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--pop-fuchsia)]"
+      >
+        <Icon name="tabler:x" class="w-5 h-5" aria-hidden="true" />
+      </button>
+    </div>
+    <p data-site-search-status aria-live="polite" class="px-4 py-3 text-sm">{t.hint}</p>
+    <ul id="site-search-results" role="listbox" aria-label={t.dialog} class="overflow-y-auto list-none m-0 p-0" hidden>
+    </ul>
+  </div>
+</dialog>
+
+<style is:global>
+  .site-search-dialog::backdrop {
+    background: color-mix(in srgb, var(--ink) 60%, transparent);
+  }
+  .site-search-dialog [role='option'][aria-selected='true'] {
+    background: var(--pop-aqua);
+    color: var(--pop-navy);
+  }
+  .site-search-dialog [data-site-search-status]:empty {
+    display: none;
+  }
+  /* Der Dialog hat einen eigenen Schließen-Button */
+  .site-search-dialog input[type='search']::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+  }
+  .site-search-dialog mark {
+    background: var(--pop-aqua);
+    color: var(--pop-navy);
+    padding: 0 2px;
+  }
+  .site-search-dialog [role='option'][aria-selected='true'] mark {
+    background: var(--pop-navy);
+    color: var(--pop-aqua);
+  }
+  [data-site-search-trigger]:not([hidden]) {
+    display: inline-flex;
+  }
+</style>
+
+<script>
+  import { DEBOUNCE_MS, MAX_RESULTS, escapeHtml, nextIndex, normalizeUrl, sanitizeExcerpt } from '~/utils/site-search';
+
+  type PagefindResult = { data: () => Promise<{ url: string; excerpt: string; meta: { title?: string } }> };
+  type Pagefind = { search: (q: string) => Promise<{ results: PagefindResult[] }> };
+
+  const w = window as unknown as { __siteSearchInit?: boolean };
+
+  // Dokument-Listener nur einmal registrieren (ClientRouter ersetzt nur den DOM, nicht das Dokument)
+  if (!w.__siteSearchInit) {
+    w.__siteSearchInit = true;
+
+    let pagefind: Pagefind | null = null;
+    let loadFailed = false;
+    let loadedLang = '';
+    let lastFocus: HTMLElement | null = null;
+    let active = -1;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let seq = 0;
+
+    const dlg = () => document.querySelector<HTMLDialogElement>('[data-site-search-dialog]');
+    const parts = () => {
+      const d = dlg();
+      if (!d) return null;
+      return {
+        d,
+        input: d.querySelector<HTMLInputElement>('input')!,
+        list: d.querySelector<HTMLUListElement>('[role="listbox"]')!,
+        status: d.querySelector<HTMLElement>('[data-site-search-status]')!,
+      };
+    };
+
+    const setStatus = (text: string) => {
+      const p = parts();
+      if (p) p.status.textContent = text;
+    };
+
+    const clearResults = () => {
+      const p = parts();
+      if (!p) return;
+      p.list.replaceChildren();
+      p.list.hidden = true;
+      p.input.setAttribute('aria-expanded', 'false');
+      p.input.setAttribute('aria-activedescendant', '');
+      active = -1;
+    };
+
+    const setActive = (index: number) => {
+      const p = parts();
+      if (!p) return;
+      const options = p.list.querySelectorAll<HTMLElement>('[role="option"]');
+      options.forEach((o, i) => o.setAttribute('aria-selected', String(i === index)));
+      active = index;
+      const id = options[index]?.id ?? '';
+      p.input.setAttribute('aria-activedescendant', id);
+      options[index]?.scrollIntoView({ block: 'nearest' });
+    };
+
+    const loadPagefind = async (): Promise<Pagefind | null> => {
+      if (loadFailed) return pagefind;
+      const lang = document.documentElement.lang;
+      if (pagefind) {
+        // ClientRouter wechselt die Sprache ohne Reload: Index neu initialisieren, damit <html lang> greift
+        if (loadedLang !== lang) {
+          await (pagefind as Pagefind & { destroy?: () => Promise<void> }).destroy?.();
+          loadedLang = lang;
+        }
+        return pagefind;
+      }
+      try {
+        // Pfad per Variable, damit Vite/Astro den Import nicht beim Build auflösen
+        const url = '/pagefind/pagefind.js';
+        pagefind = (await import(/* @vite-ignore */ url)) as Pagefind;
+        loadedLang = lang;
+      } catch {
+        loadFailed = true;
+      }
+      return pagefind;
+    };
+
+    const runSearch = async (query: string) => {
+      const p = parts();
+      if (!p) return;
+      const q = query.trim();
+      const id = ++seq;
+      if (!q) {
+        clearResults();
+        setStatus(p.d.dataset.hint ?? '');
+        return;
+      }
+      setStatus(p.d.dataset.loading ?? '');
+      const pf = await loadPagefind();
+      if (id !== seq) return;
+      if (!pf) {
+        clearResults();
+        setStatus(p.d.dataset.unavailable ?? '');
+        return;
+      }
+      try {
+        const res = await pf.search(q);
+        const items = await Promise.all(res.results.slice(0, MAX_RESULTS).map((r) => r.data()));
+        if (id !== seq) return;
+        clearResults();
+        if (!items.length) {
+          setStatus((p.d.dataset.empty ?? '').replace('{q}', () => q));
+          return;
+        }
+        items.forEach((item, i) => {
+          const li = document.createElement('li');
+          li.id = `site-search-option-${i}`;
+          li.setAttribute('role', 'option');
+          li.setAttribute('aria-selected', 'false');
+          li.className = 'border-b border-[var(--ink)]';
+          li.innerHTML = `<a href="${escapeHtml(normalizeUrl(item.url))}" class="block px-4 py-3 no-underline text-inherit focus-visible:outline focus-visible:outline-[3px] focus-visible:-outline-offset-[3px] focus-visible:outline-[var(--pop-fuchsia)]" tabindex="-1"><span class="block font-heading font-black">${escapeHtml(item.meta?.title ?? item.url)}</span><span class="block text-sm opacity-90">${sanitizeExcerpt(item.excerpt)}</span></a>`;
+          p.list.append(li);
+        });
+        p.list.hidden = false;
+        p.input.setAttribute('aria-expanded', 'true');
+        setStatus('');
+      } catch {
+        clearResults();
+        setStatus(p.d.dataset.unavailable ?? '');
+      }
+    };
+
+    const open = (from?: HTMLElement | null) => {
+      const p = parts();
+      if (!p || p.d.open) return;
+      lastFocus = from ?? (document.activeElement as HTMLElement | null);
+      p.d.showModal();
+      p.input.focus();
+      // Index erst beim ersten Öffnen laden
+      void loadPagefind().then((pf) => {
+        if (!pf && p.d.open) setStatus(p.d.dataset.unavailable ?? '');
+      });
+    };
+
+    const close = () => {
+      const p = parts();
+      if (p?.d.open) p.d.close();
+    };
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        const p = parts();
+        if (!p) return;
+        if (p.d.open) close();
+        else open();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement;
+      const trigger = target.closest<HTMLElement>('[data-site-search-trigger]');
+      if (trigger) return open(trigger);
+      if (target.closest('[data-site-search-close]')) return close();
+      // Klick auf den Backdrop trifft das <dialog> selbst
+      if (target.matches('[data-site-search-dialog]')) close();
+    });
+
+    document.addEventListener('input', (e) => {
+      const target = e.target as HTMLElement;
+      if (!target.matches('[data-site-search-dialog] input')) return;
+      clearTimeout(timer);
+      timer = setTimeout(() => void runSearch((target as HTMLInputElement).value), DEBOUNCE_MS);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const target = e.target as HTMLElement;
+      if (!target.closest?.('[data-site-search-dialog]')) return;
+      const p = parts();
+      if (!p) return;
+      const count = p.list.querySelectorAll('[role="option"]').length;
+      if (e.key === 'Escape') {
+        // Natives type="search" leert beim ersten Esc nur den Text; Esc soll immer schließen
+        e.preventDefault();
+        close();
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        setActive(nextIndex(active, e.key === 'ArrowDown' ? 1 : -1, count));
+      } else if (e.key === 'Enter' && target === p.input) {
+        const link = p.list.querySelectorAll<HTMLAnchorElement>('[role="option"] a')[Math.max(active, 0)];
+        if (link) {
+          e.preventDefault();
+          link.click();
+          // Gleiche Seite: keine Navigation, Dialog trotzdem schließen
+          close();
+        }
+      } else if (e.key === 'Tab') {
+        // Fokusfalle: nur Eingabe und Schließen-Button sind tabbar
+        const focusable = [p.input, p.d.querySelector<HTMLElement>('[data-site-search-close]')!];
+        const i = focusable.indexOf(document.activeElement as HTMLElement);
+        e.preventDefault();
+        focusable[(i + (e.shiftKey ? -1 : 1) + focusable.length) % focusable.length].focus();
+      }
+    });
+
+    // dialog "close" feuert nicht bubbelnd, daher capture
+    document.addEventListener(
+      'close',
+      (e) => {
+        if (!(e.target as HTMLElement).matches?.('[data-site-search-dialog]')) return;
+        clearTimeout(timer);
+        seq++;
+        const p = parts();
+        if (p) {
+          p.input.value = '';
+          clearResults();
+          setStatus(p.d.dataset.hint ?? '');
+        }
+        lastFocus?.focus();
+        lastFocus = null;
+      },
+      true
+    );
+
+    // Nach Navigation: Dialog schließen und Trigger wieder zeigen (neuer DOM)
+    document.addEventListener('astro:before-swap', () => {
+      const d = dlg();
+      if (d?.open) {
+        lastFocus = null;
+        d.close();
+      }
+    });
+  }
+
+  // Trigger nur mit JavaScript anzeigen; nach jeder Navigation für den neuen DOM
+  const reveal = () =>
+    document.querySelectorAll<HTMLElement>('[data-site-search-trigger]').forEach((b) => (b.hidden = false));
+  reveal();
+  document.addEventListener('astro:page-load', reveal);
+</script>
