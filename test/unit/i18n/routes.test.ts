@@ -56,12 +56,12 @@ describe('englische Fallback-Inhalte', () => {
 
   it('verlinken nur auf englische Seiten', () => {
     const internal = [
-      ...headerDataEn.links.flatMap((link) => ('links' in link ? link.links : [link])),
+      ...headerDataEn.links.flatMap((link): { href?: string }[] => ('links' in link ? (link.links ?? []) : [link])),
       ...footerDataEn.links.flatMap((column) => column.links),
       ...footerDataEn.secondaryLinks,
       ...fallbackServicesEn,
     ]
-      .map((link) => link.href)
+      .map((link) => link.href ?? '')
       .filter((href) => href.startsWith('/'));
     expect(internal.length).toBeGreaterThan(10);
     expect(internal.filter((href) => !href.startsWith('/en/'))).toEqual([]);

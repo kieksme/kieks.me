@@ -21,15 +21,7 @@ export interface Props {
   burstLabel?: string;
 }
 
-const {
-  title,
-  subtitle,
-  ctaText: ctaTextProp,
-  ctaHref: ctaHrefProp,
-  badge: badgeProp,
-  id,
-  burstLabel,
-} = Astro.props;
+const { title, subtitle, ctaText: ctaTextProp, ctaHref: ctaHrefProp, badge: badgeProp, id, burstLabel } = Astro.props;
 const locale = localeFromPath(Astro.url.pathname);
 const ui = t(locale);
 const ctaText = ctaTextProp ?? ui.bookCall;

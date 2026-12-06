@@ -14,11 +14,9 @@ if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(authorSlug)) throw new Error('Invalid pub
   lang={en ? 'en' : 'de'}
   data-sending={en ? 'Your message is being sent …' : 'Deine Nachricht wird gesendet …'}
   data-sent={en ? 'Thank you! Your message has reached us.' : 'Danke! Deine Nachricht ist bei uns angekommen.'}
-  data-failed={
-    en
-      ? 'The message could not be sent right now. Please try again later.'
-      : 'Die Nachricht konnte gerade nicht gesendet werden. Bitte versuche es später erneut.'
-  }
+  data-failed={en
+    ? 'The message could not be sent right now. Please try again later.'
+    : 'Die Nachricht konnte gerade nicht gesendet werden. Bitte versuche es später erneut.'}
   method="post"
   action={`https://datahub.kieks.me/api/author-contact/${authorSlug}`}
   data-author-contact
@@ -64,7 +62,9 @@ if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(authorSlug)) throw new Error('Invalid pub
     }<a href={en ? '/en/privacy' : '/datenschutz'} class="underline">{en ? 'privacy policy' : 'Datenschutzerklärung'}</a
     >.
   </p>
-  <button type="submit" disabled={isDemo} class="btn-primary justify-self-start">{en ? 'Send message' : 'Nachricht senden'}</button>
+  <button type="submit" disabled={isDemo} class="btn-primary justify-self-start"
+    >{en ? 'Send message' : 'Nachricht senden'}</button
+  >
   <p data-contact-status role="status" aria-live="polite"></p>
 </form>
 <script>
