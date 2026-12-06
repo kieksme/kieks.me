@@ -34,14 +34,10 @@ const copy = {
       'Sie wollen KI in Ihrem Unternehmen nutzen, wissen aber nicht, wo Sie anfangen sollen. kieks.me begleitet Sie mit KI-Beratung, Workshops, Trainings und dem Aufbau von KI-Agentensystemen.',
     primaryCta: 'Erstgespräch buchen',
     secondaryCta: 'Angebot ansehen',
-    noteConfirm: '⟦BESTÄTIGEN⟧',
-    heroNote: 'Claim „Ihre Software. Ihr Code. Unsere Erfahrung.“ als Unternehmens-Claim freigeben (D2).',
     challengeSticker: 'Die Herausforderung',
     challengeHeading: ['ki einführen,', 'ohne sich zu verlaufen'],
     challengeLead:
       'KI-Werkzeuge gibt es viele, verlässliche Orientierung kaum. Wer KI ohne Erfahrung einführt, riskiert Insellösungen, unklare Verantwortung und Daten an Stellen, an denen sie nicht hingehören. Das kostet Zeit und Vertrauen im Team.',
-    challengeNote:
-      'Text zur Herausforderung ist ein Entwurf in allgemeinen Formulierungen, ohne Zahlen. Tonalität freigeben.',
     teamSticker: 'Ihr Mentor',
     teamHeading: ['kieks.me an', 'ihrer seite'],
     teamLead:
@@ -55,14 +51,10 @@ const copy = {
     offerHeading: 'das bekommen sie von uns',
     offerLead:
       'KI-Beratung, Workshops und Trainings für Ihr Team und der Aufbau ganzer KI-Agentensysteme: Lösungen, die zu Ihrem Unternehmen passen und die Ihr Team versteht.',
-    offerNote:
-      'Die Leistungskacheln kommen unverändert aus dem Inhaltsmodell. Passen sie zur neuen Erzählung (KI-Beratung, Workshops, Trainings, KI-Agentensysteme) oder sollen sie angepasst werden?',
     resultSticker: 'Das Ergebnis',
     resultHeading: ['danach wissen sie,', 'was sie tun'],
     resultLead:
       'Nach der Zusammenarbeit setzen Sie KI gezielt ein, Ihr Team kennt die Werkzeuge und weiß, wo die Grenzen liegen, und Verantwortung und Datenschutz sind geklärt. Sie müssen nicht dauerhaft von uns abhängig sein.',
-    resultNote:
-      'Text zum Ergebnis ist ein Entwurf ohne Referenzen und Zahlen. Aussagen zu Datenschutz und Unabhängigkeit freigeben.',
     faqSticker: 'FAQ',
     faqHeading: 'häufige fragen',
     faqLead: 'Zweifel sind erlaubt. Kurz und ehrlich beantwortet.',
@@ -80,13 +72,10 @@ const copy = {
       'You want to use AI in your company but do not know where to start. kieks.me supports you with AI consulting, workshops, training and the build-out of AI agent systems.',
     primaryCta: 'Book an intro call',
     secondaryCta: 'See what we offer',
-    noteConfirm: '⟦CONFIRM⟧',
-    heroNote: 'Approve the claim “Your software. Your code. Our experience.” as the company claim (D2).',
     challengeSticker: 'The challenge',
     challengeHeading: ['introduce ai', 'without losing your way'],
     challengeLead:
       'There are plenty of AI tools but little reliable guidance. Introducing AI without experience risks isolated solutions, unclear responsibility and data ending up where it does not belong. That costs time and trust within the team.',
-    challengeNote: 'The challenge text is a draft in general wording, without figures. Approve the tone.',
     teamSticker: 'Your mentor',
     teamHeading: ['kieks.me by', 'your side'],
     teamLead:
@@ -100,14 +89,10 @@ const copy = {
     offerHeading: 'what you get from us',
     offerLead:
       'AI consulting, workshops and training for your team and the build-out of entire AI agent systems: solutions that fit your company and that your team understands.',
-    offerNote:
-      'The service cards come unchanged from the content model. Do they fit the new narrative (AI consulting, workshops, training, AI agent systems) or should they be adjusted?',
     resultSticker: 'The result',
     resultHeading: ['afterwards you know', 'what you are doing'],
     resultLead:
       'After working together, you use AI deliberately, your team knows the tools and where their limits are, and responsibility and data protection are settled. You do not have to depend on us permanently.',
-    resultNote:
-      'The result text is a draft without references or figures. Approve the statements on data protection and independence.',
     faqSticker: 'FAQ',
     faqHeading: 'frequently asked questions',
     faqLead: 'Doubts are welcome. Short and honest answers.',
@@ -183,9 +168,6 @@ if (teamMembers.length !== team.length) console.warn('Team members without a bun
               text={hero?.secondaryCta?.text ?? copy.secondaryCta}
             />
           </div>
-          <Note label={copy.noteConfirm} class="max-w-[520px]">
-            {copy.heroNote}
-          </Note>
         </div>
         <HeroArtFinger class="lg:mt-10" showOpenSource={false} />
       </div>
@@ -204,9 +186,6 @@ if (teamMembers.length !== team.length) console.warn('Team members without a bun
       <Lead class="max-w-[760px]">
         {copy.challengeLead}
       </Lead>
-      <Note label={copy.noteConfirm} class="max-w-[640px]">
-        {copy.challengeNote}
-      </Note>
     </div>
   </section>
 
@@ -268,9 +247,6 @@ if (teamMembers.length !== team.length) console.warn('Team members without a bun
       <div class="mt-6 grid sm:grid-cols-2 xl:grid-cols-4 gap-7">
         {services.map((s) => <ServiceCard {...s} />)}
       </div>
-      <Note label={copy.noteConfirm} class="mt-6 max-w-[640px]">
-        {copy.offerNote}
-      </Note>
     </div>
     <TrainingSections locale={locale} />
   </section>
@@ -287,9 +263,6 @@ if (teamMembers.length !== team.length) console.warn('Team members without a bun
       <Lead tone="onColor" class="max-w-[760px] !text-white">
         {copy.resultLead}
       </Lead>
-      <Note label={copy.noteConfirm} class="max-w-[640px]">
-        {copy.resultNote}
-      </Note>
     </div>
   </section>
 
