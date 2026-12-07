@@ -14,7 +14,7 @@ Same as `factory/checks.sh`: `pnpm run check` (astro check, eslint, prettier), `
 `/factory run` builds every open GitHub issue labeled `factory` through
 intake → spec → build → gate → review → approve, one PR per issue. State is in
 `factory/jobs/` (gitignored); `factory/bin/job` is its only writer. Checks:
-`factory/checks.sh`. Dashboard: `cd factory && python3 -m http.server`, then
+`factory/checks.sh`. Dashboard: `pnpm run factory:dashboard`, then
 open http://localhost:8000/dashboard.html.
 
 Each job works in its own git worktree, a full checkout of the repo at
