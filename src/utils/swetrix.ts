@@ -5,9 +5,16 @@ export interface SwetrixConfig {
   apiUrl: string;
 }
 
-export type SwetrixEvent = 'CONTACT_CLICK' | 'CONTACT_FORM_SUBMIT' | 'MAIL_CLICK' | 'CTA_CLICK';
+export type SwetrixEvent =
+  | 'CONTACT_CLICK'
+  | 'CONTACT_FORM_SUBMIT'
+  | 'MAIL_CLICK'
+  | 'CTA_CLICK'
+  | 'WORKSHOP_CLICK'
+  | 'WORKSHOP_FORM_SUBMIT';
 
 const CONTACT_PATHS = ['/kontakt', '/en/contact'];
+const WORKSHOP_PATHS = ['/workshop-anfrage'];
 
 let initialized = false;
 let listenersRegistered = false;
@@ -41,10 +48,10 @@ export const trackPageview = (path: string): void => {
   if (initialized) swetrix.pageview({ payload: { pg: path } });
 };
 
-const isContactHref = (href: string, origin: string): boolean => {
+const isPathHref = (paths: string[], href: string, origin: string): boolean => {
   try {
     const url = new URL(href, origin);
-    return url.origin === origin && CONTACT_PATHS.includes(url.pathname.replace(/\/+$/, ''));
+    return url.origin === origin && paths.includes(url.pathname.replace(/\/+$/, ''));
   } catch {
     return false;
   }
@@ -57,14 +64,19 @@ export const eventsForClick = (target: Element | null, origin: string): SwetrixE
   const href = target?.closest('a')?.getAttribute('href');
   if (href) {
     if (href.toLowerCase().startsWith('mailto:')) events.push('MAIL_CLICK');
-    else if (isContactHref(href, origin)) events.push('CONTACT_CLICK');
+    else if (isPathHref(CONTACT_PATHS, href, origin)) events.push('CONTACT_CLICK');
+    else if (isPathHref(WORKSHOP_PATHS, href, origin)) events.push('WORKSHOP_CLICK');
   }
   return events;
 };
 
 /** Maps a submit target to the events it should send. */
 export const eventsForSubmit = (target: Element | null): SwetrixEvent[] =>
-  target?.matches('form[name="contact"]') ? ['CONTACT_FORM_SUBMIT'] : [];
+  target?.matches('form[name="contact"]')
+    ? ['CONTACT_FORM_SUBMIT']
+    : target?.matches('form[name="workshop-request"]')
+      ? ['WORKSHOP_FORM_SUBMIT']
+      : [];
 
 /** Registers the delegated listeners once; they survive View Transitions as they live on document. */
 export const registerEventListeners = (doc: Document = document): void => {

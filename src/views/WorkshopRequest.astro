@@ -1,0 +1,147 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Sticker from '~/components/ui/atoms/Sticker.astro';
+import Heading from '~/components/ui/atoms/Heading.astro';
+import Lead from '~/components/ui/atoms/Lead.astro';
+import Button from '~/components/ui/atoms/Button.astro';
+import Halftone from '~/components/ui/atoms/Halftone.astro';
+import { workshopTopics } from '~/content-model/workshops';
+
+const locale = 'de';
+
+const metadata = {
+  title: 'Workshop anfragen',
+  description: 'Fragen Sie einen Workshop bei kieks.me GbR an. Wir melden uns bei Ihnen.',
+};
+
+const other = 'Sonstiges';
+const topics = [...workshopTopics.de, other];
+const formats = ['Vor Ort', 'Remote', 'Egal'];
+
+const label = 'block font-heading font-extrabold text-sm';
+const field =
+  'block w-full border-[3px] border-[var(--ink)] bg-[var(--surface)] px-3.5 py-2.5 text-base outline-none focus:shadow-[4px_4px_0_0_var(--pop-aqua)]';
+---
+
+<Layout metadata={metadata} locale={locale}>
+  <section class="relative overflow-hidden not-prose py-16 md:py-24" style="background: var(--hero-bg);">
+    <Halftone
+      class="hidden md:block right-0 top-0"
+      width={390}
+      height={420}
+      pitch={16}
+      origin="top-right"
+      d0={10.7}
+      k={0.02}
+      color="var(--hero-dots)"
+      opacity={0.2}
+    />
+    <div class="relative mx-auto max-w-[720px] px-5 md:px-20 text-center flex flex-col items-center gap-6">
+      <Sticker color="aqua" shadow="fuchsia" rotate={3}>Workshop</Sticker>
+      <Heading level={1} size="l" color="var(--hero-heading)" shadowColor="var(--pop-fuchsia)" shadowSize="6px 6px 0">
+        workshop anfragen
+      </Heading>
+      <Lead size="l" class="!text-[color:var(--hero-text)]">
+        Erzählen Sie uns, was Ihr Team braucht. Wir melden uns mit einem Vorschlag bei Ihnen.
+      </Lead>
+    </div>
+  </section>
+
+  <div class="not-prose py-12 md:py-16" style="background: var(--page-bg);">
+    <form
+      name="workshop-request"
+      action="/kontakt-erfolgreich"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      method="POST"
+      class="mx-auto max-w-xl px-5 border-[3px] border-[var(--ink)] bg-[var(--surface)] p-6 sm:p-8"
+      style="box-shadow: 8px 8px 0 0 var(--pop-fuchsia);"
+    >
+      <p class="hidden">
+        <label>Nicht ausfüllen: <input name="bot-field" /></label>
+      </p>
+      <input type="hidden" name="form-name" value="workshop-request" />
+      <div class="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
+        <div>
+          <label for="first-name" class={label} style="color: var(--text-primary);">Vorname</label>
+          <div class="mt-2.5">
+            <input type="text" name="first-name" id="first-name" autocomplete="given-name" required class={field} />
+          </div>
+        </div>
+        <div>
+          <label for="last-name" class={label} style="color: var(--text-primary);">Nachname</label>
+          <div class="mt-2.5">
+            <input type="text" name="last-name" id="last-name" autocomplete="family-name" required class={field} />
+          </div>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="company" class={label} style="color: var(--text-primary);">Firma</label>
+          <div class="mt-2.5">
+            <input type="text" name="company" id="company" autocomplete="organization" class={field} />
+          </div>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="email" class={label} style="color: var(--text-primary);">E-Mail</label>
+          <div class="mt-2.5">
+            <input type="email" name="email" id="email" autocomplete="email" required class={field} />
+          </div>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="topic" class={label} style="color: var(--text-primary);">Thema</label>
+          <div class="mt-2.5">
+            <select name="topic" id="topic" required class={field}>
+              <option value="" disabled selected>Bitte wählen</option>
+              {topics.map((topic) => <option value={topic}>{topic}</option>)}
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="participants" class={label} style="color: var(--text-primary);">Teilnehmerzahl</label>
+          <div class="mt-2.5">
+            <input type="number" name="participants" id="participants" min="1" required class={field} />
+          </div>
+        </div>
+        <div>
+          <label for="format" class={label} style="color: var(--text-primary);">Format</label>
+          <div class="mt-2.5">
+            <select name="format" id="format" required class={field}>
+              <option value="" disabled selected>Bitte wählen</option>
+              {formats.map((format) => <option value={format}>{format}</option>)}
+            </select>
+          </div>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="timeframe" class={label} style="color: var(--text-primary);">Wunschzeitraum</label>
+          <div class="mt-2.5">
+            <input type="text" name="timeframe" id="timeframe" class={field} />
+          </div>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="message" class={label} style="color: var(--text-primary);">Nachricht</label>
+          <div class="mt-2.5">
+            <textarea name="message" id="message" rows="4" class={field}></textarea>
+          </div>
+        </div>
+        <div class="flex gap-x-3 sm:col-span-2 items-start">
+          <input
+            type="checkbox"
+            name="datenschutz"
+            id="datenschutz"
+            value="accepted"
+            required
+            class="mt-1 h-4 w-4 accent-[var(--pop-aqua)] border-[var(--ink)]"
+          />
+          <label for="datenschutz" class="text-sm" style="color: var(--text-secondary);">
+            Ich habe die
+            <a href="/datenschutz" class="font-semibold" style="color: var(--text-link);">Datenschutzerklärung</a>
+            gelesen und bin mit der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage einverstanden.
+            {/* ⟦rechtlich prüfen lassen⟧ */}
+          </label>
+        </div>
+      </div>
+      <div class="mt-10">
+        <Button variant="primary" type="submit" text="Anfrage senden" class="w-full" />
+      </div>
+    </form>
+  </div>
+</Layout>

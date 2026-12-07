@@ -22,7 +22,8 @@ const asEl = (n: Fake) =>
       return null;
     },
     getAttribute: (name: string) => n.attrs[name] ?? null,
-    matches: (sel: string) => sel === 'form[name="contact"]' && n.tag === 'form' && n.attrs.name === 'contact',
+    matches: (sel: string) =>
+      n.tag === 'form' && sel.split(',').some((part) => part.trim() === `form[name="${n.attrs.name}"]`),
   }) as unknown as Element;
 // A link (optionally a CTA) with an inner span as click target.
 const link = (href: string, cta = false) =>
@@ -76,6 +77,7 @@ describe('event mapping', () => {
     const click = (el: Element) => eventsForClick(el, origin);
     expect(click(link('/kontakt'))).toEqual(['CONTACT_CLICK']);
     expect(click(link('/en/contact#form'))).toEqual(['CONTACT_CLICK']);
+    expect(click(link('/workshop-anfrage'))).toEqual(['WORKSHOP_CLICK']);
     expect(click(link('/kontakt?a=1'))).toEqual(['CONTACT_CLICK']);
     expect(click(link('https://kieks.me/kontakt'))).toEqual(['CONTACT_CLICK']);
     expect(click(link('https://evil.example/kontakt'))).toEqual([]);
@@ -85,6 +87,7 @@ describe('event mapping', () => {
     expect(click(link('/impressum'))).toEqual([]);
     expect(click(asEl(node('p')))).toEqual([]);
     expect(eventsForSubmit(asEl(node('form', { name: 'contact' })))).toEqual(['CONTACT_FORM_SUBMIT']);
+    expect(eventsForSubmit(asEl(node('form', { name: 'workshop-request' })))).toEqual(['WORKSHOP_FORM_SUBMIT']);
     expect(eventsForSubmit(asEl(node('form', { name: 'newsletter' })))).toEqual([]);
   });
 

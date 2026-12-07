@@ -36,6 +36,8 @@ const copy = {
     privacy: 'Datenschutzerklärung',
     consentAfter: 'gelesen und bin mit der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage einverstanden.',
     submit: 'Absenden',
+    workshopHint: 'Sie möchten einen Workshop anfragen?',
+    workshopLink: 'Nutzen Sie unser Workshop-Formular.',
   },
   en: {
     title: 'Contact',
@@ -56,6 +58,8 @@ const copy = {
     privacy: 'privacy policy',
     consentAfter: 'and agree to my data being processed to handle my inquiry.',
     submit: 'Send',
+    workshopHint: '',
+    workshopLink: '',
   },
 }[locale];
 
@@ -179,5 +183,15 @@ const field =
         <Button variant="primary" type="submit" text={copy.submit} class="w-full" />
       </div>
     </form>
+    {
+      locale === 'de' && (
+        <p class="mx-auto max-w-xl px-5 mt-8 text-sm" style="color: var(--text-secondary);">
+          {copy.workshopHint}{' '}
+          <a href="/workshop-anfrage" class="font-semibold" style="color: var(--text-link);">
+            {copy.workshopLink}
+          </a>
+        </p>
+      )
+    }
   </div>
 </Layout>
