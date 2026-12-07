@@ -27,7 +27,7 @@ const english = locale === 'en';
       ))
     }
   </ul>
-  <a class="inline-block mt-8 font-bold underline" href={`mailto:${CONTACT_EMAIL}`}
+  <a class="inline-block mt-8 font-bold underline" href={english ? `mailto:${CONTACT_EMAIL}` : '/workshop-anfrage'}
     >{english ? 'Discuss a workshop' : 'Workshop anfragen'} →</a
   >
 </section>

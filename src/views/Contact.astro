@@ -179,5 +179,15 @@ const field =
         <Button variant="primary" type="submit" text={copy.submit} class="w-full" />
       </div>
     </form>
+    {
+      locale === 'de' && (
+        <p class="mx-auto max-w-xl px-5 mt-8 text-sm" style="color: var(--text-secondary);">
+          Sie möchten einen Workshop anfragen?{' '}
+          <a href="/workshop-anfrage" class="font-semibold" style="color: var(--text-link);">
+            Nutzen Sie unser Workshop-Formular.
+          </a>
+        </p>
+      )
+    }
   </div>
 </Layout>
