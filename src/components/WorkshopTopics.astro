@@ -18,11 +18,41 @@ const english = locale === 'en';
         : 'Praxisnah und auf Ihr Team zugeschnitten. Mögliche Themen – Format und Umfang stimmen wir gemeinsam ab.'
     }
   </p>
-  <ul class="mt-8 grid gap-6 md:grid-cols-2">
+  <ul class="mt-8 grid items-start gap-6 md:grid-cols-2">
     {
-      workshopTopics[locale].map((title) => (
-        <li class="border-[3px] border-[var(--ink)] bg-[var(--surface)] p-6">
-          <h3 class="font-heading font-bold text-xl">{title}</h3>
+      workshopTopics[locale].map((topic) => (
+        <li>
+          <details class="group border-[3px] border-[var(--ink)] bg-[var(--surface)]">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-6 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[var(--pop-aqua)] [&::-webkit-details-marker]:hidden">
+              <h3 class="font-heading font-bold text-xl">{topic.title}</h3>
+              <span
+                aria-hidden="true"
+                class="font-heading text-2xl font-bold transition-transform group-open:rotate-45"
+              >
+                +
+              </span>
+            </summary>
+            <div class="px-6 pb-6">
+              <p>{topic.summary}</p>
+              <ul class="mt-4 list-disc pl-5">
+                {topic.points.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+              <p class="mt-4">
+                <strong>{english ? 'Audience:' : 'Zielgruppe:'}</strong> {topic.audience}
+              </p>
+              <p class="mt-2">
+                <strong>Format:</strong> {topic.format}
+              </p>
+              <a
+                class="inline-block mt-4 font-bold underline"
+                href={english ? `mailto:${CONTACT_EMAIL}` : `/workshop-anfrage?workshop=${topic.slug}`}
+              >
+                {english ? 'Discuss this workshop' : 'Workshop anfragen'} →
+              </a>
+            </div>
+          </details>
         </li>
       ))
     }
