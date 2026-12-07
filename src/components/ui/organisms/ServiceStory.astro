@@ -25,7 +25,7 @@ export interface Props {
 const { service, sticker, title, parts, ctaText, class: className = '' } = Astro.props;
 const locale = localeFromPath(Astro.url.pathname);
 const ctaHref = locale === 'en' && BOOKING_URL === '/kontakt' ? '/en/contact' : BOOKING_URL;
-const colors = ['aqua', 'fuchsia', 'purple', 'navy'] as const;
+const colors = ['aqua', 'fuchsia', 'purple', 'aqua'] as const;
 ---
 
 <section
