@@ -25,7 +25,8 @@
     "fix": "pnpm run fix:eslint && pnpm run fix:prettier",
     "fix:eslint": "eslint --fix .",
     "fix:prettier": "prettier -w .",
-    "test": "vitest"
+    "test": "vitest",
+    "factory:dashboard": "python3 -m http.server 8000 --directory factory"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.11",
