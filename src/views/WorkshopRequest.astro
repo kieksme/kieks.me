@@ -10,12 +10,13 @@ import { workshopTopics } from '~/content-model/workshops';
 const locale = 'de';
 
 const metadata = {
-  title: 'Workshop anfragen',
-  description: 'Fragen Sie einen Workshop bei kieks.me GbR an. Wir melden uns bei Ihnen.',
+  title: 'Erstgespräch zum Workshop anfragen',
+  description:
+    'Fragen Sie ein Erstgespräch zu einem Workshop bei kieks.me GbR an. Wir melden uns zur Terminabstimmung bei Ihnen.',
 };
 
 const other = 'Sonstiges';
-const topics = [...workshopTopics.de, other];
+const topics = [...workshopTopics.de.map((topic) => topic.title), other];
 const formats = ['Vor Ort', 'Remote', 'Egal'];
 
 const label = 'block font-heading font-extrabold text-sm';
@@ -39,15 +40,40 @@ const field =
     <div class="relative mx-auto max-w-[720px] px-5 md:px-20 text-center flex flex-col items-center gap-6">
       <Sticker color="aqua" shadow="fuchsia" rotate={3}>Workshop</Sticker>
       <Heading level={1} size="l" color="var(--hero-heading)" shadowColor="var(--pop-fuchsia)" shadowSize="6px 6px 0">
-        workshop anfragen
+        Erstgespräch anfragen
       </Heading>
       <Lead size="l" class="!text-[color:var(--hero-text)]">
-        Erzählen Sie uns, was Ihr Team braucht. Wir melden uns mit einem Vorschlag bei Ihnen.
+        Erzählen Sie uns, was Ihr Team braucht. Wir melden uns, um ein Erstgespräch mit Ihnen abzustimmen.
       </Lead>
     </div>
   </section>
 
   <div class="not-prose py-12 md:py-16" style="background: var(--page-bg);">
+    <div class="mx-auto max-w-xl" id="workshop-details">
+      {
+        workshopTopics.de.map((topic) => (
+          <section
+            hidden
+            data-workshop-detail={topic.slug}
+            class="mb-8 border-[3px] border-[var(--ink)] bg-[var(--surface)] p-6"
+          >
+            <h2 class="font-heading text-xl font-bold">{topic.title}</h2>
+            <p class="mt-3">{topic.summary}</p>
+            <ul class="mt-3 list-disc pl-5">
+              {topic.points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+            <p class="mt-3">
+              <strong>Zielgruppe:</strong> {topic.audience}
+            </p>
+            <p class="mt-2">
+              <strong>Format:</strong> {topic.format}
+            </p>
+          </section>
+        ))
+      }
+    </div>
     <form
       name="workshop-request"
       action="/kontakt-erfolgreich"
@@ -139,9 +165,36 @@ const field =
           </label>
         </div>
       </div>
-      <div class="mt-10">
-        <Button variant="primary" type="submit" text="Anfrage senden" class="w-full" />
+      <p class="mt-8 text-sm" style="color: var(--text-secondary);">
+        Nach Ihrer Anfrage melden wir uns, um einen Termin für ein unverbindliches Erstgespräch abzustimmen.
+      </p>
+      <div class="mt-4">
+        <Button variant="primary" type="submit" text="Erstgespräch anfragen" class="w-full" />
       </div>
     </form>
   </div>
 </Layout>
+
+<script is:inline>
+  // Preselect the topic and reveal its details from ?workshop=<slug>; idempotent, unknown values change nothing.
+  (function () {
+    function applyWorkshopPreselect() {
+      const slug = new URLSearchParams(window.location.search).get('workshop');
+      const blocks = document.querySelectorAll('[data-workshop-detail]');
+      let match = null;
+      for (let i = 0; i < blocks.length; i++) {
+        blocks[i].hidden = true;
+        if (slug && blocks[i].getAttribute('data-workshop-detail') === slug) match = blocks[i];
+      }
+      const select = document.getElementById('topic');
+      if (!match || !select) return;
+      const title = match.querySelector('h2').textContent;
+      for (let j = 0; j < select.options.length; j++) {
+        if (select.options[j].value === title) select.selectedIndex = j;
+      }
+      match.hidden = false;
+    }
+    applyWorkshopPreselect();
+    document.addEventListener('astro:page-load', applyWorkshopPreselect);
+  })();
+</script>
