@@ -77,7 +77,7 @@ describe('event mapping', () => {
     const click = (el: Element) => eventsForClick(el, origin);
     expect(click(link('/kontakt'))).toEqual(['CONTACT_CLICK']);
     expect(click(link('/en/contact#form'))).toEqual(['CONTACT_CLICK']);
-    expect(click(link('/workshop-anfrage'))).toEqual(['CONTACT_CLICK']);
+    expect(click(link('/workshop-anfrage'))).toEqual(['WORKSHOP_CLICK']);
     expect(click(link('/kontakt?a=1'))).toEqual(['CONTACT_CLICK']);
     expect(click(link('https://kieks.me/kontakt'))).toEqual(['CONTACT_CLICK']);
     expect(click(link('https://evil.example/kontakt'))).toEqual([]);
@@ -87,7 +87,7 @@ describe('event mapping', () => {
     expect(click(link('/impressum'))).toEqual([]);
     expect(click(asEl(node('p')))).toEqual([]);
     expect(eventsForSubmit(asEl(node('form', { name: 'contact' })))).toEqual(['CONTACT_FORM_SUBMIT']);
-    expect(eventsForSubmit(asEl(node('form', { name: 'workshop-request' })))).toEqual(['CONTACT_FORM_SUBMIT']);
+    expect(eventsForSubmit(asEl(node('form', { name: 'workshop-request' })))).toEqual(['WORKSHOP_FORM_SUBMIT']);
     expect(eventsForSubmit(asEl(node('form', { name: 'newsletter' })))).toEqual([]);
   });
 
