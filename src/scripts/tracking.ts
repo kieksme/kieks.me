@@ -1,6 +1,7 @@
 import {
   getSwetrixConfig,
   initSwetrix,
+  observeStories,
   registerEventListeners,
   trackPageview,
   type SwetrixConfig,
@@ -18,6 +19,7 @@ export const startTracking = (config: SwetrixConfig | null = getSwetrixConfig())
     if (key === last) return;
     last = key;
     trackPageview(location.pathname);
+    observeStories();
   };
   view();
   document.addEventListener('astro:page-load', view);

@@ -1,0 +1,58 @@
+---
+import Sticker from '~/components/ui/atoms/Sticker.astro';
+import Heading from '~/components/ui/atoms/Heading.astro';
+import Lead from '~/components/ui/atoms/Lead.astro';
+import Button from '~/components/ui/atoms/Button.astro';
+import { BOOKING_URL } from '~/config/site';
+import { localeFromPath } from '~/utils/locale';
+
+export interface StoryPart {
+  heading: string;
+  text: string;
+}
+
+export interface Props {
+  /** Service slug, reported as Swetrix metadata (ki-mcp, cloud-devops, entwicklung, beratung). */
+  service: 'ki-mcp' | 'cloud-devops' | 'entwicklung' | 'beratung';
+  sticker: string;
+  title: string;
+  /** Ausgangslage, Problem, Weg, Ergebnis (in this order). */
+  parts: StoryPart[];
+  ctaText: string;
+  class?: string;
+}
+
+const { service, sticker, title, parts, ctaText, class: className = '' } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const ctaHref = locale === 'en' && BOOKING_URL === '/kontakt' ? '/en/contact' : BOOKING_URL;
+const colors = ['aqua', 'fuchsia', 'purple', 'aqua'] as const;
+---
+
+<section
+  class:list={['not-prose py-16 md:py-24', className]}
+  style="background: var(--surface); border-top: 4px solid var(--ink);"
+  data-swetrix-story={service}
+>
+  <div class="mx-auto max-w-[1440px] px-5 md:px-20 flex flex-col gap-6">
+    <Sticker color="fuchsia" shadow="aqua" rotate={-2}>{sticker}</Sticker>
+    <Heading level={2} size="l">{title}</Heading>
+    <ol class="grid sm:grid-cols-2 gap-7 pt-3 list-none p-0 m-0">
+      {
+        parts.map((part, i) => (
+          <li
+            class="flex flex-col gap-3 p-6 md:p-7"
+            style={`background: var(--page-bg); border: 4px solid var(--ink); box-shadow: 7px 7px 0 0 var(--pop-${colors[i]});`}
+          >
+            <Heading level={3} size="s">
+              {part.heading}
+            </Heading>
+            <Lead>{part.text}</Lead>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="pt-3">
+      <Button variant="primary" href={ctaHref} text={ctaText} data-swetrix-service={service} />
+    </div>
+  </div>
+</section>

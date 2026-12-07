@@ -2,6 +2,7 @@
 import Layout from '~/layouts/PageLayout.astro';
 import { getSiteContent, withHighlights } from '~/utils/site-content';
 import ServiceDetail from '~/components/ui/organisms/ServiceDetail.astro';
+import ServiceStory from '~/components/ui/organisms/ServiceStory.astro';
 import ServiceHero from '~/components/widgets/ServiceHero.astro';
 import SectionCTA from '~/components/widgets/SectionCTA.astro';
 import WorkshopTeaser from '~/components/WorkshopTeaser.astro';
@@ -18,6 +19,29 @@ const { locale } = Astro.props;
 
 const copy = {
   de: {
+    story: {
+      sticker: 'Szenario: Beratung',
+      title: 'Ein typisches Szenario: erst klären, dann bauen',
+      parts: [
+        {
+          heading: 'Ausgangslage',
+          text: 'Stellen Sie sich vor, im Unternehmen steht eine Entscheidung zu KI, Cloud oder Software an, und die Meinungen gehen auseinander.',
+        },
+        {
+          heading: 'Problem',
+          text: 'Es ist unklar, was sich lohnt, was Hype ist und welcher nächste Schritt sinnvoll wäre, bevor Geld in Technik fließt.',
+        },
+        {
+          heading: 'Weg',
+          text: 'Wir nehmen den Bestand auf, ordnen ein und stellen Optionen mit Aufwand, Risiken und Abhängigkeiten ehrlich gegenüber.',
+        },
+        {
+          heading: 'Ergebnis',
+          text: 'Sie haben eine Entscheidungsvorlage, und Ihr Team kann auf Wunsch über einen Workshop selbst weitermachen.',
+        },
+      ],
+      ctaText: 'Entscheidung vorbereiten',
+    },
     title: 'IT-Beratung und Workshops zu KI, Cloud und Software',
     description:
       'Erst klären, dann bauen: kieks.me berät zu KI, MCP, Cloud und Softwarearchitektur und vermittelt Wissen in praxisnahen Workshops für Ihr Team.',
@@ -100,6 +124,8 @@ const copy = {
     ctaTitle: 'Which question is on your mind right now?',
   },
 }[locale];
+// The story exists in German only.
+const story = 'story' in copy ? copy.story : undefined;
 
 const { serviceHighlights, serviceDetails } = await getSiteContent(locale);
 const highlights = withHighlights(serviceHighlights['beratung'], copy.highlights);
@@ -165,6 +191,8 @@ const metadata = {
       </p>
     </div>
   </section>
+
+  {story && <ServiceStory service="beratung" {...story} />}
 
   <ServiceDetail html={serviceDetails['beratung']} />
   <WorkshopTeaser locale={locale} topic="Beratung" />

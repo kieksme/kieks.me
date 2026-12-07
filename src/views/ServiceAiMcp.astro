@@ -17,6 +17,7 @@ import burstMcp from '~/assets/pop/659-963_ki-hero-art-mcp__imgBurst.svg?url';
 import { bookingHref, localePath } from '~/i18n';
 import { getSiteContent, withHighlights } from '~/utils/site-content';
 import ServiceDetail from '~/components/ui/organisms/ServiceDetail.astro';
+import ServiceStory from '~/components/ui/organisms/ServiceStory.astro';
 
 interface Props {
   locale: 'de' | 'en';
@@ -25,6 +26,29 @@ const { locale } = Astro.props;
 
 const copy = {
   de: {
+    story: {
+      sticker: 'Szenario: KI & MCP',
+      title: 'Ein typisches Szenario: KI im Alltag',
+      parts: [
+        {
+          heading: 'Ausgangslage',
+          text: 'Stellen Sie sich vor, Ihr Team nutzt KI-Assistenten, kopiert Informationen aber noch per Copy-and-paste in den Chat.',
+        },
+        {
+          heading: 'Problem',
+          text: 'Der Assistent kennt Ihre Systeme nicht, und jede Abfrage ist Handarbeit. Wer was darf, ist unklar.',
+        },
+        {
+          heading: 'Weg',
+          text: 'Wir entwickeln einen MCP-Server mit genau den Funktionen, die Sie freigeben, und trennen Lesen und Schreiben bewusst.',
+        },
+        {
+          heading: 'Ergebnis',
+          text: 'Der Assistent ruft definierte Funktionen auf, mit klaren Zugriffsrechten. Sie erhalten Code und Dokumentation.',
+        },
+      ],
+      ctaText: 'MCP-Szenario besprechen',
+    },
     metadata: {
       title: 'KI & MCP-Integration für Unternehmen',
       description:
@@ -189,6 +213,8 @@ const copy = {
     ctaText: 'Tell us about it. In 30 minutes we clarify whether and how an MCP server makes sense for it.',
   },
 }[locale];
+// The story exists in German only.
+const story = 'story' in copy ? copy.story : undefined;
 
 const { serviceHighlights, serviceDetails } = await getSiteContent(locale);
 const offers = withHighlights(serviceHighlights['ki-mcp'], copy.offersBase);
@@ -342,6 +368,8 @@ const steps = copy.steps.map((s, i) => ({ ...stepMeta[i], ...s }));
       </p>
     </div>
   </section>
+
+  {story && <ServiceStory service="ki-mcp" {...story} />}
 
   <ZigzagDivider top="var(--surface)" bottom="var(--pop-fuchsia)" />
 
