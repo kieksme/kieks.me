@@ -232,7 +232,7 @@ const metadata = {
 
   <FAQs title={copy.faqTitle} columns={1} classes={{ container: 'max-w-4xl' }} items={copy.faqs} />
 
-  {locale === 'de' && story && <ServiceStory service="entwicklung" {...story} />}
+  {story && <ServiceStory service="entwicklung" {...story} />}
 
   <ServiceDetail html={serviceDetails['entwicklung']} />
   <WorkshopTeaser locale={locale} topic="Entwicklung" />

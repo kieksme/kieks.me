@@ -193,7 +193,7 @@ const metadata = {
 
   <Features2 title={copy.benefitsTitle} columns={3} items={copy.benefits} />
 
-  {locale === 'de' && story && <ServiceStory service="cloud-devops" {...story} />}
+  {story && <ServiceStory service="cloud-devops" {...story} />}
 
   <ServiceDetail html={serviceDetails['cloud-devops']} />
   <WorkshopTeaser locale={locale} topic="Cloud & DevOps" />

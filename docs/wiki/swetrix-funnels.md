@@ -4,10 +4,10 @@ Die vier deutschen Leistungsseiten (`/leistungen/ki-mcp`, `/leistungen/cloud-dev
 
 ## Ereignisse
 
-| Ereignis             | Wann                                                                         | Metadatum                                                          |
-| -------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| `SERVICE_STORY_VIEW` | Der Story-Abschnitt war zu mindestens 50 % sichtbar (einmal je Seitenaufruf) | `service`: `ki-mcp`, `cloud-devops`, `entwicklung` oder `beratung` |
-| `SERVICE_CTA_CLICK`  | Klick auf den Button unter der Story                                         | `service`: wie oben                                                |
+| Ereignis             | Wann                                                                                                                                                            | Metadatum                                                          |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `SERVICE_STORY_VIEW` | Mindestens 50 % des Story-Abschnitts, bei sehr hohen Abschnitten (z. B. auf dem Smartphone) mindestens 50 % des Bildschirms zeigen ihn (einmal je Seitenaufruf) | `service`: `ki-mcp`, `cloud-devops`, `entwicklung` oder `beratung` |
+| `SERVICE_CTA_CLICK`  | Klick auf den Button unter der Story                                                                                                                            | `service`: wie oben                                                |
 
 Der Story-Button löst bewusst kein `CTA_CLICK` aus (das tragen Hero- und End-CTA), damit Klicks nicht doppelt gezählt werden. Ein `CONTACT_CLICK` kann zusätzlich entstehen.
 

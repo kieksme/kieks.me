@@ -192,7 +192,7 @@ const metadata = {
     </div>
   </section>
 
-  {locale === 'de' && story && <ServiceStory service="beratung" {...story} />}
+  {story && <ServiceStory service="beratung" {...story} />}
 
   <ServiceDetail html={serviceDetails['beratung']} />
   <WorkshopTeaser locale={locale} topic="Beratung" />

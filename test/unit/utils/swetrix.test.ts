@@ -204,7 +204,13 @@ describe('service events', () => {
 });
 
 describe('story view', () => {
-  type Entry = { isIntersecting: boolean; target: Element };
+  type Entry = {
+    isIntersecting: boolean;
+    target: Element;
+    boundingClientRect?: { height: number };
+    intersectionRect?: { height: number };
+    rootBounds?: { height: number };
+  };
   const section = (slug: string) => ({ getAttribute: () => slug }) as unknown as Element;
 
   const setup = async (slugs: string[]) => {
@@ -230,20 +236,39 @@ describe('story view', () => {
     return { callback: (e: Entry[]) => callback(e), options: () => options, observed, els };
   };
 
-  it('sends SERVICE_STORY_VIEW once per service at a threshold of 0.5', async () => {
+  // Short section (400 px) in a 800 px viewport.
+  const hit = (el: Element, visible: number, height = 400): Entry => ({
+    isIntersecting: visible > 0,
+    target: el,
+    boundingClientRect: { height },
+    intersectionRect: { height: visible },
+    rootBounds: { height: 800 },
+  });
+
+  it('sends SERVICE_STORY_VIEW once per service when half of the section is visible', async () => {
     const s = await setup(['ki-mcp']);
-    expect(s.options()?.threshold).toBe(0.5);
     expect(s.observed).toEqual(s.els);
-    s.callback([{ isIntersecting: false, target: s.els[0] }]);
+    s.callback([hit(s.els[0], 0)]);
+    s.callback([hit(s.els[0], 150)]);
     expect(mocks.track).not.toHaveBeenCalled();
-    s.callback([{ isIntersecting: true, target: s.els[0] }]);
-    s.callback([{ isIntersecting: true, target: s.els[0] }]);
+    s.callback([hit(s.els[0], 200)]);
+    s.callback([hit(s.els[0], 400)]);
     expect(mocks.track.mock.calls).toEqual([[{ ev: 'SERVICE_STORY_VIEW', meta: { service: 'ki-mcp' } }]]);
+  });
+
+  it('counts a tall section once half of the viewport shows it', async () => {
+    const s = await setup(['beratung']);
+    // 2000 px section: 40 % of the viewport is not enough, 50 % is
+    s.callback([hit(s.els[0], 300, 2000)]);
+    expect(mocks.track).not.toHaveBeenCalled();
+    s.callback([hit(s.els[0], 400, 2000)]);
+    s.callback([hit(s.els[0], 800, 2000)]);
+    expect(mocks.track.mock.calls).toEqual([[{ ev: 'SERVICE_STORY_VIEW', meta: { service: 'beratung' } }]]);
   });
 
   it('ignores unknown slugs and does nothing without IntersectionObserver', async () => {
     const s = await setup(['unbekannt']);
-    s.callback([{ isIntersecting: true, target: s.els[0] }]);
+    s.callback([hit(s.els[0], 400)]);
     expect(mocks.track).not.toHaveBeenCalled();
     vi.unstubAllGlobals();
     const { observeStories } = await load();

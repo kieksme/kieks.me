@@ -369,7 +369,7 @@ const steps = copy.steps.map((s, i) => ({ ...stepMeta[i], ...s }));
     </div>
   </section>
 
-  {locale === 'de' && story && <ServiceStory service="ki-mcp" {...story} />}
+  {story && <ServiceStory service="ki-mcp" {...story} />}
 
   <ZigzagDivider top="var(--surface)" bottom="var(--pop-fuchsia)" />
 

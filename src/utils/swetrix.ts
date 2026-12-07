@@ -18,8 +18,10 @@ export type SwetrixEvent =
 const CONTACT_PATHS = ['/kontakt', '/en/contact'];
 const WORKSHOP_PATHS = ['/workshop-anfrage'];
 export const SERVICE_SLUGS = ['ki-mcp', 'cloud-devops', 'entwicklung', 'beratung'];
-/** Share of the story section that must be visible to count as seen. */
+/** Share of the story section, or of the viewport for sections taller than twice the viewport, that must be visible. */
 const STORY_VISIBLE_RATIO = 0.5;
+/** Fine steps so the callback also fires for tall sections that never reach a ratio of 0.5. */
+const STORY_THRESHOLDS = Array.from({ length: 21 }, (_, i) => i / 20);
 
 let initialized = false;
 let listenersRegistered = false;
@@ -117,13 +119,16 @@ export const observeStories = (doc: Document = document): void => {
     (entries) => {
       for (const entry of entries) {
         const service = entry.target.getAttribute('data-swetrix-story');
-        if (!entry.isIntersecting || !service || !SERVICE_SLUGS.includes(service) || seenStories.has(service)) continue;
+        if (!service || !SERVICE_SLUGS.includes(service) || seenStories.has(service)) continue;
+        const needed =
+          Math.min(entry.boundingClientRect.height, entry.rootBounds?.height ?? Infinity) * STORY_VISIBLE_RATIO;
+        if (!entry.isIntersecting || entry.intersectionRect.height < needed) continue;
         seenStories.add(service);
         observer.unobserve(entry.target);
         trackEvent('SERVICE_STORY_VIEW', { service });
       }
     },
-    { threshold: STORY_VISIBLE_RATIO }
+    { threshold: STORY_THRESHOLDS }
   );
   storyObserver = observer;
   doc.querySelectorAll('[data-swetrix-story]').forEach((el) => observer.observe(el));
