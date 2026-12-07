@@ -7,7 +7,7 @@ export interface SwetrixConfig {
 
 export type SwetrixEvent = 'CONTACT_CLICK' | 'CONTACT_FORM_SUBMIT' | 'MAIL_CLICK' | 'CTA_CLICK';
 
-const CONTACT_PATHS = ['/kontakt', '/en/contact'];
+const CONTACT_PATHS = ['/kontakt', '/en/contact', '/workshop-anfrage'];
 
 let initialized = false;
 let listenersRegistered = false;
@@ -64,7 +64,7 @@ export const eventsForClick = (target: Element | null, origin: string): SwetrixE
 
 /** Maps a submit target to the events it should send. */
 export const eventsForSubmit = (target: Element | null): SwetrixEvent[] =>
-  target?.matches('form[name="contact"]') ? ['CONTACT_FORM_SUBMIT'] : [];
+  target?.matches('form[name="contact"], form[name="workshop-request"]') ? ['CONTACT_FORM_SUBMIT'] : [];
 
 /** Registers the delegated listeners once; they survive View Transitions as they live on document. */
 export const registerEventListeners = (doc: Document = document): void => {
