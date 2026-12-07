@@ -26,13 +26,28 @@ const STORY_THRESHOLDS = Array.from({ length: 21 }, (_, i) => i / 20);
 let initialized = false;
 let listenersRegistered = false;
 
-/** Returns the config only when both values are non-empty, otherwise null (tracking off). */
-export const getSwetrixConfig = (
-  env: { PUBLIC_SWETRIX_PROJECT_ID?: string; PUBLIC_SWETRIX_API_URL?: string } = import.meta.env
-): SwetrixConfig | null => {
+export type SwetrixEnvResult =
+  | { status: 'complete'; config: SwetrixConfig }
+  | { status: 'none' }
+  | { status: 'partial'; missing: string[] };
+
+type SwetrixEnv = { PUBLIC_SWETRIX_PROJECT_ID?: string; PUBLIC_SWETRIX_API_URL?: string };
+
+/** Classifies the build variables: both usable, none set, or partial (naming the unset, empty or blank ones). */
+export const evaluateSwetrixEnv = (env: SwetrixEnv = import.meta.env): SwetrixEnvResult => {
   const projectId = env.PUBLIC_SWETRIX_PROJECT_ID?.trim();
   const apiUrl = env.PUBLIC_SWETRIX_API_URL?.trim();
-  return projectId && apiUrl ? { projectId, apiUrl } : null;
+  if (projectId && apiUrl) return { status: 'complete', config: { projectId, apiUrl } };
+  const missing: string[] = [];
+  if (!projectId) missing.push('PUBLIC_SWETRIX_PROJECT_ID');
+  if (!apiUrl) missing.push('PUBLIC_SWETRIX_API_URL');
+  return missing.length === 2 ? { status: 'none' } : { status: 'partial', missing };
+};
+
+/** Returns the config only when both values are non-empty, otherwise null (tracking off). */
+export const getSwetrixConfig = (env: SwetrixEnv = import.meta.env): SwetrixConfig | null => {
+  const result = evaluateSwetrixEnv(env);
+  return result.status === 'complete' ? result.config : null;
 };
 
 /** Initialises Swetrix once; returns whether tracking is active. */

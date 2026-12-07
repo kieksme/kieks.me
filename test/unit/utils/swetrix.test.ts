@@ -35,6 +35,35 @@ beforeEach(() => {
   vi.unstubAllEnvs();
 });
 
+describe('evaluateSwetrixEnv', () => {
+  const P = 'PUBLIC_SWETRIX_PROJECT_ID';
+  const A = 'PUBLIC_SWETRIX_API_URL';
+
+  it('is none when both are unset', async () => {
+    const { evaluateSwetrixEnv } = await load();
+    expect(evaluateSwetrixEnv({})).toEqual({ status: 'none' });
+  });
+
+  it('is partial naming the missing variable', async () => {
+    const { evaluateSwetrixEnv } = await load();
+    expect(evaluateSwetrixEnv({ [P]: 'abc' })).toEqual({ status: 'partial', missing: [A] });
+    expect(evaluateSwetrixEnv({ [A]: 'https://a.example/log' })).toEqual({ status: 'partial', missing: [P] });
+    expect(evaluateSwetrixEnv({ [P]: 'abc', [A]: '' })).toEqual({ status: 'partial', missing: [A] });
+    expect(evaluateSwetrixEnv({ [P]: '   ', [A]: 'https://a.example/log' })).toEqual({
+      status: 'partial',
+      missing: [P],
+    });
+  });
+
+  it('is complete with trimmed values', async () => {
+    const { evaluateSwetrixEnv } = await load();
+    expect(evaluateSwetrixEnv({ [P]: ' abc ', [A]: ' https://a.example/log ' })).toEqual({
+      status: 'complete',
+      config: { projectId: 'abc', apiUrl: 'https://a.example/log' },
+    });
+  });
+});
+
 describe('swetrix config', () => {
   it('returns null for missing, empty or partial values', async () => {
     const { getSwetrixConfig } = await load();
@@ -127,10 +156,11 @@ describe('listener registration', () => {
 });
 
 describe('swetrix integration', () => {
+  const logger = { warn: vi.fn(), info: vi.fn() };
   const injected = async (env: Record<string, string | undefined>) => {
     const { swetrixIntegration } = await import('../../../src/integrations/swetrix');
     const injectScript = vi.fn();
-    await (swetrixIntegration(env).hooks['astro:config:setup'] as (o: unknown) => void)({ injectScript });
+    await (swetrixIntegration(env).hooks['astro:config:setup'] as (o: unknown) => void)({ injectScript, logger });
     return injectScript;
   };
 
@@ -140,12 +170,27 @@ describe('swetrix integration', () => {
     expect(await injected({ PUBLIC_SWETRIX_API_URL: config.apiUrl })).not.toHaveBeenCalled();
   });
 
+  it('warns naming only the missing variable on partial config', async () => {
+    await injected({ PUBLIC_SWETRIX_PROJECT_ID: 'abc' });
+    expect(logger.warn).toHaveBeenCalledTimes(1);
+    const message = logger.warn.mock.calls[0][0] as string;
+    expect(message).toContain('PUBLIC_SWETRIX_API_URL');
+    expect(message).not.toContain('PUBLIC_SWETRIX_PROJECT_ID');
+  });
+
+  it('only logs info when nothing is set', async () => {
+    await injected({});
+    expect(logger.warn).not.toHaveBeenCalled();
+    expect(logger.info).toHaveBeenCalledTimes(1);
+  });
+
   it('injects the tracking entry once when both values are set', async () => {
     const injectScript = await injected({
       PUBLIC_SWETRIX_PROJECT_ID: config.projectId,
       PUBLIC_SWETRIX_API_URL: config.apiUrl,
     });
     expect(injectScript).toHaveBeenCalledTimes(1);
+    expect(logger.warn).not.toHaveBeenCalled();
     expect(injectScript.mock.calls[0][0]).toBe('page');
     expect(injectScript.mock.calls[0][1]).toContain('~/scripts/tracking');
   });

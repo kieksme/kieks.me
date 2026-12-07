@@ -23,6 +23,10 @@ Die Funnels werden manuell im Swetrix-Dashboard angelegt, sie sind nicht Teil de
 
 Swetrix läuft cookielos und selbst gehostet. Die Events nutzen weder Cookies noch Local/Session Storage, das Metadatum enthält nur den festen Leistungs-Slug und keine personenbezogenen Daten. Ohne `PUBLIC_SWETRIX_PROJECT_ID` und `PUBLIC_SWETRIX_API_URL` wird nichts gesendet.
 
+## Build-Konfiguration
+
+Beide Variablen `PUBLIC_SWETRIX_PROJECT_ID` und `PUBLIC_SWETRIX_API_URL` müssen in Netlify als Build-Variablen für den Production-Kontext gesetzt sein. Fehlt eine, warnt der Build im Log und liefert kein Tracking aus (der Build läuft trotzdem durch).
+
 ## Grenzen
 
 Die englischen Leistungsseiten haben noch keinen Story-Abschnitt und sind nicht abgedeckt.
