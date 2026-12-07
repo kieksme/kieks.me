@@ -1,12 +1,12 @@
 import type { AstroIntegration } from 'astro';
 import { evaluateSwetrixEnv } from '../utils/swetrix';
 
-/** Injects the tracking entry into every page, but only when both PUBLIC_SWETRIX_* values are set at build time. */
+/** Injects the tracking entry into every page, but when both PUBLIC_SWETRIX_* values are set at build time, or in builds with none set (production defaults). */
 export const swetrixIntegration = (env: Record<string, string | undefined>): AstroIntegration => ({
   name: 'swetrix-tracking',
   hooks: {
-    'astro:config:setup': ({ injectScript, logger }) => {
-      const result = evaluateSwetrixEnv(env);
+    'astro:config:setup': ({ injectScript, logger, command }) => {
+      const result = evaluateSwetrixEnv(env, command === 'build');
       if (result.status === 'partial') {
         logger.warn(
           `Incomplete Swetrix configuration, missing ${result.missing.join(', ')}. No tracking will be shipped.`

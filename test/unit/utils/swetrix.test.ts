@@ -35,6 +35,39 @@ beforeEach(() => {
   vi.unstubAllEnvs();
 });
 
+describe('swetrix production defaults', () => {
+  const P = 'PUBLIC_SWETRIX_PROJECT_ID';
+  const A = 'PUBLIC_SWETRIX_API_URL';
+  const defaults = { projectId: 'WLyuZFcf4lw1', apiUrl: 'https://analytics-api.kieks.me/log' };
+
+  it('uses the defaults with useDefaults and an empty env', async () => {
+    const { evaluateSwetrixEnv, getSwetrixConfig } = await load();
+    expect(evaluateSwetrixEnv({}, true)).toEqual({ status: 'complete', config: defaults });
+    expect(evaluateSwetrixEnv({ [P]: ' ', [A]: '' }, true)).toEqual({ status: 'complete', config: defaults });
+    expect(getSwetrixConfig({}, true)).toEqual(defaults);
+  });
+
+  it('lets env values win over the defaults', async () => {
+    const { evaluateSwetrixEnv } = await load();
+    expect(evaluateSwetrixEnv({ [P]: 'abc', [A]: 'https://a.example/log' }, true)).toEqual({
+      status: 'complete',
+      config: { projectId: 'abc', apiUrl: 'https://a.example/log' },
+    });
+  });
+
+  it('stays partial with one variable even with useDefaults', async () => {
+    const { evaluateSwetrixEnv, getSwetrixConfig } = await load();
+    expect(evaluateSwetrixEnv({ [P]: 'abc' }, true)).toEqual({ status: 'partial', missing: [A] });
+    expect(getSwetrixConfig({ [A]: 'https://a.example/log' }, true)).toBeNull();
+  });
+
+  it('has no tracking without useDefaults', async () => {
+    const { evaluateSwetrixEnv, getSwetrixConfig } = await load();
+    expect(evaluateSwetrixEnv({}, false)).toEqual({ status: 'none' });
+    expect(getSwetrixConfig({}, false)).toBeNull();
+  });
+});
+
 describe('evaluateSwetrixEnv', () => {
   const P = 'PUBLIC_SWETRIX_PROJECT_ID';
   const A = 'PUBLIC_SWETRIX_API_URL';
@@ -157,10 +190,14 @@ describe('listener registration', () => {
 
 describe('swetrix integration', () => {
   const logger = { warn: vi.fn(), info: vi.fn() };
-  const injected = async (env: Record<string, string | undefined>) => {
+  const injected = async (env: Record<string, string | undefined>, command = 'dev') => {
     const { swetrixIntegration } = await import('../../../src/integrations/swetrix');
     const injectScript = vi.fn();
-    await (swetrixIntegration(env).hooks['astro:config:setup'] as (o: unknown) => void)({ injectScript, logger });
+    await (swetrixIntegration(env).hooks['astro:config:setup'] as (o: unknown) => void)({
+      injectScript,
+      logger,
+      command,
+    });
     return injectScript;
   };
 
@@ -182,6 +219,15 @@ describe('swetrix integration', () => {
     await injected({});
     expect(logger.warn).not.toHaveBeenCalled();
     expect(logger.info).toHaveBeenCalledTimes(1);
+  });
+
+  it('injects the script with the production defaults on build only', async () => {
+    const built = await injected({}, 'build');
+    expect(built).toHaveBeenCalledTimes(1);
+    expect(logger.info).not.toHaveBeenCalled();
+    for (const command of ['dev', 'preview', 'sync']) {
+      expect(await injected({}, command)).not.toHaveBeenCalled();
+    }
   });
 
   it('injects the tracking entry once when both values are set', async () => {

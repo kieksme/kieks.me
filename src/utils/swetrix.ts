@@ -31,22 +31,38 @@ export type SwetrixEnvResult =
   | { status: 'none' }
   | { status: 'partial'; missing: string[] };
 
+/** Production defaults, used when neither PUBLIC_SWETRIX_* variable is set. */
+export const DEFAULT_SWETRIX_PROJECT_ID = 'WLyuZFcf4lw1';
+export const DEFAULT_SWETRIX_API_URL = 'https://analytics-api.kieks.me/log';
+
 type SwetrixEnv = { PUBLIC_SWETRIX_PROJECT_ID?: string; PUBLIC_SWETRIX_API_URL?: string };
 
-/** Classifies the build variables: both usable, none set, or partial (naming the unset, empty or blank ones). */
-export const evaluateSwetrixEnv = (env: SwetrixEnv = import.meta.env): SwetrixEnvResult => {
+/**
+ * Classifies the build variables: both usable, none set, or partial (naming the unset, empty or blank ones).
+ * With `useDefaults` and no variable set, the production defaults apply.
+ */
+export const evaluateSwetrixEnv = (
+  env: SwetrixEnv = import.meta.env,
+  useDefaults: boolean = import.meta.env.PROD
+): SwetrixEnvResult => {
   const projectId = env.PUBLIC_SWETRIX_PROJECT_ID?.trim();
   const apiUrl = env.PUBLIC_SWETRIX_API_URL?.trim();
   if (projectId && apiUrl) return { status: 'complete', config: { projectId, apiUrl } };
   const missing: string[] = [];
   if (!projectId) missing.push('PUBLIC_SWETRIX_PROJECT_ID');
   if (!apiUrl) missing.push('PUBLIC_SWETRIX_API_URL');
+  if (missing.length === 2 && useDefaults) {
+    return { status: 'complete', config: { projectId: DEFAULT_SWETRIX_PROJECT_ID, apiUrl: DEFAULT_SWETRIX_API_URL } };
+  }
   return missing.length === 2 ? { status: 'none' } : { status: 'partial', missing };
 };
 
-/** Returns the config only when both values are non-empty, otherwise null (tracking off). */
-export const getSwetrixConfig = (env: SwetrixEnv = import.meta.env): SwetrixConfig | null => {
-  const result = evaluateSwetrixEnv(env);
+/** Returns the config only when both values are non-empty (or the production defaults apply), otherwise null. */
+export const getSwetrixConfig = (
+  env: SwetrixEnv = import.meta.env,
+  useDefaults: boolean = import.meta.env.PROD
+): SwetrixConfig | null => {
+  const result = evaluateSwetrixEnv(env, useDefaults);
   return result.status === 'complete' ? result.config : null;
 };
 
