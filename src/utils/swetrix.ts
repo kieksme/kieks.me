@@ -10,11 +10,16 @@ export type SwetrixEvent =
   | 'CONTACT_FORM_SUBMIT'
   | 'MAIL_CLICK'
   | 'CTA_CLICK'
+  | 'SERVICE_STORY_VIEW'
+  | 'SERVICE_CTA_CLICK'
   | 'WORKSHOP_CLICK'
   | 'WORKSHOP_FORM_SUBMIT';
 
 const CONTACT_PATHS = ['/kontakt', '/en/contact'];
 const WORKSHOP_PATHS = ['/workshop-anfrage'];
+export const SERVICE_SLUGS = ['ki-mcp', 'cloud-devops', 'entwicklung', 'beratung'];
+/** Share of the story section that must be visible to count as seen. */
+const STORY_VISIBLE_RATIO = 0.5;
 
 let initialized = false;
 let listenersRegistered = false;
@@ -38,9 +43,9 @@ export const initSwetrix = (config: SwetrixConfig | null): boolean => {
   return true;
 };
 
-/** No-op until Swetrix is initialised. */
-export const trackEvent = (name: SwetrixEvent): void => {
-  if (initialized) void swetrix.track({ ev: name });
+/** No-op until Swetrix is initialised. Metadata is only sent when given. */
+export const trackEvent = (name: SwetrixEvent, meta?: Record<string, string>): void => {
+  if (initialized) void swetrix.track(meta ? { ev: name, meta } : { ev: name });
 };
 
 /** No-op until Swetrix is initialised. */
@@ -70,6 +75,14 @@ export const eventsForClick = (target: Element | null, origin: string): SwetrixE
   return events;
 };
 
+/** Maps a click on a service story button to SERVICE_CTA_CLICK with the (known) service slug as metadata. */
+export const serviceEventsForClick = (
+  target: Element | null
+): { name: SwetrixEvent; meta: Record<string, string> }[] => {
+  const service = target?.closest('[data-swetrix-service]')?.getAttribute('data-swetrix-service');
+  return service && SERVICE_SLUGS.includes(service) ? [{ name: 'SERVICE_CTA_CLICK', meta: { service } }] : [];
+};
+
 /** Maps a submit target to the events it should send. */
 export const eventsForSubmit = (target: Element | null): SwetrixEvent[] =>
   target?.matches('form[name="contact"]')
@@ -83,9 +96,35 @@ export const registerEventListeners = (doc: Document = document): void => {
   if (listenersRegistered) return;
   listenersRegistered = true;
   doc.addEventListener('click', (e) => {
-    eventsForClick(e.target as Element | null, doc.location.origin).forEach(trackEvent);
+    const target = e.target as Element | null;
+    eventsForClick(target, doc.location.origin).forEach((name) => trackEvent(name));
+    serviceEventsForClick(target).forEach(({ name, meta }) => trackEvent(name, meta));
   });
   doc.addEventListener('submit', (e) => {
-    eventsForSubmit(e.target as Element | null).forEach(trackEvent);
+    eventsForSubmit(e.target as Element | null).forEach((name) => trackEvent(name));
   });
+};
+
+const seenStories = new Set<string>();
+let storyObserver: IntersectionObserver | undefined;
+
+/** Sends SERVICE_STORY_VIEW at most once per service and page view; call again after each page load. */
+export const observeStories = (doc: Document = document): void => {
+  storyObserver?.disconnect();
+  seenStories.clear();
+  if (typeof IntersectionObserver === 'undefined') return;
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const service = entry.target.getAttribute('data-swetrix-story');
+        if (!entry.isIntersecting || !service || !SERVICE_SLUGS.includes(service) || seenStories.has(service)) continue;
+        seenStories.add(service);
+        observer.unobserve(entry.target);
+        trackEvent('SERVICE_STORY_VIEW', { service });
+      }
+    },
+    { threshold: STORY_VISIBLE_RATIO }
+  );
+  storyObserver = observer;
+  doc.querySelectorAll('[data-swetrix-story]').forEach((el) => observer.observe(el));
 };

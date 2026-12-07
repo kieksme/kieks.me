@@ -9,3 +9,7 @@ Zentrale Implementierung: `kieks.me.ui/packages/astro/src/website/`. Farben, Typ
 Bis zur Einrichtung der öffentlichen npm-Veröffentlichung liegen geprüfte Tarballs beider Pakete versioniert unter `vendor/`. Sie sind über `file:`-Dependencies und eine pnpm-Override für das transitive Tokenpaket eingebunden. Damit ist der Checkout eigenständig und braucht keinen benachbarten UI-Ordner. Tarballs stammen aus einem geprüften UI-Release; nicht direkt in den entpackten `node_modules` ändern.
 
 Nach Paketupdates: Lockfile gezielt aktualisieren, anschließend Frozen-Installation, `pnpm run check:astro`, `pnpm exec vitest run` und `pnpm run build`. Sichtbare Änderungen an der Website benötigen zusätzlich einen Vergleich mit dem vorherigen Stand bei Hell/Dunkel und Desktop/Mobil. Die Extraktion selbst soll die Website nicht umgestalten.
+
+## Lokale Organismen
+
+`src/components/ui/organisms/ServiceStory.astro` ist ein lokaler Baustein der Website (nicht Teil des Pakets). Er zeigt auf den deutschen Leistungsseiten ein Szenario mit Ausgangslage, Problem, Weg und Ergebnis sowie einen Button zu `BOOKING_URL`. Props: `service` (Slug), `sticker`, `title`, `parts` (vier Teile mit `heading` und `text`), `ctaText`. Der Abschnitt trägt `data-swetrix-story`, der Button `data-swetrix-service` für das Tracking, siehe [Swetrix-Funnels](swetrix-funnels.md).

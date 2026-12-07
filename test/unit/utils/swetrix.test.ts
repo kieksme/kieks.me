@@ -18,6 +18,7 @@ const asEl = (n: Fake) =>
       for (let c: Fake | undefined = n; c; c = c.parent) {
         if (sel === 'a' && c.tag === 'a') return asEl(c);
         if (sel === '[data-swetrix-cta]' && 'data-swetrix-cta' in c.attrs) return asEl(c);
+        if (sel === '[data-swetrix-service]' && 'data-swetrix-service' in c.attrs) return asEl(c);
       }
       return null;
     },
@@ -147,5 +148,105 @@ describe('swetrix integration', () => {
     expect(injectScript).toHaveBeenCalledTimes(1);
     expect(injectScript.mock.calls[0][0]).toBe('page');
     expect(injectScript.mock.calls[0][1]).toContain('~/scripts/tracking');
+  });
+});
+
+describe('service events', () => {
+  const serviceButton = (slug: string) =>
+    asEl(node('span', {}, node('a', { href: '/kontakt', 'data-swetrix-service': slug })));
+
+  it('maps a service button click to SERVICE_CTA_CLICK with the slug', async () => {
+    const { serviceEventsForClick } = await load();
+    expect(serviceEventsForClick(serviceButton('ki-mcp'))).toEqual([
+      { name: 'SERVICE_CTA_CLICK', meta: { service: 'ki-mcp' } },
+    ]);
+    expect(serviceEventsForClick(serviceButton('beratung'))).toHaveLength(1);
+  });
+
+  it('ignores unknown or empty slugs and other elements', async () => {
+    const { serviceEventsForClick, eventsForClick } = await load();
+    expect(serviceEventsForClick(serviceButton('unbekannt'))).toEqual([]);
+    expect(serviceEventsForClick(serviceButton(''))).toEqual([]);
+    expect(serviceEventsForClick(asEl(node('p')))).toEqual([]);
+    expect(serviceEventsForClick(null)).toEqual([]);
+    // the story button is not a data-swetrix-cta, so no CTA_CLICK; the contact link still counts
+    expect(eventsForClick(serviceButton('ki-mcp'), origin)).toEqual(['CONTACT_CLICK']);
+  });
+
+  it('sends metadata only when given and only after init', async () => {
+    const { initSwetrix, trackEvent } = await load();
+    trackEvent('SERVICE_CTA_CLICK', { service: 'ki-mcp' });
+    expect(mocks.track).not.toHaveBeenCalled();
+    initSwetrix(config);
+    trackEvent('SERVICE_CTA_CLICK', { service: 'ki-mcp' });
+    trackEvent('CTA_CLICK');
+    expect(mocks.track.mock.calls).toEqual([
+      [{ ev: 'SERVICE_CTA_CLICK', meta: { service: 'ki-mcp' } }],
+      [{ ev: 'CTA_CLICK' }],
+    ]);
+  });
+
+  it('delegated click listener sends the service event with metadata', async () => {
+    const { initSwetrix, registerEventListeners } = await load();
+    const handlers: Record<string, (e: unknown) => void> = {};
+    const doc = {
+      location: { origin },
+      addEventListener: (type: string, fn: (e: unknown) => void) => (handlers[type] = fn),
+    } as unknown as Document;
+    initSwetrix(config);
+    registerEventListeners(doc);
+    handlers.click({ target: serviceButton('entwicklung') });
+    expect(mocks.track.mock.calls).toEqual([
+      [{ ev: 'CONTACT_CLICK' }],
+      [{ ev: 'SERVICE_CTA_CLICK', meta: { service: 'entwicklung' } }],
+    ]);
+  });
+});
+
+describe('story view', () => {
+  type Entry = { isIntersecting: boolean; target: Element };
+  const section = (slug: string) => ({ getAttribute: () => slug }) as unknown as Element;
+
+  const setup = async (slugs: string[]) => {
+    let callback: (entries: Entry[]) => void = () => {};
+    let options: IntersectionObserverInit | undefined;
+    const observed: Element[] = [];
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(cb: (entries: Entry[]) => void, opts?: IntersectionObserverInit) {
+          callback = cb;
+          options = opts;
+        }
+        observe = (el: Element) => observed.push(el);
+        unobserve = vi.fn();
+        disconnect = vi.fn();
+      }
+    );
+    const mod = await load();
+    mod.initSwetrix(config);
+    const els = slugs.map(section);
+    mod.observeStories({ querySelectorAll: () => els } as unknown as Document);
+    return { callback: (e: Entry[]) => callback(e), options: () => options, observed, els };
+  };
+
+  it('sends SERVICE_STORY_VIEW once per service at a threshold of 0.5', async () => {
+    const s = await setup(['ki-mcp']);
+    expect(s.options()?.threshold).toBe(0.5);
+    expect(s.observed).toEqual(s.els);
+    s.callback([{ isIntersecting: false, target: s.els[0] }]);
+    expect(mocks.track).not.toHaveBeenCalled();
+    s.callback([{ isIntersecting: true, target: s.els[0] }]);
+    s.callback([{ isIntersecting: true, target: s.els[0] }]);
+    expect(mocks.track.mock.calls).toEqual([[{ ev: 'SERVICE_STORY_VIEW', meta: { service: 'ki-mcp' } }]]);
+  });
+
+  it('ignores unknown slugs and does nothing without IntersectionObserver', async () => {
+    const s = await setup(['unbekannt']);
+    s.callback([{ isIntersecting: true, target: s.els[0] }]);
+    expect(mocks.track).not.toHaveBeenCalled();
+    vi.unstubAllGlobals();
+    const { observeStories } = await load();
+    expect(() => observeStories({} as unknown as Document)).not.toThrow();
   });
 });

@@ -2,6 +2,7 @@
 import Layout from '~/layouts/PageLayout.astro';
 import { getSiteContent, withHighlights } from '~/utils/site-content';
 import ServiceDetail from '~/components/ui/organisms/ServiceDetail.astro';
+import ServiceStory from '~/components/ui/organisms/ServiceStory.astro';
 import ServiceHero from '~/components/widgets/ServiceHero.astro';
 import SectionCTA from '~/components/widgets/SectionCTA.astro';
 import WorkshopTeaser from '~/components/WorkshopTeaser.astro';
@@ -16,6 +17,29 @@ const { locale } = Astro.props;
 
 const copy = {
   de: {
+    story: {
+      sticker: 'Szenario: Cloud & DevOps',
+      title: 'Ein typisches Szenario: Betrieb ohne Kopfmonopol',
+      parts: [
+        {
+          heading: 'Ausgangslage',
+          text: 'Stellen Sie sich vor, Ihre Anwendung läuft, aber Server und Deployments hat eine einzelne Person eingerichtet.',
+        },
+        {
+          heading: 'Problem',
+          text: 'Änderungen laufen von Hand, und das Wissen steckt nur in einem Kopf. Fällt diese Person aus, wird es eng.',
+        },
+        {
+          heading: 'Weg',
+          text: 'Wir beschreiben die Infrastruktur als Code, automatisieren Builds und Deployments und machen den Status sichtbar.',
+        },
+        {
+          heading: 'Ergebnis',
+          text: 'Änderungen sind versioniert und nachvollziehbar. Ihr Team weiß, was läuft, warum und wie man es ändert.',
+        },
+      ],
+      ctaText: 'Betrieb gemeinsam anschauen',
+    },
     title: 'Cloud & DevOps: Infrastruktur als Code und Deployments',
     description:
       'Infrastruktur als Code, automatisierte Deployments und verlässlicher Betrieb für Ihre Anwendungen. kieks.me richtet ein, dokumentiert und übergibt.',
@@ -138,6 +162,8 @@ const copy = {
     ctaText: 'Whether a single deployment or the whole platform: we will take a look together.',
   },
 }[locale];
+// The story exists in German only.
+const story = 'story' in copy ? copy.story : undefined;
 
 const { serviceHighlights, serviceDetails } = await getSiteContent(locale);
 const highlights = withHighlights(serviceHighlights['cloud-devops'], copy.highlights);
@@ -166,6 +192,8 @@ const metadata = {
   </div>
 
   <Features2 title={copy.benefitsTitle} columns={3} items={copy.benefits} />
+
+  {locale === 'de' && story && <ServiceStory service="cloud-devops" {...story} />}
 
   <ServiceDetail html={serviceDetails['cloud-devops']} />
   <WorkshopTeaser locale={locale} topic="Cloud & DevOps" />

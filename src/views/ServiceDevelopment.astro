@@ -2,6 +2,7 @@
 import Layout from '~/layouts/PageLayout.astro';
 import { getSiteContent, withHighlights } from '~/utils/site-content';
 import ServiceDetail from '~/components/ui/organisms/ServiceDetail.astro';
+import ServiceStory from '~/components/ui/organisms/ServiceStory.astro';
 import ServiceHero from '~/components/widgets/ServiceHero.astro';
 import SectionCTA from '~/components/widgets/SectionCTA.astro';
 import WorkshopTeaser from '~/components/WorkshopTeaser.astro';
@@ -17,6 +18,29 @@ const { locale } = Astro.props;
 
 const copy = {
   de: {
+    story: {
+      sticker: 'Szenario: Web & Software',
+      title: 'Ein typisches Szenario: Software, die passt',
+      parts: [
+        {
+          heading: 'Ausgangslage',
+          text: 'Stellen Sie sich vor, Ihre Abläufe laufen über Tabellen, E-Mails und Systeme, die nicht miteinander sprechen.',
+        },
+        {
+          heading: 'Problem',
+          text: 'Daten werden doppelt gepflegt, und vorhandene Software lässt sich schwer erweitern.',
+        },
+        {
+          heading: 'Weg',
+          text: 'Nach einem Erstgespräch erhalten Sie ein schriftliches Angebot. Wir setzen in Etappen um und verbinden Systeme über Schnittstellen.',
+        },
+        {
+          heading: 'Ergebnis',
+          text: 'Sie bekommen Software, die zu Ihren Abläufen passt, samt Code, Dokumentation und auf Wunsch einer Schulung.',
+        },
+      ],
+      ctaText: 'Ihre Idee skizzieren',
+    },
     title: 'Web- und Softwareentwicklung für den Mittelstand',
     description:
       'Websites, Webanwendungen und Schnittstellen, neu oder als Weiterentwicklung. kieks.me aus Leipzig setzt auf bewährte Technik und eine saubere Übergabe.',
@@ -169,6 +193,8 @@ const copy = {
     ctaTitle: 'What should your software be able to do?',
   },
 }[locale];
+// The story exists in German only.
+const story = 'story' in copy ? copy.story : undefined;
 
 const { serviceHighlights, serviceDetails } = await getSiteContent(locale);
 const highlights = withHighlights(serviceHighlights['entwicklung'], copy.highlights);
@@ -205,6 +231,8 @@ const metadata = {
   <Steps title={copy.stepsTitle} items={copy.steps} />
 
   <FAQs title={copy.faqTitle} columns={1} classes={{ container: 'max-w-4xl' }} items={copy.faqs} />
+
+  {locale === 'de' && story && <ServiceStory service="entwicklung" {...story} />}
 
   <ServiceDetail html={serviceDetails['entwicklung']} />
   <WorkshopTeaser locale={locale} topic="Entwicklung" />
