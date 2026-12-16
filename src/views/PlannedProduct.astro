@@ -1,0 +1,101 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Button from '~/components/ui/atoms/Button.astro';
+import Sticker from '~/components/ui/atoms/Sticker.astro';
+import Heading from '~/components/ui/atoms/Heading.astro';
+import Lead from '~/components/ui/atoms/Lead.astro';
+import Halftone from '~/components/ui/atoms/Halftone.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import SectionCTA from '~/components/widgets/SectionCTA.astro';
+import { productCopy, type Product } from '~/content-model/product-copy';
+
+interface Props {
+  locale: 'de' | 'en';
+  product: Product;
+}
+
+const { locale, product } = Astro.props;
+const copy = productCopy[product][locale];
+const metadata = {
+  title: copy.title,
+  description: copy.description,
+  ignoreTitleTemplate: true,
+};
+---
+
+<Layout metadata={metadata} locale={locale}>
+  <section class="relative overflow-hidden not-prose" style="background: var(--pop-purple-deep);">
+    <Halftone
+      class="hidden md:block right-0 top-0"
+      width={700}
+      height={560}
+      pitch={22}
+      origin="top-right"
+      d0={15.8}
+      k={0.0178}
+      color="#ff008f"
+      opacity={0.55}
+    />
+    <div class="relative mx-auto max-w-[1440px] px-5 md:px-20 pt-16 md:pt-[88px] pb-16 flex flex-col gap-7">
+      <Sticker color="aqua" shadow="fuchsia" rotate={3}>{copy.sticker}</Sticker>
+      <div class="max-w-4xl">
+        <Heading level={1} size="l" color="#fff" shadowColor="var(--pop-navy)" shadowSize="6px 6px 0">
+          {copy.headline}
+        </Heading>
+      </div>
+      <Lead tone="onColor" class="!text-white/90 max-w-3xl">{copy.lead}</Lead>
+      <div class="flex flex-col sm:flex-row gap-5">
+        <Button variant="primary" text={copy.cta} href={copy.contact} />
+      </div>
+      <p class="text-sm text-white/80 max-w-3xl">{copy.status}</p>
+    </div>
+  </section>
+
+  <section class="not-prose py-12 md:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <h2 class="font-heading text-3xl font-bold text-navy dark:text-white">{copy.situationsTitle}</h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        {copy.situations.map((item) => (
+          <article class="kanten-card p-6">
+            <h3 class="font-heading font-bold text-lg text-navy dark:text-white">{item.t}</h3>
+            <p class="mt-2 text-muted">{item.d}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose py-12 md:py-16 bg-navy-50 dark:bg-navy/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <h2 class="font-heading text-3xl font-bold text-navy dark:text-white">{copy.featuresTitle}</h2>
+      <p class="mt-4 text-lg text-muted max-w-3xl">{copy.featuresLead}</p>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {copy.features.map((item) => (
+          <article class="kanten-card p-6">
+            <h3 class="font-heading font-bold text-lg text-navy dark:text-white">{item.t}</h3>
+            <p class="mt-2 text-muted">{item.d}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="not-prose py-12 md:py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <h2 class="font-heading text-2xl md:text-3xl font-bold text-navy dark:text-white">{copy.workflowTitle}</h2>
+      <ol class="mt-6 space-y-4 text-muted list-decimal pl-5">
+        {copy.steps.map((step) => <li>{step}</li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="not-prose py-12 md:py-16 bg-navy-50 dark:bg-navy/40">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <h2 class="font-heading text-2xl md:text-3xl font-bold text-navy dark:text-white">{copy.deploymentTitle}</h2>
+      <p class="mt-4 text-lg text-muted">{copy.deployment}</p>
+    </div>
+  </section>
+
+  <FAQs title={copy.faqTitle} columns={1} classes={{ container: 'max-w-4xl' }} items={copy.faqs.map((item) => ({ ...item }))} />
+  <SectionCTA title={copy.ctaTitle} text={copy.ctaText} ctaText={copy.cta} ctaHref={copy.contact} showEmailLink={true} />
+</Layout>

@@ -9,6 +9,8 @@ export const STATIC_ROUTES = [
   { de: '/', en: '/en' },
   { de: '/agent-hub', en: '/en/agent-hub' },
   { de: '/csp', en: '/en/csp' },
+  { de: '/chronotexa', en: '/en/chronotexa' },
+  { de: '/parzellenlotse', en: '/en/parzellenlotse' },
   { de: '/kontakt', en: '/en/contact' },
   { de: '/kontakt-erfolgreich', en: '/en/contact-success' },
   { de: '/leistungen/ki-mcp', en: '/en/services/ai-mcp' },
