@@ -3,10 +3,10 @@ export const productCopy = {
     "de": {
       "name": "Chronotexa",
       "title": "Chronotexa by kieks.me · Vertrauen in Prognosen",
-      "description": "Branchenübergreifende KI-Zeitreihenprognosen mit nachvollziehbarer Prognosequalität. Chronotexa ist in Entwicklung.",
-      "sticker": "Chronotexa · In Entwicklung",
+      "description": "Branchenübergreifendes KI-Forecasting für Zeitreihen, mit Fokus auf nachvollziehbare Prognosequalität, Einflussfaktoren und Unsicherheit.",
+      "sticker": "Chronotexa · Forecast Assurance",
       "headline": "Prognosen, auf die Sie Ihre Entscheidungen stützen können.",
-      "lead": "Chronotexa soll aus Zeitreihen und Einflussfaktoren nachvollziehbare Prognosen für operative Entscheidungen machen – mit KI, sichtbarer Unsicherheit und systematischer Qualitätssicherung.",
+      "lead": "Chronotexa steht für KI-gestützte Zeitreihenprognosen mit nachvollziehbarer Qualität. Im Mittelpunkt stehen fundierte operative Entscheidungen – auf Basis historischer Daten, relevanter Einflussfaktoren und transparenter Unsicherheit.",
       "situationsTitle": "Viele Branchen. Dieselbe Herausforderung.",
       "situations": [
         {
@@ -23,31 +23,31 @@ export const productCopy = {
         }
       ],
       "featuresTitle": "Mehr als eine Forecasting-API",
-      "featuresLead": "Unser Ziel ist eine Forecast Assurance Platform: Prognosen erstellen, ihre Qualität beobachten und Abweichungen verständlich einordnen.",
+      "featuresLead": "Forecast Assurance verbindet die Erstellung von Prognosen mit der Bewertung ihrer Qualität und der systematischen Einordnung von Abweichungen.",
       "features": [
         {
           "t": "Zero-Shot-Forecasting",
-          "d": "Vortrainierte Time Series Foundation Models sollen Prognosen möglichst ohne kundenspezifisches Modelltraining erzeugen."
+          "d": "Prognosen auf Basis vortrainierter Time Series Foundation Models – möglichst ohne kundenspezifisches Modelltraining."
         },
         {
           "t": "Einflussfaktoren",
-          "d": "Verfügbare und geeignete Kovariaten sollen den fachlichen Kontext einer Zeitreihe ergänzen."
+          "d": "Fachlichen Kontext mit verfügbaren und geeigneten Kovariaten in die Prognose einbeziehen."
         },
         {
           "t": "Unsicherheit sichtbar machen",
-          "d": "Wo das Modell es unterstützt, sollen neben Punktprognosen auch quantifizierte Unsicherheiten ausgegeben werden."
+          "d": "Quantifizierte Unsicherheit zusätzlich zu Punktprognosen, abhängig vom eingesetzten Modell."
         },
         {
           "t": "Qualität beobachten",
-          "d": "Sobald Ist-Werte vorliegen, sollen Prognosen mit ihnen verglichen und Veränderungen der Prognosegüte erkennbar werden."
+          "d": "Prognosen anhand tatsächlicher Werte bewerten und Veränderungen der Prognosegüte erkennen."
         },
         {
           "t": "Fehler nachvollziehen",
-          "d": "Auffällige Abweichungen sollen systematisch untersucht und mögliche Ursachen von belegten Fakten getrennt werden."
+          "d": "Auffällige Abweichungen systematisch untersuchen und mögliche Ursachen von belegten Fakten unterscheiden."
         },
         {
           "t": "Geschäftliche Relevanz",
-          "d": "Mit geeigneten Geschäftsdaten sollen auch operative und wirtschaftliche Auswirkungen von Fehlern eingeordnet werden."
+          "d": "Operative und wirtschaftliche Auswirkungen von Prognosefehlern anhand geeigneter Geschäftsdaten einordnen."
         }
       ],
       "workflowTitle": "Von historischen Daten zur nächsten Entscheidung",
@@ -58,13 +58,13 @@ export const productCopy = {
         "Neue Ist-Werte auswerten und auffällige Abweichungen untersuchen."
       ],
       "deploymentTitle": "Ihre Daten. Ihr Betriebsmodell.",
-      "deployment": "Geplant sind ein gehosteter API-Zugang, eine Webanwendung sowie eine Self-hosted-Variante für den Betrieb in Ihrer eigenen Infrastruktur. Konkrete Lizenzmodelle, Schnittstellen und technische Anforderungen werden noch ausgearbeitet.",
-      "status": "Chronotexa befindet sich in der Konzept- und Entwicklungsphase. Die beschriebenen Fähigkeiten sind Entwicklungsziele, keine heute verfügbaren Funktionen oder garantierten Prognoseergebnisse.",
+      "deployment": "Gehostete API, Webanwendung oder Betrieb in der eigenen Infrastruktur: Das passende Betriebsmodell richtet sich nach Ihren Anforderungen an Integration, Datenschutz und Kontrolle. Sprechen Sie mit uns über den Funktionsumfang und die Verfügbarkeit für Ihren Anwendungsfall.",
+      "status": "",
       "faqTitle": "Häufige Fragen",
       "faqs": [
         {
           "title": "Für welche Branchen ist Chronotexa gedacht?",
-          "description": "Für Unternehmen mit regelmäßig erfassten Zeitreihen. Der Kern soll branchenunabhängig sein; fachlicher Kontext kann ergänzend einfließen."
+          "description": "Chronotexa richtet sich an Unternehmen mit regelmäßig erfassten Zeitreihen – branchenunabhängig, mit fachlichem Kontext dort, wo er relevant ist."
         },
         {
           "title": "Muss ich eigene KI-Modelle trainieren?",
@@ -72,21 +72,21 @@ export const productCopy = {
         },
         {
           "title": "Kann Chronotexa bei uns betrieben werden?",
-          "description": "Eine Self-hosted-Variante ist geplant. Anforderungen und Verfügbarkeit werden im weiteren Produktprozess konkretisiert."
+          "description": "Self-hosted ist ein Betriebsmodell für Unternehmen mit besonderen Anforderungen an Datenhoheit und Infrastruktur. Den konkreten Einsatz und die Verfügbarkeit klären wir gemeinsam."
         }
       ],
       "ctaTitle": "Welche Zeitreihen möchten Sie besser verstehen?",
-      "ctaText": "Wir freuen uns auf konkrete Anwendungsfälle und Gespräche mit Unternehmen, die Prognosen zuverlässiger in ihre Entscheidungen integrieren möchten.",
-      "cta": "Über Ihren Anwendungsfall sprechen",
+      "ctaText": "Besprechen Sie mit uns Ihre Zeitreihen, Anforderungen und das passende Forecasting-Konzept für Ihr Unternehmen.",
+      "cta": "Anwendungsfall besprechen",
       "contact": "/kontakt"
     },
     "en": {
       "name": "Chronotexa",
       "title": "Chronotexa by kieks.me · Trust in forecasting",
-      "description": "Cross-industry AI time series forecasting with transparent forecast quality. Chronotexa is in development.",
-      "sticker": "Chronotexa · In development",
+      "description": "Cross-industry AI time series forecasting with a focus on transparent forecast quality, influencing factors and uncertainty.",
+      "sticker": "Chronotexa · Forecast Assurance",
       "headline": "Forecasts you can build your decisions on.",
-      "lead": "Chronotexa aims to turn time series and influencing factors into transparent forecasts for operational decisions, using AI, visible uncertainty and systematic quality assurance.",
+      "lead": "Chronotexa stands for AI-powered time series forecasting with transparent forecast quality. The focus is informed operational decision-making based on historical data, relevant influencing factors and visible uncertainty.",
       "situationsTitle": "Different industries. One shared challenge.",
       "situations": [
         {
@@ -103,31 +103,31 @@ export const productCopy = {
         }
       ],
       "featuresTitle": "More than a forecasting API",
-      "featuresLead": "Our goal is a forecast assurance platform: generate forecasts, monitor their quality and make deviations easier to understand.",
+      "featuresLead": "Forecast assurance combines forecast generation with quality assessment and systematic analysis of deviations.",
       "features": [
         {
           "t": "Zero-shot forecasting",
-          "d": "Pretrained time series foundation models are intended to generate forecasts with as little customer-specific training as possible."
+          "d": "Forecasts based on pretrained time series foundation models, with as little customer-specific training as possible."
         },
         {
           "t": "Influencing factors",
-          "d": "Relevant, supported covariates can add context to a time series."
+          "d": "Bring domain context into forecasts using available and suitable covariates."
         },
         {
           "t": "Visible uncertainty",
-          "d": "Where supported by the model, quantified uncertainty is intended to accompany point forecasts."
+          "d": "Quantified uncertainty alongside point forecasts, depending on the model used."
         },
         {
           "t": "Quality monitoring",
-          "d": "Once actual values become available, forecast errors and changes in forecast quality should become visible."
+          "d": "Assess forecasts against actual values and identify changes in forecast quality."
         },
         {
           "t": "Error analysis",
-          "d": "The aim is to investigate deviations and distinguish possible causes from established facts."
+          "d": "Investigate unusual deviations systematically and distinguish possible causes from established facts."
         },
         {
           "t": "Business relevance",
-          "d": "Where suitable business data is available, operational and financial implications of errors can be assessed."
+          "d": "Assess operational and financial implications of forecast errors using suitable business data."
         }
       ],
       "workflowTitle": "From historical data to the next decision",
@@ -138,13 +138,13 @@ export const productCopy = {
         "Evaluate new actual values and investigate unusual deviations."
       ],
       "deploymentTitle": "Your data. Your deployment model.",
-      "deployment": "A hosted API, a web application and a self-hosted deployment are planned. Licensing, interfaces and technical requirements are still being defined.",
-      "status": "Chronotexa is in the concept and development phase. The capabilities described are development goals, not currently available features or guaranteed forecast results.",
+      "deployment": "Hosted API, web application or operation on your own infrastructure: the right deployment model depends on your integration, privacy and control requirements. Contact us to discuss scope and availability for your use case.",
+      "status": "",
       "faqTitle": "Frequently asked questions",
       "faqs": [
         {
           "title": "Which industries is Chronotexa for?",
-          "description": "Organisations with regularly collected time series. The core is intended to be industry-independent, with domain context added where useful."
+          "description": "Chronotexa is for organisations with regularly collected time series, across industries, with domain context where relevant."
         },
         {
           "title": "Do I need to train my own AI models?",
@@ -152,11 +152,11 @@ export const productCopy = {
         },
         {
           "title": "Can Chronotexa run on our infrastructure?",
-          "description": "A self-hosted option is planned. Requirements and availability will be defined during development."
+          "description": "Self-hosting is a deployment model for organisations with specific data sovereignty and infrastructure requirements. Contact us to discuss suitability and availability."
         }
       ],
       "ctaTitle": "Which time series would you like to understand better?",
-      "ctaText": "We welcome concrete use cases and conversations with organisations looking to integrate forecasts into their decisions more reliably.",
+      "ctaText": "Discuss your time series, requirements and the right forecasting approach for your organisation with us.",
       "cta": "Discuss your use case",
       "contact": "/en/contact"
     }
