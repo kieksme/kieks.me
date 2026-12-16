@@ -47,7 +47,7 @@ const metadata = {
       <div class="flex flex-col sm:flex-row gap-5">
         <Button variant="primary" text={copy.cta} href={copy.contact} />
       </div>
-      <p class="text-sm text-white/80 max-w-3xl">{copy.status}</p>
+      {copy.status && <p class="text-sm text-white/80 max-w-3xl">{copy.status}</p>}
     </div>
   </section>
 
