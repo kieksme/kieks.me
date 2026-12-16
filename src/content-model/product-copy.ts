@@ -2,60 +2,60 @@ export const productCopy = {
   "chronotexa": {
     "de": {
       "name": "Chronotexa",
-      "title": "Chronotexa by kieks.me · Vertrauen in Prognosen",
-      "description": "Branchenübergreifendes KI-Forecasting für Zeitreihen, mit Fokus auf nachvollziehbare Prognosequalität, Einflussfaktoren und Unsicherheit.",
-      "sticker": "Chronotexa · Forecast Assurance",
-      "headline": "Prognosen, auf die Sie Ihre Entscheidungen stützen können.",
-      "lead": "Chronotexa steht für KI-gestützte Zeitreihenprognosen mit nachvollziehbarer Qualität. Im Mittelpunkt stehen fundierte operative Entscheidungen – auf Basis historischer Daten, relevanter Einflussfaktoren und transparenter Unsicherheit.",
-      "situationsTitle": "Viele Branchen. Dieselbe Herausforderung.",
+      "title": "Chronotexa by kieks.me · Besser planen. Fundierter entscheiden.",
+      "description": "Nachfrage, Preise, Verbrauch und Auslastung besser einschätzen. KI-gestützte Prognosen für fundierte Entscheidungen und einen bewussten Umgang mit Risiken.",
+      "sticker": "Chronotexa · KI-gestützte Prognosen",
+      "headline": "Sie müssen heute entscheiden. Was morgen passiert, ist ungewiss.",
+      "lead": "Wie viel Ware sollten Sie bestellen? Wie entwickeln sich Preise, Verbrauch oder Auslastung? Fehlentscheidungen kosten Geld. Chronotexa hilft Ihnen, aus vorhandenen Daten abzuleiten, was morgen wahrscheinlich passiert, und einzuschätzen, wie verlässlich diese Prognose ist. So können Sie fundierter planen und Risiken besser abwägen.",
+      "situationsTitle": "Wo bessere Prognosen den Unterschied machen",
       "situations": [
         {
           "t": "Energie",
-          "d": "Wie entwickeln sich Verbrauch und Erzeugung? Welche Abweichungen sind für die Planung relevant?"
+          "d": "Wie viel Energie werden Ihre Kunden benötigen? Wie viel Strom wird erzeugt? Bessere Prognosen helfen, Beschaffung und Erzeugung aufeinander abzustimmen und teure Abweichungen zu vermeiden."
         },
         {
           "t": "Handel & Logistik",
-          "d": "Welche Nachfrage, Bestände oder Transportmengen sind zu erwarten?"
+          "d": "Wie viel Ware wird wann benötigt? Zu hohe Bestände binden Kapital, zu niedrige Bestände kosten Umsatz. Eine bessere Einschätzung der Nachfrage unterstützt Einkauf und Transportplanung."
         },
         {
           "t": "Produktion & Betrieb",
-          "d": "Wie verändern sich Auslastung, Mengen oder gemessene Betriebswerte?"
+          "d": "Wie stark werden Anlagen und Teams ausgelastet sein? Wer Bedarf und Kapazitäten besser einschätzt, kann Ressourcen gezielter einsetzen und Engpässe frühzeitig erkennen."
         }
       ],
-      "featuresTitle": "Mehr als eine Forecasting-API",
-      "featuresLead": "Forecast Assurance verbindet die Erstellung von Prognosen mit der Bewertung ihrer Qualität und der systematischen Einordnung von Abweichungen.",
+      "featuresTitle": "Nicht nur wissen, was wahrscheinlich passiert. Sondern auch, wie sicher es ist.",
+      "featuresLead": "Eine Prognose ist nur dann eine gute Entscheidungsgrundlage, wenn Sie ihre Grenzen kennen. Chronotexa verbindet KI-gestützte Prognosen mit der Bewertung ihrer Qualität und ihrer geschäftlichen Bedeutung.",
       "features": [
         {
-          "t": "Zero-Shot-Forecasting",
-          "d": "Prognosen auf Basis vortrainierter Time Series Foundation Models – möglichst ohne kundenspezifisches Modelltraining."
+          "t": "Planungsrisiken einschätzen",
+          "d": "Ergänzend zum erwarteten Wert zeigen geeignete Modelle, in welcher Bandbreite die tatsächliche Entwicklung liegen könnte."
         },
         {
-          "t": "Einflussfaktoren",
-          "d": "Fachlichen Kontext mit verfügbaren und geeigneten Kovariaten in die Prognose einbeziehen."
+          "t": "Relevante Einflüsse berücksichtigen",
+          "d": "Wetter, Feiertage, Aktionen oder andere verfügbare Einflussfaktoren können in die Prognose einfließen, sofern das eingesetzte Modell dafür geeignet ist."
         },
         {
-          "t": "Unsicherheit sichtbar machen",
-          "d": "Quantifizierte Unsicherheit zusätzlich zu Punktprognosen, abhängig vom eingesetzten Modell."
+          "t": "Verlässlichkeit beurteilen",
+          "d": "Prognosen anhand tatsächlich eingetretener Werte bewerten und erkennen, wenn ihre Qualität nachlässt."
         },
         {
-          "t": "Qualität beobachten",
-          "d": "Prognosen anhand tatsächlicher Werte bewerten und Veränderungen der Prognosegüte erkennen."
+          "t": "Abweichungen verstehen",
+          "d": "Ungewöhnliche Prognosefehler systematisch untersuchen und mögliche Ursachen von belegten Fakten unterscheiden."
         },
         {
-          "t": "Fehler nachvollziehen",
-          "d": "Auffällige Abweichungen systematisch untersuchen und mögliche Ursachen von belegten Fakten unterscheiden."
+          "t": "Wirtschaftliche Folgen einordnen",
+          "d": "Mit geeigneten Geschäftsdaten abschätzen, welche operativen und finanziellen Auswirkungen Prognosefehler haben."
         },
         {
-          "t": "Geschäftliche Relevanz",
-          "d": "Operative und wirtschaftliche Auswirkungen von Prognosefehlern anhand geeigneter Geschäftsdaten einordnen."
+          "t": "KI ohne aufwendiges eigenes Modelltraining",
+          "d": "Vortrainierte Time Series Foundation Models nutzen historische Messwerte (Zeitreihen) für Prognosen. Dieser Ansatz heißt Zero-Shot-Forecasting und kommt möglichst ohne kundenspezifisches Modelltraining aus."
         }
       ],
-      "workflowTitle": "Von historischen Daten zur nächsten Entscheidung",
+      "workflowTitle": "Von Ihren Daten zu fundierteren Entscheidungen",
       "steps": [
-        "Historische Zeitreihen und gegebenenfalls weitere Einflussfaktoren bereitstellen.",
-        "Datenqualität, Frequenz, Lücken und Prognosehorizont prüfen.",
-        "Eine geeignete Prognose mit Informationen zu Modell, Datenbasis und Grenzen erzeugen.",
-        "Neue Ist-Werte auswerten und auffällige Abweichungen untersuchen."
+        "Vorhandene historische Daten bereitstellen, beispielsweise Verkäufe, Verbrauchswerte oder Preise, ergänzt um relevante Einflussfaktoren.",
+        "Prüfen, welche Daten geeignet sind und wie weit in die Zukunft Sie planen möchten.",
+        "Eine passende Prognose erstellen und ihre Aussagekraft, Unsicherheit und Grenzen transparent machen.",
+        "Prognosen mit tatsächlichen Entwicklungen vergleichen und auffällige Abweichungen untersuchen."
       ],
       "deploymentTitle": "Ihre Daten. Ihr Betriebsmodell.",
       "deployment": "Gehostete API, Webanwendung oder Betrieb in der eigenen Infrastruktur: Das passende Betriebsmodell richtet sich nach Ihren Anforderungen an Integration, Datenschutz und Kontrolle. Sprechen Sie mit uns über den Funktionsumfang und die Verfügbarkeit für Ihren Anwendungsfall.",
@@ -64,7 +64,7 @@ export const productCopy = {
       "faqs": [
         {
           "title": "Für welche Branchen ist Chronotexa gedacht?",
-          "description": "Chronotexa richtet sich an Unternehmen mit regelmäßig erfassten Zeitreihen – branchenunabhängig, mit fachlichem Kontext dort, wo er relevant ist."
+          "description": "Chronotexa richtet sich branchenunabhängig an Unternehmen, die auf Basis regelmäßig erfasster Daten besser planen möchten – etwa Verkäufe, Preise, Verbrauch oder Auslastung. Solche Datenverläufe werden auch Zeitreihen genannt."
         },
         {
           "title": "Muss ich eigene KI-Modelle trainieren?",
@@ -75,67 +75,67 @@ export const productCopy = {
           "description": "Self-hosted ist ein Betriebsmodell für Unternehmen mit besonderen Anforderungen an Datenhoheit und Infrastruktur. Den konkreten Einsatz und die Verfügbarkeit klären wir gemeinsam."
         }
       ],
-      "ctaTitle": "Welche Zeitreihen möchten Sie besser verstehen?",
-      "ctaText": "Besprechen Sie mit uns Ihre Zeitreihen, Anforderungen und das passende Forecasting-Konzept für Ihr Unternehmen.",
+      "ctaTitle": "Welche Entscheidung würden Sie gerne besser absichern?",
+      "ctaText": "Ob Einkauf, Kapazitätsplanung oder Energiebedarf: Sprechen Sie mit uns über Ihre geschäftliche Herausforderung und darüber, wie Prognosen Sie dabei unterstützen können.",
       "cta": "Anwendungsfall besprechen",
       "contact": "/kontakt"
     },
     "en": {
       "name": "Chronotexa",
-      "title": "Chronotexa by kieks.me · Trust in forecasting",
-      "description": "Cross-industry AI time series forecasting with a focus on transparent forecast quality, influencing factors and uncertainty.",
-      "sticker": "Chronotexa · Forecast Assurance",
-      "headline": "Forecasts you can build your decisions on.",
-      "lead": "Chronotexa stands for AI-powered time series forecasting with transparent forecast quality. The focus is informed operational decision-making based on historical data, relevant influencing factors and visible uncertainty.",
-      "situationsTitle": "Different industries. One shared challenge.",
+      "title": "Chronotexa by kieks.me · Plan better. Make informed decisions.",
+      "description": "Anticipate demand, prices, consumption and capacity needs. AI-powered forecasts for informed business decisions and a clearer understanding of risk.",
+      "sticker": "Chronotexa · AI-powered forecasting",
+      "headline": "You have to make decisions today. Tomorrow is uncertain.",
+      "lead": "How much stock should you order? How will prices, consumption or capacity utilisation change? Poor decisions cost money. Chronotexa helps you use existing data to understand what is likely to happen next and how reliable that forecast is, so you can plan with greater insight and weigh risks more effectively.",
+      "situationsTitle": "Where better forecasts make a difference",
       "situations": [
         {
           "t": "Energy",
-          "d": "How will demand and generation evolve? Which deviations matter for planning?"
+          "d": "How much energy will customers need? How much electricity will be generated? Better forecasts help align procurement and generation and avoid costly deviations."
         },
         {
           "t": "Retail & logistics",
-          "d": "What demand, inventory or transport volumes can be expected?"
+          "d": "How much stock will be needed and when? Excess inventory ties up capital, while shortages cost sales. Better demand forecasts support purchasing and transport planning."
         },
         {
           "t": "Manufacturing & operations",
-          "d": "How will utilisation, volumes or measured operating values change?"
+          "d": "How busy will facilities and teams be? Better estimates of demand and capacity help allocate resources and identify bottlenecks early."
         }
       ],
-      "featuresTitle": "More than a forecasting API",
-      "featuresLead": "Forecast assurance combines forecast generation with quality assessment and systematic analysis of deviations.",
+      "featuresTitle": "Understand not just what is likely to happen, but how certain it is.",
+      "featuresLead": "A forecast is only a sound basis for decisions if you understand its limitations. Chronotexa combines AI-powered forecasting with an assessment of forecast quality and business relevance.",
       "features": [
         {
-          "t": "Zero-shot forecasting",
-          "d": "Forecasts based on pretrained time series foundation models, with as little customer-specific training as possible."
+          "t": "Assess planning risks",
+          "d": "Alongside an expected value, suitable models show a range within which actual outcomes may fall."
         },
         {
-          "t": "Influencing factors",
-          "d": "Bring domain context into forecasts using available and suitable covariates."
+          "t": "Account for relevant influences",
+          "d": "Weather, holidays, promotions and other available factors can inform forecasts where supported by the model."
         },
         {
-          "t": "Visible uncertainty",
-          "d": "Quantified uncertainty alongside point forecasts, depending on the model used."
+          "t": "Assess reliability",
+          "d": "Evaluate forecasts against actual outcomes and identify when forecast quality deteriorates."
         },
         {
-          "t": "Quality monitoring",
-          "d": "Assess forecasts against actual values and identify changes in forecast quality."
+          "t": "Understand deviations",
+          "d": "Investigate unusual forecast errors systematically and distinguish possible causes from established facts."
         },
         {
-          "t": "Error analysis",
-          "d": "Investigate unusual deviations systematically and distinguish possible causes from established facts."
+          "t": "Assess business impact",
+          "d": "Use suitable business data to assess the operational and financial implications of forecast errors."
         },
         {
-          "t": "Business relevance",
-          "d": "Assess operational and financial implications of forecast errors using suitable business data."
+          "t": "AI without extensive custom model training",
+          "d": "Pretrained time series foundation models use historical observations (time series) to generate forecasts. This approach, known as zero-shot forecasting, minimises the need for customer-specific model training."
         }
       ],
-      "workflowTitle": "From historical data to the next decision",
+      "workflowTitle": "From your data to better-informed decisions",
       "steps": [
-        "Provide historical time series and any relevant influencing factors.",
-        "Assess data quality, frequency, gaps and forecast horizon.",
-        "Generate a suitable forecast with information about the model, data and limitations.",
-        "Evaluate new actual values and investigate unusual deviations."
+        "Provide existing historical data, such as sales, consumption or prices, together with any relevant influencing factors.",
+        "Assess which data is suitable and how far ahead you need to plan.",
+        "Generate a suitable forecast and make its reliability, uncertainty and limitations transparent.",
+        "Compare forecasts with actual outcomes and investigate unusual deviations."
       ],
       "deploymentTitle": "Your data. Your deployment model.",
       "deployment": "Hosted API, web application or operation on your own infrastructure: the right deployment model depends on your integration, privacy and control requirements. Contact us to discuss scope and availability for your use case.",
@@ -144,7 +144,7 @@ export const productCopy = {
       "faqs": [
         {
           "title": "Which industries is Chronotexa for?",
-          "description": "Chronotexa is for organisations with regularly collected time series, across industries, with domain context where relevant."
+          "description": "Chronotexa is for organisations across industries that want to plan better using regularly collected data such as sales, prices, consumption or capacity utilisation. These historical observations are also known as time series."
         },
         {
           "title": "Do I need to train my own AI models?",
@@ -155,8 +155,8 @@ export const productCopy = {
           "description": "Self-hosting is a deployment model for organisations with specific data sovereignty and infrastructure requirements. Contact us to discuss suitability and availability."
         }
       ],
-      "ctaTitle": "Which time series would you like to understand better?",
-      "ctaText": "Discuss your time series, requirements and the right forecasting approach for your organisation with us.",
+      "ctaTitle": "Which decision would you like to make with greater confidence?",
+      "ctaText": "Whether it is purchasing, capacity planning or energy demand, talk to us about your business challenge and how forecasting could help.",
       "cta": "Discuss your use case",
       "contact": "/en/contact"
     }
