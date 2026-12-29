@@ -5,6 +5,8 @@ import Sticker from '~/components/ui/atoms/Sticker.astro';
 import Heading from '~/components/ui/atoms/Heading.astro';
 import Lead from '~/components/ui/atoms/Lead.astro';
 import Halftone from '~/components/ui/atoms/Halftone.astro';
+import FeatureCard from '~/components/ui/molecules/FeatureCard.astro';
+import Tilt from '~/components/ui/atoms/Tilt.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import SectionCTA from '~/components/widgets/SectionCTA.astro';
 import { productCopy, type Product } from '~/content-model/product-copy';
@@ -16,6 +18,7 @@ interface Props {
 
 const { locale, product } = Astro.props;
 const copy = productCopy[product][locale];
+const edges = ['aqua', 'fuchsia', 'purple'] as const;
 const metadata = {
   title: copy.title,
   description: copy.description,
@@ -53,36 +56,38 @@ const metadata = {
 
   <section class="not-prose py-12 md:py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <h2 class="font-heading text-3xl font-bold text-navy dark:text-white">{copy.situationsTitle}</h2>
+      <Heading level={2} size="s" shadowSize="2px 2px 0">{copy.situationsTitle}</Heading>
       <div class="mt-8 grid gap-6 md:grid-cols-3">
-        {copy.situations.map((item) => (
-          <article class="kanten-card p-6">
-            <h3 class="font-heading font-bold text-lg text-navy dark:text-white">{item.t}</h3>
-            <p class="mt-2 text-muted">{item.d}</p>
-          </article>
-        ))}
+        {
+          copy.situations.map((item, index) => (
+            <Tilt angle={index % 2 ? 1.5 : -1.5}>
+              <FeatureCard title={item.t} description={item.d} edge={edges[index % edges.length]} />
+            </Tilt>
+          ))
+        }
       </div>
     </div>
   </section>
 
   <section class="not-prose py-12 md:py-16 bg-navy-50 dark:bg-navy/40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <h2 class="font-heading text-3xl font-bold text-navy dark:text-white">{copy.featuresTitle}</h2>
+      <Heading level={2} size="s" shadowSize="2px 2px 0">{copy.featuresTitle}</Heading>
       <p class="mt-4 text-lg text-muted max-w-3xl">{copy.featuresLead}</p>
       <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {copy.features.map((item) => (
-          <article class="kanten-card p-6">
-            <h3 class="font-heading font-bold text-lg text-navy dark:text-white">{item.t}</h3>
-            <p class="mt-2 text-muted">{item.d}</p>
-          </article>
-        ))}
+        {
+          copy.features.map((item, index) => (
+            <Tilt angle={index % 2 ? 1.5 : -1.5}>
+              <FeatureCard title={item.t} description={item.d} edge={edges[index % edges.length]} />
+            </Tilt>
+          ))
+        }
       </div>
     </div>
   </section>
 
   <section class="not-prose py-12 md:py-16">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
-      <h2 class="font-heading text-2xl md:text-3xl font-bold text-navy dark:text-white">{copy.workflowTitle}</h2>
+      <Heading level={2} size="s" shadowSize="2px 2px 0">{copy.workflowTitle}</Heading>
       <ol class="mt-6 space-y-4 text-muted list-decimal pl-5">
         {copy.steps.map((step) => <li>{step}</li>)}
       </ol>
@@ -91,11 +96,22 @@ const metadata = {
 
   <section class="not-prose py-12 md:py-16 bg-navy-50 dark:bg-navy/40">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
-      <h2 class="font-heading text-2xl md:text-3xl font-bold text-navy dark:text-white">{copy.deploymentTitle}</h2>
+      <Heading level={2} size="s" shadowSize="2px 2px 0">{copy.deploymentTitle}</Heading>
       <p class="mt-4 text-lg text-muted">{copy.deployment}</p>
     </div>
   </section>
 
-  <FAQs title={copy.faqTitle} columns={1} classes={{ container: 'max-w-4xl' }} items={copy.faqs.map((item) => ({ ...item }))} />
-  <SectionCTA title={copy.ctaTitle} text={copy.ctaText} ctaText={copy.cta} ctaHref={copy.contact} showEmailLink={true} />
+  <FAQs
+    title={copy.faqTitle}
+    columns={1}
+    classes={{ container: 'max-w-4xl' }}
+    items={copy.faqs.map((item) => ({ ...item }))}
+  />
+  <SectionCTA
+    title={copy.ctaTitle}
+    text={copy.ctaText}
+    ctaText={copy.cta}
+    ctaHref={copy.contact}
+    showEmailLink={true}
+  />
 </Layout>

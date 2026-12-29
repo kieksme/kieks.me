@@ -3,6 +3,7 @@ import TrainingSections from '~/components/TrainingSections.astro';
 import Layout from '~/layouts/PageLayout.astro';
 import Button from '~/components/ui/atoms/Button.astro';
 import Sticker from '~/components/ui/atoms/Sticker.astro';
+import Tilt from '~/components/ui/atoms/Tilt.astro';
 import Heading from '~/components/ui/atoms/Heading.astro';
 import Lead from '~/components/ui/atoms/Lead.astro';
 import Halftone from '~/components/ui/atoms/Halftone.astro';
@@ -231,7 +232,13 @@ if (teamMembers.length !== team.length) console.warn('Team members without a bun
           {copy.aiNotice}
         </p>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
-          {aiTeam.map((assistant) => <AiAssistantCard {...assistant} />)}
+          {
+            aiTeam.map((assistant, index) => (
+              <Tilt angle={index % 2 ? 1.5 : -1.5}>
+                <AiAssistantCard {...assistant} />
+              </Tilt>
+            ))
+          }
         </div>
       </div>
     </div>
@@ -246,7 +253,13 @@ if (teamMembers.length !== team.length) console.warn('Team members without a bun
         {copy.offerLead}
       </Lead>
       <div class="mt-6 grid sm:grid-cols-2 xl:grid-cols-4 gap-7">
-        {services.map((s) => <ServiceCard {...s} />)}
+        {
+          services.map((s, index) => (
+            <Tilt angle={index % 2 ? 1.5 : -1.5}>
+              <ServiceCard {...s} />
+            </Tilt>
+          ))
+        }
       </div>
     </div>
     <TrainingSections locale={locale} />
