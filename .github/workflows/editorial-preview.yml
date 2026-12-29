@@ -33,7 +33,7 @@ jobs:
       DATAHUB_PREVIEW_SECRET: synthetic-ci-preview-secret-never-use-in-production-49271
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24.22.1
       - name: Install pinned package manager
