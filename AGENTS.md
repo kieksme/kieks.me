@@ -33,3 +33,10 @@ read `.gitignore` sees those copies too; exclude `.worktrees/` in its config.
 ## Site search
 
 Pagefind builds the search index in `pnpm run build` (after `astro build`, into `dist/pagefind`). `<main>` in `PageLayout.astro` carries `data-pagefind-body`; header and footer are not indexed. Search is unavailable in `astro dev` (no `/pagefind`); try it with `pnpm run build && pnpm exec astro preview`.
+
+## Neue Inhaltsseiten
+
+Bei jeder neuen Inhaltsseite oder Seitenroute für kieks.me den Skill
+[`new-page-og-tests`](.agents/skills/new-page-og-tests/SKILL.md) anwenden. Das
+seitenspezifische Open-Graph-PNG und die automatisierten Seitentests gehören zur
+Umsetzung der Seite.
