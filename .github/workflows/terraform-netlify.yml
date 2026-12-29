@@ -1,5 +1,5 @@
 name: Terraform - Netlify Management
-description: Manage the Netlify configuration for the website
+# Manage the Netlify configuration for the website
 
 on:
   push:
@@ -20,7 +20,7 @@ env:
 jobs:
   terraform:
     name: 'Terraform'
-    runs-on: ubuntu-latest
+    runs-on: { group: homelab-public }
     permissions:
       contents: read
       pull-requests: write

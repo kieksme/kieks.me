@@ -21,3 +21,7 @@ pnpm run build
 ```
 
 Brand assets and guidelines: [kieks.me.brand](https://github.com/kieksme/kieks.me.brand) / [brand.kieks.me](https://brand.kieks.me/).
+
+## Homelab CI runners
+
+General CI jobs run in the `homelab-public` organization runner group. Public repositories never use `homelab-private`. Existing private deployment boundaries are preserved. A matching online runner must be available; otherwise jobs queue. Publishing jobs with provider-specific runner requirements are reviewed separately.
