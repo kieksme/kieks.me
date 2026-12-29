@@ -32,7 +32,7 @@ jobs:
       SHARP_IGNORE_GLOBAL_LIBVIPS: '1'
       DATAHUB_PREVIEW_SECRET: synthetic-ci-preview-secret-never-use-in-production-49271
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 24.22.1
@@ -75,7 +75,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Build the deployed preview image
