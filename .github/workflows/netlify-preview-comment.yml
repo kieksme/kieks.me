@@ -24,7 +24,7 @@ jobs:
   comment:
     # Fork-PRs bekommen ein read-only Token, Kommentieren würde fehlschlagen
     if: github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
+    runs-on: { group: homelab-public }
     timeout-minutes: 15
     steps:
       - name: Wait for deploy preview and upsert comment
