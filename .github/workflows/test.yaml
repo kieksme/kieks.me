@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout your repository using git
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       # Pin pnpm (do not use withastro/action → pnpm@latest).
       # pnpm 12+ ignores package.json#pnpm and requires allowBuilds in
       # pnpm-workspace.yaml; unreviewed sharp/esbuild builds fail with
@@ -40,7 +40,7 @@ jobs:
           - 20
           - 22
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v4
         with:
           version: 9.15.4
