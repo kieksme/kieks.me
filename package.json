@@ -45,8 +45,8 @@
     "mdast-util-from-markdown": "2.1.0",
     "swetrix": "^4.8.0",
     "unpic": "^3.22.0",
-    "@kieksme/kieksme-astro": "^0.5.3",
-    "@kieksme/kieksme-tokens": "^0.5.3"
+    "@kieksme/kieksme-astro": "^0.5.4",
+    "@kieksme/kieksme-tokens": "^0.5.4"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
