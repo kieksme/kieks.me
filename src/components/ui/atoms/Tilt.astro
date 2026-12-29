@@ -1,0 +1,71 @@
+---
+/**
+ * Rests an element slightly tilted and lets it swing into that position when it scrolls into view.
+ * Brand rule: tilted accents, see "Shape and Motion" in kieks.me.brand.
+ */
+interface Props {
+  angle?: number;
+  class?: string;
+}
+const { angle = 1.5, class: className } = Astro.props;
+---
+
+<div class:list={['pop-tilt grid', className]} style={`--tilt: ${angle}deg;`} data-tilt>
+  <slot />
+</div>
+
+<style>
+  .pop-tilt {
+    rotate: var(--tilt);
+    transition:
+      rotate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+      translate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+      opacity 0.3s ease;
+  }
+  /* Narrow screens have no room for the full angle. */
+  @media (max-width: 767px) {
+    .pop-tilt {
+      rotate: calc(var(--tilt) / 2);
+    }
+  }
+  @media (hover: hover) {
+    .pop-tilt:hover,
+    .pop-tilt:focus-within {
+      rotate: 0deg;
+    }
+  }
+  /* Set by the script only, so the content is never hidden without JavaScript. */
+  .pop-tilt[data-tilt='waiting'] {
+    rotate: calc(var(--tilt) * 5);
+    translate: 0 2rem;
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pop-tilt {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const swingIn = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { isIntersecting, target } of entries) {
+          if (!isIntersecting) continue;
+          (target as HTMLElement).dataset.tilt = '';
+          observer.unobserve(target);
+        }
+      },
+      { rootMargin: '0px 0px -10% 0px' }
+    );
+    for (const element of document.querySelectorAll<HTMLElement>('[data-tilt]')) {
+      // Cards that are already visible stay where they are, to avoid a flash.
+      if (element.getBoundingClientRect().top < window.innerHeight) continue;
+      element.dataset.tilt = 'waiting';
+      observer.observe(element);
+    }
+  };
+  document.addEventListener('astro:page-load', swingIn);
+</script>
