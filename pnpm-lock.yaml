@@ -4,9 +4,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-overrides:
-  '@kieksme/kieksme-tokens': file:vendor/kieksme-kieksme-tokens-0.3.0.tgz
-
 importers:
   .:
     dependencies:
@@ -18,10 +15,10 @@ importers:
         version: 3.2.1
       '@astrolib/analytics':
         specifier: ^0.6.1
-        version: 0.6.1(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
+        version: 0.6.1(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
       '@astrolib/seo':
         specifier: 1.0.0-beta.8
-        version: 1.0.0-beta.8(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
+        version: 1.0.0-beta.8(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
       '@fontsource-variable/inter':
         specifier: ^5.1.1
         version: 5.1.1
@@ -32,20 +29,20 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@kieksme/kieksme-astro':
-        specifier: file:vendor/kieksme-kieksme-astro-0.3.0.tgz
-        version: file:vendor/kieksme-kieksme-astro-0.3.0.tgz(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
+        specifier: ^0.5.3
+        version: 0.5.3(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
       '@kieksme/kieksme-tokens':
-        specifier: file:vendor/kieksme-kieksme-tokens-0.3.0.tgz
-        version: file:vendor/kieksme-kieksme-tokens-0.3.0.tgz
+        specifier: ^0.5.3
+        version: 0.5.3
       astro:
         specifier: ^5.2.3
-        version: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
+        version: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
       astro-embed:
         specifier: ^0.9.0
-        version: 0.9.0(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
+        version: 0.9.0(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
       astro-icon:
         specifier: ^1.1.5
-        version: 1.1.5(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
+        version: 1.1.5
       highlight.js:
         specifier: 11.12.0
         version: 11.12.0
@@ -57,7 +54,7 @@ importers:
         version: 4.6.2
       mdast-util-from-markdown:
         specifier: 2.1.0
-        version: 2.1.0(supports-color@7.2.0)
+        version: 2.1.0
       swetrix:
         specifier: ^4.8.0
         version: 4.8.0
@@ -70,13 +67,13 @@ importers:
         version: 0.9.4(prettier-plugin-astro@0.14.1)(prettier@3.4.2)(typescript@5.7.3)
       '@astrojs/mdx':
         specifier: ^4.0.8
-        version: 4.0.8(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))(supports-color@7.2.0)
+        version: 4.0.8(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
       '@astrojs/partytown':
         specifier: ^2.1.3
         version: 2.1.3
       '@astrojs/tailwind':
         specifier: ^5.1.5
-        version: 5.1.5(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))(tailwindcss@3.4.17)
+        version: 5.1.5(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))(tailwindcss@3.4.17)
       '@eslint/js':
         specifier: ^9.19.0
         version: 9.19.0
@@ -103,22 +100,22 @@ importers:
         version: 2.0.13
       '@typescript-eslint/eslint-plugin':
         specifier: ^8.22.0
-        version: 8.22.0(@typescript-eslint/parser@8.22.0(eslint@9.19.0(jiti@1.21.7)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.7.3))(eslint@9.19.0(jiti@1.21.7)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.7.3)
+        version: 8.22.0(@typescript-eslint/parser@8.22.0(eslint@9.19.0(jiti@1.21.7))(typescript@5.7.3))(eslint@9.19.0(jiti@1.21.7))(typescript@5.7.3)
       '@typescript-eslint/parser':
         specifier: ^8.22.0
-        version: 8.22.0(eslint@9.19.0(jiti@1.21.7)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.7.3)
+        version: 8.22.0(eslint@9.19.0(jiti@1.21.7))(typescript@5.7.3)
       astro-compress:
         specifier: 2.3.6
-        version: 2.3.6(@types/node@22.13.0)(jiti@1.21.7)(rollup@4.34.0)(supports-color@7.2.0)(typescript@5.7.3)(yaml@2.7.0)
+        version: 2.3.6(@types/node@22.13.0)(jiti@1.21.7)(rollup@4.34.0)(typescript@5.7.3)(yaml@2.7.0)
       astro-eslint-parser:
         specifier: ^1.2.1
-        version: 1.2.1(supports-color@7.2.0)
+        version: 1.2.1
       eslint:
         specifier: ^9.19.0
-        version: 9.19.0(jiti@1.21.7)(supports-color@7.2.0)
+        version: 9.19.0(jiti@1.21.7)
       eslint-plugin-astro:
         specifier: ^1.3.1
-        version: 1.3.1(eslint@9.19.0(jiti@1.21.7)(supports-color@7.2.0))(supports-color@7.2.0)
+        version: 1.3.1(eslint@9.19.0(jiti@1.21.7))
       globals:
         specifier: ^15.14.0
         version: 15.14.0
@@ -154,13 +151,13 @@ importers:
         version: 5.7.3
       typescript-eslint:
         specifier: ^8.22.0
-        version: 8.22.0(eslint@9.19.0(jiti@1.21.7)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.7.3)
+        version: 8.22.0(eslint@9.19.0(jiti@1.21.7))(typescript@5.7.3)
       unist-util-visit:
         specifier: ^5.0.0
         version: 5.0.0
       vitest:
         specifier: ^3.2.7
-        version: 3.2.7(@types/debug@4.1.12)(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(supports-color@7.2.0)(terser@5.37.0)(yaml@2.7.0)
+        version: 3.2.7(@types/debug@4.1.12)(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(terser@5.37.0)(yaml@2.7.0)
 
 packages:
   '@alloc/quick-lru@5.2.0':
@@ -807,23 +804,15 @@ packages:
     resolution:
       { integrity: sha512-vNk6aEwybGtawWmy/PzwnGDOjCkLWSD2wqvjGGAgOAwCGWySYXfYoxt00IJkTF+8Lb57DwOb3Aa0o9CApepiYQ== }
 
-  '@kieksme/kieksme-astro@file:vendor/kieksme-kieksme-astro-0.3.0.tgz':
+  '@kieksme/kieksme-astro@0.5.3':
     resolution:
-      {
-        integrity: sha512-lfEIunS2XdcIBx2IoSJ1jkxiDWAsGWTvTuna+p4u4xeXwmV8XLjRz/qRpoVsjLMGP7qWMy3YnKc+h006yXsLwQ==,
-        tarball: file:vendor/kieksme-kieksme-astro-0.3.0.tgz,
-      }
-    version: 0.3.0
+      { integrity: sha512-N8YY1PJ8tFWFwA+pItWuUas73EC+HG4c8C1vjHnZd1xd5Nno5JH07Hy88kNatrpHOlp7T/HLsCTvtVgxwpiaAA== }
     peerDependencies:
       astro: '>=5 <8'
 
-  '@kieksme/kieksme-tokens@file:vendor/kieksme-kieksme-tokens-0.3.0.tgz':
+  '@kieksme/kieksme-tokens@0.5.3':
     resolution:
-      {
-        integrity: sha512-qbGf9sfykrqzrpHNjV9HX/OrEpIoD05fc4DuKpMUVmreC4ht3NuVkGDNQEajtCw/5Ydefy1xWMKCmNalMnyukg==,
-        tarball: file:vendor/kieksme-kieksme-tokens-0.3.0.tgz,
-      }
-    version: 0.3.0
+      { integrity: sha512-f1AsHUvLSzvmV5xT4Qzhp/ZBZ4hHgwFYNYOWj5ftJgTbaCPXQS3drWJ78zHS5vvilzlRnXpNNEEgFh3CpMOwtw== }
     engines: { node: '>=24' }
 
   '@mdx-js/mdx@3.1.0':
@@ -4271,11 +4260,8 @@ packages:
       { integrity: sha512-KxFt4zydyJYYI0kFAcWPTh4u0Ha36TASPZkAnNY784GtgajerUqM80nX/W1d0wVhmcOFfAxkVsf/Ed+tiYU7ng== }
     peerDependencies:
       '@volar/language-service': ~2.4.0
-      typescript: '*'
     peerDependenciesMeta:
       '@volar/language-service':
-        optional: true
-      typescript:
         optional: true
 
   volar-service-typescript@0.0.62:
@@ -4283,11 +4269,8 @@ packages:
       { integrity: sha512-p7MPi71q7KOsH0eAbZwPBiKPp9B2+qrdHAd6VY5oTo9BUXatsOAdakTm9Yf0DUj6uWBAaOT01BSeVOPwucMV1g== }
     peerDependencies:
       '@volar/language-service': ~2.4.0
-      typescript: '*'
     peerDependenciesMeta:
       '@volar/language-service':
-        optional: true
-      typescript:
         optional: true
 
   volar-service-yaml@0.0.62:
@@ -4520,49 +4503,49 @@ snapshots:
 
   '@antfu/utils@0.7.10': {}
 
-  '@astro-community/astro-embed-baseline-status@0.1.2(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))':
+  '@astro-community/astro-embed-baseline-status@0.1.2(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))':
     dependencies:
       '@astro-community/astro-embed-utils': 0.1.3
-      astro: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
+      astro: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
 
-  '@astro-community/astro-embed-bluesky@0.1.3(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))':
+  '@astro-community/astro-embed-bluesky@0.1.3(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))':
     dependencies:
       '@atproto/api': 0.13.32
-      astro: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
+      astro: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
       ts-pattern: 5.6.2
 
-  '@astro-community/astro-embed-integration@0.8.0(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))':
+  '@astro-community/astro-embed-integration@0.8.0(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))':
     dependencies:
       '@astro-community/astro-embed-link-preview': 0.2.2
-      '@astro-community/astro-embed-twitter': 0.5.8(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
-      '@astro-community/astro-embed-vimeo': 0.3.10(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
-      '@astro-community/astro-embed-youtube': 0.5.6(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
+      '@astro-community/astro-embed-twitter': 0.5.8(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
+      '@astro-community/astro-embed-vimeo': 0.3.10(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
+      '@astro-community/astro-embed-youtube': 0.5.6(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
       '@types/unist': 2.0.11
-      astro: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
-      astro-auto-import: 0.4.4(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
+      astro: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
+      astro-auto-import: 0.4.4(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
       unist-util-select: 4.0.3
 
   '@astro-community/astro-embed-link-preview@0.2.2':
     dependencies:
       '@astro-community/astro-embed-utils': 0.1.3
 
-  '@astro-community/astro-embed-twitter@0.5.8(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))':
+  '@astro-community/astro-embed-twitter@0.5.8(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))':
     dependencies:
       '@astro-community/astro-embed-utils': 0.1.3
-      astro: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
+      astro: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
 
   '@astro-community/astro-embed-utils@0.1.3':
     dependencies:
       linkedom: 0.14.26
 
-  '@astro-community/astro-embed-vimeo@0.3.10(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))':
+  '@astro-community/astro-embed-vimeo@0.3.10(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))':
     dependencies:
       '@astro-community/astro-embed-utils': 0.1.3
-      astro: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
+      astro: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
 
-  '@astro-community/astro-embed-youtube@0.5.6(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))':
+  '@astro-community/astro-embed-youtube@0.5.6(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))':
     dependencies:
-      astro: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
+      astro: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
       lite-youtube-embed: 0.3.3
 
   '@astrojs/check@0.9.4(prettier-plugin-astro@0.14.1)(prettier@3.4.2)(typescript@5.7.3)':
@@ -4595,8 +4578,8 @@ snapshots:
       volar-service-emmet: 0.0.62(@volar/language-service@2.4.11)
       volar-service-html: 0.0.62(@volar/language-service@2.4.11)
       volar-service-prettier: 0.0.62(@volar/language-service@2.4.11)(prettier@3.4.2)
-      volar-service-typescript: 0.0.62(@volar/language-service@2.4.11)(typescript@5.7.3)
-      volar-service-typescript-twoslash-queries: 0.0.62(@volar/language-service@2.4.11)(typescript@5.7.3)
+      volar-service-typescript: 0.0.62(@volar/language-service@2.4.11)
+      volar-service-typescript-twoslash-queries: 0.0.62(@volar/language-service@2.4.11)
       volar-service-yaml: 0.0.62(@volar/language-service@2.4.11)
       vscode-html-languageservice: 5.3.1
       vscode-uri: 3.0.8
@@ -4606,7 +4589,7 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@astrojs/markdown-remark@6.1.0(supports-color@7.2.0)':
+  '@astrojs/markdown-remark@6.1.0':
     dependencies:
       '@astrojs/prism': 3.2.0
       github-slugger: 2.0.0
@@ -4617,8 +4600,8 @@ snapshots:
       mdast-util-definitions: 6.0.0
       rehype-raw: 7.0.0
       rehype-stringify: 10.0.1
-      remark-gfm: 4.0.0(supports-color@7.2.0)
-      remark-parse: 11.0.0(supports-color@7.2.0)
+      remark-gfm: 4.0.0
+      remark-parse: 11.0.0
       remark-rehype: 11.1.1
       remark-smartypants: 3.0.2
       shiki: 1.29.2
@@ -4631,18 +4614,18 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@astrojs/mdx@4.0.8(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))(supports-color@7.2.0)':
+  '@astrojs/mdx@4.0.8(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))':
     dependencies:
-      '@astrojs/markdown-remark': 6.1.0(supports-color@7.2.0)
-      '@mdx-js/mdx': 3.1.0(acorn@8.14.0)(supports-color@7.2.0)
+      '@astrojs/markdown-remark': 6.1.0
+      '@mdx-js/mdx': 3.1.0(acorn@8.14.0)
       acorn: 8.14.0
-      astro: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
+      astro: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
       es-module-lexer: 1.6.0
       estree-util-visit: 2.0.0
       hast-util-to-html: 9.0.4
       kleur: 4.1.5
       rehype-raw: 7.0.0
-      remark-gfm: 4.0.0(supports-color@7.2.0)
+      remark-gfm: 4.0.0
       remark-smartypants: 3.0.2
       source-map: 0.7.4
       unist-util-visit: 5.0.0
@@ -4670,9 +4653,9 @@ snapshots:
       stream-replace-string: 2.0.0
       zod: 3.24.1
 
-  '@astrojs/tailwind@5.1.5(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))(tailwindcss@3.4.17)':
+  '@astrojs/tailwind@5.1.5(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))(tailwindcss@3.4.17)':
     dependencies:
-      astro: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
+      astro: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
       autoprefixer: 10.4.20(postcss@8.5.1)
       postcss: 8.5.1
       postcss-load-config: 4.0.2(postcss@8.5.1)
@@ -4680,10 +4663,10 @@ snapshots:
     transitivePeerDependencies:
       - ts-node
 
-  '@astrojs/telemetry@3.2.0(supports-color@7.2.0)':
+  '@astrojs/telemetry@3.2.0':
     dependencies:
       ci-info: 4.1.0
-      debug: 4.4.0(supports-color@7.2.0)
+      debug: 4.4.0
       dlv: 1.1.3
       dset: 3.1.4
       is-docker: 3.0.0
@@ -4696,13 +4679,13 @@ snapshots:
     dependencies:
       yaml: 2.7.0
 
-  '@astrolib/analytics@0.6.1(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))':
+  '@astrolib/analytics@0.6.1(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))':
     dependencies:
-      astro: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
+      astro: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
 
-  '@astrolib/seo@1.0.0-beta.8(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))':
+  '@astrolib/seo@1.0.0-beta.8(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))':
     dependencies:
-      astro: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
+      astro: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
 
   '@atproto/api@0.13.32':
     dependencies:
@@ -4853,17 +4836,17 @@ snapshots:
   '@esbuild/win32-x64@0.24.2':
     optional: true
 
-  '@eslint-community/eslint-utils@4.4.1(eslint@9.19.0(jiti@1.21.7)(supports-color@7.2.0))':
+  '@eslint-community/eslint-utils@4.4.1(eslint@9.19.0(jiti@1.21.7))':
     dependencies:
-      eslint: 9.19.0(jiti@1.21.7)(supports-color@7.2.0)
+      eslint: 9.19.0(jiti@1.21.7)
       eslint-visitor-keys: 3.4.3
 
   '@eslint-community/regexpp@4.12.1': {}
 
-  '@eslint/config-array@0.19.2(supports-color@7.2.0)':
+  '@eslint/config-array@0.19.2':
     dependencies:
       '@eslint/object-schema': 2.1.6
-      debug: 4.4.0(supports-color@7.2.0)
+      debug: 4.4.0
       minimatch: 3.1.2
     transitivePeerDependencies:
       - supports-color
@@ -4872,10 +4855,10 @@ snapshots:
     dependencies:
       '@types/json-schema': 7.0.15
 
-  '@eslint/eslintrc@3.2.0(supports-color@7.2.0)':
+  '@eslint/eslintrc@3.2.0':
     dependencies:
       ajv: 6.12.6
-      debug: 4.4.0(supports-color@7.2.0)
+      debug: 4.4.0
       espree: 10.3.0
       globals: 14.0.0
       ignore: 5.3.2
@@ -4922,15 +4905,15 @@ snapshots:
     dependencies:
       '@iconify/types': 2.0.0
 
-  '@iconify/tools@4.1.1(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@iconify/tools@4.1.1':
     dependencies:
       '@iconify/types': 2.0.0
-      '@iconify/utils': 2.2.1(supports-color@7.2.0)
+      '@iconify/utils': 2.2.1
       '@types/tar': 6.1.13
-      axios: 1.7.9(debug@4.4.3(supports-color@7.2.0))
+      axios: 1.7.9
       cheerio: 1.0.0
       domhandler: 5.0.3
-      extract-zip: 2.0.1(supports-color@7.2.0)
+      extract-zip: 2.0.1
       local-pkg: 0.5.1
       pathe: 1.1.2
       svgo: 3.3.2
@@ -4941,12 +4924,12 @@ snapshots:
 
   '@iconify/types@2.0.0': {}
 
-  '@iconify/utils@2.2.1(supports-color@7.2.0)':
+  '@iconify/utils@2.2.1':
     dependencies:
       '@antfu/install-pkg': 0.4.1
       '@antfu/utils': 0.7.10
       '@iconify/types': 2.0.0
-      debug: 4.4.0(supports-color@7.2.0)
+      debug: 4.4.0
       globals: 15.14.0
       kolorist: 1.8.0
       local-pkg: 0.5.1
@@ -5060,16 +5043,16 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.0
 
-  '@kieksme/kieksme-astro@file:vendor/kieksme-kieksme-astro-0.3.0.tgz(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))':
+  '@kieksme/kieksme-astro@0.5.3(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))':
     dependencies:
       '@fontsource/hanken-grotesk': 5.3.0
       '@fontsource/source-sans-3': 5.3.1
-      '@kieksme/kieksme-tokens': file:vendor/kieksme-kieksme-tokens-0.3.0.tgz
-      astro: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
+      '@kieksme/kieksme-tokens': 0.5.3
+      astro: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
 
-  '@kieksme/kieksme-tokens@file:vendor/kieksme-kieksme-tokens-0.3.0.tgz': {}
+  '@kieksme/kieksme-tokens@0.5.3': {}
 
-  '@mdx-js/mdx@3.1.0(acorn@8.14.0)(supports-color@7.2.0)':
+  '@mdx-js/mdx@3.1.0(acorn@8.14.0)':
     dependencies:
       '@types/estree': 1.0.6
       '@types/estree-jsx': 1.0.5
@@ -5080,14 +5063,14 @@ snapshots:
       estree-util-is-identifier-name: 3.0.0
       estree-util-scope: 1.0.0
       estree-walker: 3.0.3
-      hast-util-to-jsx-runtime: 2.3.2(supports-color@7.2.0)
+      hast-util-to-jsx-runtime: 2.3.2
       markdown-extensions: 2.0.0
       recma-build-jsx: 1.0.0
       recma-jsx: 1.0.0(acorn@8.14.0)
       recma-stringify: 1.0.0
-      rehype-recma: 1.0.0(supports-color@7.2.0)
-      remark-mdx: 3.1.0(supports-color@7.2.0)
-      remark-parse: 11.0.0(supports-color@7.2.0)
+      rehype-recma: 1.0.0
+      remark-mdx: 3.1.0
+      remark-parse: 11.0.0
       remark-rehype: 11.1.1
       source-map: 0.7.4
       unified: 11.0.5
@@ -5369,15 +5352,15 @@ snapshots:
       '@types/node': 22.13.0
     optional: true
 
-  '@typescript-eslint/eslint-plugin@8.22.0(@typescript-eslint/parser@8.22.0(eslint@9.19.0(jiti@1.21.7)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.7.3))(eslint@9.19.0(jiti@1.21.7)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.7.3)':
+  '@typescript-eslint/eslint-plugin@8.22.0(@typescript-eslint/parser@8.22.0(eslint@9.19.0(jiti@1.21.7))(typescript@5.7.3))(eslint@9.19.0(jiti@1.21.7))(typescript@5.7.3)':
     dependencies:
       '@eslint-community/regexpp': 4.12.1
-      '@typescript-eslint/parser': 8.22.0(eslint@9.19.0(jiti@1.21.7)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.7.3)
+      '@typescript-eslint/parser': 8.22.0(eslint@9.19.0(jiti@1.21.7))(typescript@5.7.3)
       '@typescript-eslint/scope-manager': 8.22.0
-      '@typescript-eslint/type-utils': 8.22.0(eslint@9.19.0(jiti@1.21.7)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.7.3)
-      '@typescript-eslint/utils': 8.22.0(eslint@9.19.0(jiti@1.21.7)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.7.3)
+      '@typescript-eslint/type-utils': 8.22.0(eslint@9.19.0(jiti@1.21.7))(typescript@5.7.3)
+      '@typescript-eslint/utils': 8.22.0(eslint@9.19.0(jiti@1.21.7))(typescript@5.7.3)
       '@typescript-eslint/visitor-keys': 8.22.0
-      eslint: 9.19.0(jiti@1.21.7)(supports-color@7.2.0)
+      eslint: 9.19.0(jiti@1.21.7)
       graphemer: 1.4.0
       ignore: 5.3.2
       natural-compare: 1.4.0
@@ -5386,14 +5369,14 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript-eslint/parser@8.22.0(eslint@9.19.0(jiti@1.21.7)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.7.3)':
+  '@typescript-eslint/parser@8.22.0(eslint@9.19.0(jiti@1.21.7))(typescript@5.7.3)':
     dependencies:
       '@typescript-eslint/scope-manager': 8.22.0
       '@typescript-eslint/types': 8.22.0
-      '@typescript-eslint/typescript-estree': 8.22.0(supports-color@7.2.0)(typescript@5.7.3)
+      '@typescript-eslint/typescript-estree': 8.22.0(typescript@5.7.3)
       '@typescript-eslint/visitor-keys': 8.22.0
-      debug: 4.4.0(supports-color@7.2.0)
-      eslint: 9.19.0(jiti@1.21.7)(supports-color@7.2.0)
+      debug: 4.4.0
+      eslint: 9.19.0(jiti@1.21.7)
       typescript: 5.7.3
     transitivePeerDependencies:
       - supports-color
@@ -5403,12 +5386,12 @@ snapshots:
       '@typescript-eslint/types': 8.22.0
       '@typescript-eslint/visitor-keys': 8.22.0
 
-  '@typescript-eslint/type-utils@8.22.0(eslint@9.19.0(jiti@1.21.7)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.7.3)':
+  '@typescript-eslint/type-utils@8.22.0(eslint@9.19.0(jiti@1.21.7))(typescript@5.7.3)':
     dependencies:
-      '@typescript-eslint/typescript-estree': 8.22.0(supports-color@7.2.0)(typescript@5.7.3)
-      '@typescript-eslint/utils': 8.22.0(eslint@9.19.0(jiti@1.21.7)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.7.3)
-      debug: 4.4.0(supports-color@7.2.0)
-      eslint: 9.19.0(jiti@1.21.7)(supports-color@7.2.0)
+      '@typescript-eslint/typescript-estree': 8.22.0(typescript@5.7.3)
+      '@typescript-eslint/utils': 8.22.0(eslint@9.19.0(jiti@1.21.7))(typescript@5.7.3)
+      debug: 4.4.0
+      eslint: 9.19.0(jiti@1.21.7)
       ts-api-utils: 2.0.1(typescript@5.7.3)
       typescript: 5.7.3
     transitivePeerDependencies:
@@ -5416,11 +5399,11 @@ snapshots:
 
   '@typescript-eslint/types@8.22.0': {}
 
-  '@typescript-eslint/typescript-estree@8.22.0(supports-color@7.2.0)(typescript@5.7.3)':
+  '@typescript-eslint/typescript-estree@8.22.0(typescript@5.7.3)':
     dependencies:
       '@typescript-eslint/types': 8.22.0
       '@typescript-eslint/visitor-keys': 8.22.0
-      debug: 4.4.0(supports-color@7.2.0)
+      debug: 4.4.0
       fast-glob: 3.3.3
       is-glob: 4.0.3
       minimatch: 9.0.5
@@ -5430,13 +5413,13 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@typescript-eslint/utils@8.22.0(eslint@9.19.0(jiti@1.21.7)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.7.3)':
+  '@typescript-eslint/utils@8.22.0(eslint@9.19.0(jiti@1.21.7))(typescript@5.7.3)':
     dependencies:
-      '@eslint-community/eslint-utils': 4.4.1(eslint@9.19.0(jiti@1.21.7)(supports-color@7.2.0))
+      '@eslint-community/eslint-utils': 4.4.1(eslint@9.19.0(jiti@1.21.7))
       '@typescript-eslint/scope-manager': 8.22.0
       '@typescript-eslint/types': 8.22.0
-      '@typescript-eslint/typescript-estree': 8.22.0(supports-color@7.2.0)(typescript@5.7.3)
-      eslint: 9.19.0(jiti@1.21.7)(supports-color@7.2.0)
+      '@typescript-eslint/typescript-estree': 8.22.0(typescript@5.7.3)
+      eslint: 9.19.0(jiti@1.21.7)
       typescript: 5.7.3
     transitivePeerDependencies:
       - supports-color
@@ -5599,18 +5582,18 @@ snapshots:
 
   astring@1.9.0: {}
 
-  astro-auto-import@0.4.4(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)):
+  astro-auto-import@0.4.4(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)):
     dependencies:
       '@types/node': 18.19.74
       acorn: 8.14.0
-      astro: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
+      astro: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
 
-  astro-compress@2.3.6(@types/node@22.13.0)(jiti@1.21.7)(rollup@4.34.0)(supports-color@7.2.0)(typescript@5.7.3)(yaml@2.7.0):
+  astro-compress@2.3.6(@types/node@22.13.0)(jiti@1.21.7)(rollup@4.34.0)(typescript@5.7.3)(yaml@2.7.0):
     dependencies:
       '@playform/pipe': 0.1.2
       '@types/csso': 5.0.4
       '@types/html-minifier-terser': 7.0.2
-      astro: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
+      astro: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
       commander: 13.0.0
       csso: 5.0.5
       deepmerge-ts: 7.1.3
@@ -5653,24 +5636,24 @@ snapshots:
       - uploadthing
       - yaml
 
-  astro-embed@0.9.0(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)):
+  astro-embed@0.9.0(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)):
     dependencies:
-      '@astro-community/astro-embed-baseline-status': 0.1.2(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
-      '@astro-community/astro-embed-bluesky': 0.1.3(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
-      '@astro-community/astro-embed-integration': 0.8.0(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
+      '@astro-community/astro-embed-baseline-status': 0.1.2(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
+      '@astro-community/astro-embed-bluesky': 0.1.3(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
+      '@astro-community/astro-embed-integration': 0.8.0(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
       '@astro-community/astro-embed-link-preview': 0.2.2
-      '@astro-community/astro-embed-twitter': 0.5.8(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
-      '@astro-community/astro-embed-vimeo': 0.3.10(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
-      '@astro-community/astro-embed-youtube': 0.5.6(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
-      astro: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
+      '@astro-community/astro-embed-twitter': 0.5.8(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
+      '@astro-community/astro-embed-vimeo': 0.3.10(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
+      '@astro-community/astro-embed-youtube': 0.5.6(astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0))
+      astro: 5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0)
 
-  astro-eslint-parser@1.2.1(supports-color@7.2.0):
+  astro-eslint-parser@1.2.1:
     dependencies:
       '@astrojs/compiler': 2.10.3
       '@typescript-eslint/scope-manager': 8.22.0
       '@typescript-eslint/types': 8.22.0
       astrojs-compiler-sync: 1.0.1(@astrojs/compiler@2.10.3)
-      debug: 4.4.0(supports-color@7.2.0)
+      debug: 4.4.0
       entities: 6.0.0
       eslint-scope: 8.2.0
       eslint-visitor-keys: 4.2.0
@@ -5681,21 +5664,21 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  astro-icon@1.1.5(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0):
+  astro-icon@1.1.5:
     dependencies:
-      '@iconify/tools': 4.1.1(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
+      '@iconify/tools': 4.1.1
       '@iconify/types': 2.0.0
-      '@iconify/utils': 2.2.1(supports-color@7.2.0)
+      '@iconify/utils': 2.2.1
     transitivePeerDependencies:
       - debug
       - supports-color
 
-  astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(supports-color@7.2.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0):
+  astro@5.2.3(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(rollup@4.34.0)(terser@5.37.0)(typescript@5.7.3)(yaml@2.7.0):
     dependencies:
       '@astrojs/compiler': 2.10.3
       '@astrojs/internal-helpers': 0.5.0
-      '@astrojs/markdown-remark': 6.1.0(supports-color@7.2.0)
-      '@astrojs/telemetry': 3.2.0(supports-color@7.2.0)
+      '@astrojs/markdown-remark': 6.1.0
+      '@astrojs/telemetry': 3.2.0
       '@oslojs/encoding': 1.1.0
       '@rollup/pluginutils': 5.1.4(rollup@4.34.0)
       '@types/cookie': 0.6.0
@@ -5708,7 +5691,7 @@ snapshots:
       common-ancestor-path: 1.0.1
       cookie: 0.7.2
       cssesc: 3.0.0
-      debug: 4.4.0(supports-color@7.2.0)
+      debug: 4.4.0
       deterministic-object-hash: 2.0.2
       devalue: 5.1.1
       diff: 5.2.0
@@ -5806,9 +5789,9 @@ snapshots:
 
   await-lock@2.2.2: {}
 
-  axios@1.7.9(debug@4.4.3(supports-color@7.2.0)):
+  axios@1.7.9:
     dependencies:
-      follow-redirects: 1.15.9(debug@4.4.3(supports-color@7.2.0))
+      follow-redirects: 1.15.9
       form-data: 4.0.1
       proxy-from-env: 1.1.0
     transitivePeerDependencies:
@@ -6050,17 +6033,13 @@ snapshots:
 
   cssom@0.5.0: {}
 
-  debug@4.4.0(supports-color@7.2.0):
+  debug@4.4.0:
     dependencies:
       ms: 2.1.3
-    optionalDependencies:
-      supports-color: 7.2.0
 
-  debug@4.4.3(supports-color@7.2.0):
+  debug@4.4.3:
     dependencies:
       ms: 2.1.3
-    optionalDependencies:
-      supports-color: 7.2.0
 
   decode-named-character-reference@1.0.2:
     dependencies:
@@ -6209,19 +6188,19 @@ snapshots:
 
   escape-string-regexp@5.0.0: {}
 
-  eslint-compat-utils@0.6.4(eslint@9.19.0(jiti@1.21.7)(supports-color@7.2.0)):
+  eslint-compat-utils@0.6.4(eslint@9.19.0(jiti@1.21.7)):
     dependencies:
-      eslint: 9.19.0(jiti@1.21.7)(supports-color@7.2.0)
+      eslint: 9.19.0(jiti@1.21.7)
       semver: 7.7.0
 
-  eslint-plugin-astro@1.3.1(eslint@9.19.0(jiti@1.21.7)(supports-color@7.2.0))(supports-color@7.2.0):
+  eslint-plugin-astro@1.3.1(eslint@9.19.0(jiti@1.21.7)):
     dependencies:
-      '@eslint-community/eslint-utils': 4.4.1(eslint@9.19.0(jiti@1.21.7)(supports-color@7.2.0))
+      '@eslint-community/eslint-utils': 4.4.1(eslint@9.19.0(jiti@1.21.7))
       '@jridgewell/sourcemap-codec': 1.5.0
       '@typescript-eslint/types': 8.22.0
-      astro-eslint-parser: 1.2.1(supports-color@7.2.0)
-      eslint: 9.19.0(jiti@1.21.7)(supports-color@7.2.0)
-      eslint-compat-utils: 0.6.4(eslint@9.19.0(jiti@1.21.7)(supports-color@7.2.0))
+      astro-eslint-parser: 1.2.1
+      eslint: 9.19.0(jiti@1.21.7)
+      eslint-compat-utils: 0.6.4(eslint@9.19.0(jiti@1.21.7))
       globals: 15.14.0
       postcss: 8.5.1
       postcss-selector-parser: 7.0.0
@@ -6237,13 +6216,13 @@ snapshots:
 
   eslint-visitor-keys@4.2.0: {}
 
-  eslint@9.19.0(jiti@1.21.7)(supports-color@7.2.0):
+  eslint@9.19.0(jiti@1.21.7):
     dependencies:
-      '@eslint-community/eslint-utils': 4.4.1(eslint@9.19.0(jiti@1.21.7)(supports-color@7.2.0))
+      '@eslint-community/eslint-utils': 4.4.1(eslint@9.19.0(jiti@1.21.7))
       '@eslint-community/regexpp': 4.12.1
-      '@eslint/config-array': 0.19.2(supports-color@7.2.0)
+      '@eslint/config-array': 0.19.2
       '@eslint/core': 0.10.0
-      '@eslint/eslintrc': 3.2.0(supports-color@7.2.0)
+      '@eslint/eslintrc': 3.2.0
       '@eslint/js': 9.19.0
       '@eslint/plugin-kit': 0.2.5
       '@humanfs/node': 0.16.6
@@ -6254,7 +6233,7 @@ snapshots:
       ajv: 6.12.6
       chalk: 4.1.2
       cross-spawn: 7.0.6
-      debug: 4.4.0(supports-color@7.2.0)
+      debug: 4.4.0
       escape-string-regexp: 4.0.0
       eslint-scope: 8.2.0
       eslint-visitor-keys: 4.2.0
@@ -6339,9 +6318,9 @@ snapshots:
 
   extend@3.0.2: {}
 
-  extract-zip@2.0.1(supports-color@7.2.0):
+  extract-zip@2.0.1:
     dependencies:
-      debug: 4.4.0(supports-color@7.2.0)
+      debug: 4.4.0
       get-stream: 5.2.0
       yauzl: 2.10.0
     optionalDependencies:
@@ -6415,9 +6394,7 @@ snapshots:
 
   flattie@1.1.1: {}
 
-  follow-redirects@1.15.9(debug@4.4.3(supports-color@7.2.0)):
-    optionalDependencies:
-      debug: 4.4.3(supports-color@7.2.0)
+  follow-redirects@1.15.9: {}
 
   foreground-child@3.3.0:
     dependencies:
@@ -6539,7 +6516,7 @@ snapshots:
       web-namespaces: 2.0.1
       zwitch: 2.0.4
 
-  hast-util-to-estree@3.1.1(supports-color@7.2.0):
+  hast-util-to-estree@3.1.1:
     dependencies:
       '@types/estree': 1.0.6
       '@types/estree-jsx': 1.0.5
@@ -6549,9 +6526,9 @@ snapshots:
       estree-util-attach-comments: 3.0.0
       estree-util-is-identifier-name: 3.0.0
       hast-util-whitespace: 3.0.0
-      mdast-util-mdx-expression: 2.0.1(supports-color@7.2.0)
-      mdast-util-mdx-jsx: 3.2.0(supports-color@7.2.0)
-      mdast-util-mdxjs-esm: 2.0.1(supports-color@7.2.0)
+      mdast-util-mdx-expression: 2.0.1
+      mdast-util-mdx-jsx: 3.2.0
+      mdast-util-mdxjs-esm: 2.0.1
       property-information: 6.5.0
       space-separated-tokens: 2.0.2
       style-to-object: 1.0.8
@@ -6574,7 +6551,7 @@ snapshots:
       stringify-entities: 4.0.4
       zwitch: 2.0.4
 
-  hast-util-to-jsx-runtime@2.3.2(supports-color@7.2.0):
+  hast-util-to-jsx-runtime@2.3.2:
     dependencies:
       '@types/estree': 1.0.6
       '@types/hast': 3.0.4
@@ -6583,9 +6560,9 @@ snapshots:
       devlop: 1.1.0
       estree-util-is-identifier-name: 3.0.0
       hast-util-whitespace: 3.0.0
-      mdast-util-mdx-expression: 2.0.1(supports-color@7.2.0)
-      mdast-util-mdx-jsx: 3.2.0(supports-color@7.2.0)
-      mdast-util-mdxjs-esm: 2.0.1(supports-color@7.2.0)
+      mdast-util-mdx-expression: 2.0.1
+      mdast-util-mdx-jsx: 3.2.0
+      mdast-util-mdxjs-esm: 2.0.1
       property-information: 6.5.0
       space-separated-tokens: 2.0.2
       style-to-object: 1.0.8
@@ -6904,14 +6881,14 @@ snapshots:
       unist-util-is: 6.0.0
       unist-util-visit-parents: 6.0.1
 
-  mdast-util-from-markdown@2.1.0(supports-color@7.2.0):
+  mdast-util-from-markdown@2.1.0:
     dependencies:
       '@types/mdast': 4.0.4
       '@types/unist': 3.0.3
       decode-named-character-reference: 1.0.2
       devlop: 1.1.0
       mdast-util-to-string: 4.0.0
-      micromark: 4.0.1(supports-color@7.2.0)
+      micromark: 4.0.1
       micromark-util-decode-numeric-character-reference: 2.0.2
       micromark-util-decode-string: 2.0.1
       micromark-util-normalize-identifier: 2.0.1
@@ -6929,67 +6906,67 @@ snapshots:
       mdast-util-find-and-replace: 3.0.2
       micromark-util-character: 2.1.1
 
-  mdast-util-gfm-footnote@2.0.0(supports-color@7.2.0):
+  mdast-util-gfm-footnote@2.0.0:
     dependencies:
       '@types/mdast': 4.0.4
       devlop: 1.1.0
-      mdast-util-from-markdown: 2.1.0(supports-color@7.2.0)
+      mdast-util-from-markdown: 2.1.0
       mdast-util-to-markdown: 2.1.2
       micromark-util-normalize-identifier: 2.0.1
     transitivePeerDependencies:
       - supports-color
 
-  mdast-util-gfm-strikethrough@2.0.0(supports-color@7.2.0):
+  mdast-util-gfm-strikethrough@2.0.0:
     dependencies:
       '@types/mdast': 4.0.4
-      mdast-util-from-markdown: 2.1.0(supports-color@7.2.0)
+      mdast-util-from-markdown: 2.1.0
       mdast-util-to-markdown: 2.1.2
     transitivePeerDependencies:
       - supports-color
 
-  mdast-util-gfm-table@2.0.0(supports-color@7.2.0):
+  mdast-util-gfm-table@2.0.0:
     dependencies:
       '@types/mdast': 4.0.4
       devlop: 1.1.0
       markdown-table: 3.0.4
-      mdast-util-from-markdown: 2.1.0(supports-color@7.2.0)
+      mdast-util-from-markdown: 2.1.0
       mdast-util-to-markdown: 2.1.2
     transitivePeerDependencies:
       - supports-color
 
-  mdast-util-gfm-task-list-item@2.0.0(supports-color@7.2.0):
+  mdast-util-gfm-task-list-item@2.0.0:
     dependencies:
       '@types/mdast': 4.0.4
       devlop: 1.1.0
-      mdast-util-from-markdown: 2.1.0(supports-color@7.2.0)
+      mdast-util-from-markdown: 2.1.0
       mdast-util-to-markdown: 2.1.2
     transitivePeerDependencies:
       - supports-color
 
-  mdast-util-gfm@3.0.0(supports-color@7.2.0):
+  mdast-util-gfm@3.0.0:
     dependencies:
-      mdast-util-from-markdown: 2.1.0(supports-color@7.2.0)
+      mdast-util-from-markdown: 2.1.0
       mdast-util-gfm-autolink-literal: 2.0.1
-      mdast-util-gfm-footnote: 2.0.0(supports-color@7.2.0)
-      mdast-util-gfm-strikethrough: 2.0.0(supports-color@7.2.0)
-      mdast-util-gfm-table: 2.0.0(supports-color@7.2.0)
-      mdast-util-gfm-task-list-item: 2.0.0(supports-color@7.2.0)
+      mdast-util-gfm-footnote: 2.0.0
+      mdast-util-gfm-strikethrough: 2.0.0
+      mdast-util-gfm-table: 2.0.0
+      mdast-util-gfm-task-list-item: 2.0.0
       mdast-util-to-markdown: 2.1.2
     transitivePeerDependencies:
       - supports-color
 
-  mdast-util-mdx-expression@2.0.1(supports-color@7.2.0):
+  mdast-util-mdx-expression@2.0.1:
     dependencies:
       '@types/estree-jsx': 1.0.5
       '@types/hast': 3.0.4
       '@types/mdast': 4.0.4
       devlop: 1.1.0
-      mdast-util-from-markdown: 2.1.0(supports-color@7.2.0)
+      mdast-util-from-markdown: 2.1.0
       mdast-util-to-markdown: 2.1.2
     transitivePeerDependencies:
       - supports-color
 
-  mdast-util-mdx-jsx@3.2.0(supports-color@7.2.0):
+  mdast-util-mdx-jsx@3.2.0:
     dependencies:
       '@types/estree-jsx': 1.0.5
       '@types/hast': 3.0.4
@@ -6997,7 +6974,7 @@ snapshots:
       '@types/unist': 3.0.3
       ccount: 2.0.1
       devlop: 1.1.0
-      mdast-util-from-markdown: 2.1.0(supports-color@7.2.0)
+      mdast-util-from-markdown: 2.1.0
       mdast-util-to-markdown: 2.1.2
       parse-entities: 4.0.2
       stringify-entities: 4.0.4
@@ -7006,23 +6983,23 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  mdast-util-mdx@3.0.0(supports-color@7.2.0):
+  mdast-util-mdx@3.0.0:
     dependencies:
-      mdast-util-from-markdown: 2.1.0(supports-color@7.2.0)
-      mdast-util-mdx-expression: 2.0.1(supports-color@7.2.0)
-      mdast-util-mdx-jsx: 3.2.0(supports-color@7.2.0)
-      mdast-util-mdxjs-esm: 2.0.1(supports-color@7.2.0)
+      mdast-util-from-markdown: 2.1.0
+      mdast-util-mdx-expression: 2.0.1
+      mdast-util-mdx-jsx: 3.2.0
+      mdast-util-mdxjs-esm: 2.0.1
       mdast-util-to-markdown: 2.1.2
     transitivePeerDependencies:
       - supports-color
 
-  mdast-util-mdxjs-esm@2.0.1(supports-color@7.2.0):
+  mdast-util-mdxjs-esm@2.0.1:
     dependencies:
       '@types/estree-jsx': 1.0.5
       '@types/hast': 3.0.4
       '@types/mdast': 4.0.4
       devlop: 1.1.0
-      mdast-util-from-markdown: 2.1.0(supports-color@7.2.0)
+      mdast-util-from-markdown: 2.1.0
       mdast-util-to-markdown: 2.1.2
     transitivePeerDependencies:
       - supports-color
@@ -7310,10 +7287,10 @@ snapshots:
 
   micromark-util-types@2.0.1: {}
 
-  micromark@4.0.1(supports-color@7.2.0):
+  micromark@4.0.1:
     dependencies:
       '@types/debug': 4.1.12
-      debug: 4.4.0(supports-color@7.2.0)
+      debug: 4.4.0
       decode-named-character-reference: 1.0.2
       devlop: 1.1.0
       micromark-core-commonmark: 2.0.2
@@ -7750,11 +7727,11 @@ snapshots:
       hast-util-raw: 9.1.0
       vfile: 6.0.3
 
-  rehype-recma@1.0.0(supports-color@7.2.0):
+  rehype-recma@1.0.0:
     dependencies:
       '@types/estree': 1.0.6
       '@types/hast': 3.0.4
-      hast-util-to-estree: 3.1.1(supports-color@7.2.0)
+      hast-util-to-estree: 3.1.1
     transitivePeerDependencies:
       - supports-color
 
@@ -7773,28 +7750,28 @@ snapshots:
 
   relateurl@0.2.7: {}
 
-  remark-gfm@4.0.0(supports-color@7.2.0):
+  remark-gfm@4.0.0:
     dependencies:
       '@types/mdast': 4.0.4
-      mdast-util-gfm: 3.0.0(supports-color@7.2.0)
+      mdast-util-gfm: 3.0.0
       micromark-extension-gfm: 3.0.0
-      remark-parse: 11.0.0(supports-color@7.2.0)
+      remark-parse: 11.0.0
       remark-stringify: 11.0.0
       unified: 11.0.5
     transitivePeerDependencies:
       - supports-color
 
-  remark-mdx@3.1.0(supports-color@7.2.0):
+  remark-mdx@3.1.0:
     dependencies:
-      mdast-util-mdx: 3.0.0(supports-color@7.2.0)
+      mdast-util-mdx: 3.0.0
       micromark-extension-mdxjs: 3.0.0
     transitivePeerDependencies:
       - supports-color
 
-  remark-parse@11.0.0(supports-color@7.2.0):
+  remark-parse@11.0.0:
     dependencies:
       '@types/mdast': 4.0.4
-      mdast-util-from-markdown: 2.1.0(supports-color@7.2.0)
+      mdast-util-from-markdown: 2.1.0
       micromark-util-types: 2.0.1
       unified: 11.0.5
     transitivePeerDependencies:
@@ -8199,12 +8176,12 @@ snapshots:
     dependencies:
       semver: 7.7.0
 
-  typescript-eslint@8.22.0(eslint@9.19.0(jiti@1.21.7)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.7.3):
+  typescript-eslint@8.22.0(eslint@9.19.0(jiti@1.21.7))(typescript@5.7.3):
     dependencies:
-      '@typescript-eslint/eslint-plugin': 8.22.0(@typescript-eslint/parser@8.22.0(eslint@9.19.0(jiti@1.21.7)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.7.3))(eslint@9.19.0(jiti@1.21.7)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.7.3)
-      '@typescript-eslint/parser': 8.22.0(eslint@9.19.0(jiti@1.21.7)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.7.3)
-      '@typescript-eslint/utils': 8.22.0(eslint@9.19.0(jiti@1.21.7)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.7.3)
-      eslint: 9.19.0(jiti@1.21.7)(supports-color@7.2.0)
+      '@typescript-eslint/eslint-plugin': 8.22.0(@typescript-eslint/parser@8.22.0(eslint@9.19.0(jiti@1.21.7))(typescript@5.7.3))(eslint@9.19.0(jiti@1.21.7))(typescript@5.7.3)
+      '@typescript-eslint/parser': 8.22.0(eslint@9.19.0(jiti@1.21.7))(typescript@5.7.3)
+      '@typescript-eslint/utils': 8.22.0(eslint@9.19.0(jiti@1.21.7))(typescript@5.7.3)
+      eslint: 9.19.0(jiti@1.21.7)
       typescript: 5.7.3
     transitivePeerDependencies:
       - supports-color
@@ -8340,10 +8317,10 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.2
 
-  vite-node@3.2.4(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(supports-color@7.2.0)(terser@5.37.0)(yaml@2.7.0):
+  vite-node@3.2.4(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(terser@5.37.0)(yaml@2.7.0):
     dependencies:
       cac: 6.7.14
-      debug: 4.4.3(supports-color@7.2.0)
+      debug: 4.4.3
       es-module-lexer: 1.7.0
       pathe: 2.0.3
       vite: 6.0.11(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(terser@5.37.0)(yaml@2.7.0)
@@ -8378,7 +8355,7 @@ snapshots:
     optionalDependencies:
       vite: 6.0.11(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(terser@5.37.0)(yaml@2.7.0)
 
-  vitest@3.2.7(@types/debug@4.1.12)(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(supports-color@7.2.0)(terser@5.37.0)(yaml@2.7.0):
+  vitest@3.2.7(@types/debug@4.1.12)(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(terser@5.37.0)(yaml@2.7.0):
     dependencies:
       '@types/chai': 5.2.3
       '@vitest/expect': 3.2.7
@@ -8389,7 +8366,7 @@ snapshots:
       '@vitest/spy': 3.2.7
       '@vitest/utils': 3.2.7
       chai: 5.3.3
-      debug: 4.4.3(supports-color@7.2.0)
+      debug: 4.4.3
       expect-type: 1.4.0
       magic-string: 0.30.17
       pathe: 2.0.3
@@ -8401,7 +8378,7 @@ snapshots:
       tinypool: 1.1.1
       tinyrainbow: 2.0.0
       vite: 6.0.11(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(terser@5.37.0)(yaml@2.7.0)
-      vite-node: 3.2.4(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(supports-color@7.2.0)(terser@5.37.0)(yaml@2.7.0)
+      vite-node: 3.2.4(@types/node@22.13.0)(jiti@1.21.7)(lightningcss@1.28.2)(terser@5.37.0)(yaml@2.7.0)
       why-is-node-running: 2.3.0
     optionalDependencies:
       '@types/debug': 4.1.12
@@ -8452,14 +8429,13 @@ snapshots:
       '@volar/language-service': 2.4.11
       prettier: 3.4.2
 
-  volar-service-typescript-twoslash-queries@0.0.62(@volar/language-service@2.4.11)(typescript@5.7.3):
+  volar-service-typescript-twoslash-queries@0.0.62(@volar/language-service@2.4.11):
     dependencies:
       vscode-uri: 3.0.8
     optionalDependencies:
       '@volar/language-service': 2.4.11
-      typescript: 5.7.3
 
-  volar-service-typescript@0.0.62(@volar/language-service@2.4.11)(typescript@5.7.3):
+  volar-service-typescript@0.0.62(@volar/language-service@2.4.11):
     dependencies:
       path-browserify: 1.0.1
       semver: 7.7.0
@@ -8469,7 +8445,6 @@ snapshots:
       vscode-uri: 3.0.8
     optionalDependencies:
       '@volar/language-service': 2.4.11
-      typescript: 5.7.3
 
   volar-service-yaml@0.0.62(@volar/language-service@2.4.11):
     dependencies:
