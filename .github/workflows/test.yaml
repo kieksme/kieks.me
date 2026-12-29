@@ -18,7 +18,7 @@ jobs:
       # pnpm 12+ ignores package.json#pnpm and requires allowBuilds in
       # pnpm-workspace.yaml; unreviewed sharp/esbuild builds fail with
       # ERR_PNPM_IGNORED_BUILDS. Keep check and build on the same pnpm.
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: 9.15.4
       - name: Setup Node
@@ -41,7 +41,7 @@ jobs:
           - 22
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: 9.15.4
       - name: Use Node.js v${{ matrix.node-version }}
