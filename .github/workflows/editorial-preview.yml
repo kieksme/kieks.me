@@ -68,3 +68,15 @@ jobs:
         run: node preview/scripts/build-site.mjs
       - name: Test compiled private preview
         run: node preview/scripts/smoke.mjs
+
+  # Coolify builds this image, which installs without .npmrc hoisting. The verify
+  # job hoists, so only this build catches imports missing from package.json.
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build the deployed preview image
+        run: docker build --file preview/Dockerfile --tag editorial-preview:ci .
