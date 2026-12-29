@@ -19,11 +19,13 @@ describe('kieks.me UI packages', () => {
       expect(pkg.dependencies[name as keyof typeof pkg.dependencies]).toMatch(/^\d+\.\d+\.\d+$/);
   });
 
-  it('keep minor updates out of Dependabot, because 0.x minor releases can break', () => {
+  it('let Dependabot open minor and patch PRs for UI packages without ignoring them', () => {
     const npm = config.updates.find((update) => (update['package-ecosystem'] ?? update.package_ecosystem) === 'npm');
-    expect(npm?.ignore).toContainEqual({
-      'dependency-name': '@kieksme/*',
-      'update-types': ['version-update:semver-minor'],
-    });
+    expect(npm?.ignore ?? []).not.toContainEqual(expect.objectContaining({ 'dependency-name': '@kieksme/*' }));
+    const group = (npm as { groups?: Record<string, { patterns?: string[]; 'update-types'?: string[] }> })?.groups?.[
+      'kieks-me-ui'
+    ];
+    expect(group?.patterns).toContain('@kieksme/*');
+    expect(group?.['update-types']).toEqual(expect.arrayContaining(['minor', 'patch']));
   });
 });
